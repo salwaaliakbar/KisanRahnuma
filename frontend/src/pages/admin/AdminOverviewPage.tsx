@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { getMessageUsage, getSummary } from "../../api/adminClient";
-import { errorMessage } from "../../api/client";
-import { AdminPageHeader, Badge, ErrorNotice, LoadingBlocks, Panel, PillTabs, StatTile } from "../../components/admin/ui";
+import { AdminPageHeader, Badge, ErrorNotice, LoadingState, Panel, PillTabs, StatTile, UpdatingNote } from "../../components/admin/ui";
 import {
   ChartIcon,
   ChatIcon,
@@ -13,30 +12,20 @@ import {
   UsersIcon,
   WhatsAppIcon,
 } from "../../components/icons";
-import type { DashboardSummary, MessageUsage } from "../../types/admin";
+import { useCachedQuery } from "../../hooks/useCachedQuery";
+import type { MessageUsage } from "../../types/admin";
 
 const WINDOWS = [7, 14, 30, 90].map((d) => ({ value: d, label: `${d} days` }));
 
 export default function AdminOverviewPage() {
-  const [summary, setSummary] = useState<DashboardSummary | null>(null);
-  const [messages, setMessages] = useState<MessageUsage | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [days, setDays] = useState(7);
-
-  useEffect(() => {
-    let cancelled = false;
-    setError(null);
-    Promise.all([getSummary(days), getMessageUsage()])
-      .then(([s, m]) => {
-        if (cancelled) return;
-        setSummary(s);
-        setMessages(m);
-      })
-      .catch((err) => !cancelled && setError(errorMessage(err)));
-    return () => {
-      cancelled = true;
-    };
-  }, [days]);
+  // Both requests run in parallel; cached results show instantly on a revisit.
+  const summaryQuery = useCachedQuery(`summary:${days}`, () => getSummary(days));
+  const messagesQuery = useCachedQuery("messages", getMessageUsage);
+  const summary = summaryQuery.data;
+  const messages = messagesQuery.data;
+  const error = summaryQuery.error ?? messagesQuery.error;
+  const loading = summaryQuery.loading || messagesQuery.loading;
 
   return (
     <div className="space-y-8">
@@ -44,13 +33,18 @@ export default function AdminOverviewPage() {
         eyebrow="Dashboard"
         title="Overview"
         intro="How farmers are using KisanRahnuma. Usage is counted only for farmers who gave consent."
-        actions={<PillTabs label="Time window" options={WINDOWS} value={days} onChange={setDays} />}
+        actions={
+          <>
+            {loading && summary && messages && <UpdatingNote />}
+            <PillTabs label="Time window" options={WINDOWS} value={days} onChange={setDays} />
+          </>
+        }
       />
 
       {error && <ErrorNotice>{error}</ErrorNotice>}
-      {!error && (!summary || !messages) && <LoadingBlocks rows={3} />}
+      {!error && (!summary || !messages) && <LoadingState label="Loading dashboard…" />}
 
-      {summary && messages && !error && (
+      {summary && messages && (
         <>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <StatTile icon={UsersIcon} label="Total farmers" value={summary.total_farmers} hint="All time" />

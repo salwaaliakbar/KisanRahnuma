@@ -39,8 +39,8 @@ export async function getMessageUsage(): Promise<MessageUsage> {
   return data;
 }
 
-export async function getFarmers(offset = 0, limit = 20): Promise<FarmerPage> {
-  const { data } = await adminApi.get<FarmerPage>("/api/admin/farmers", { params: { offset, limit } });
+export async function getFarmers(offset = 0, limit = 20, q = ""): Promise<FarmerPage> {
+  const { data } = await adminApi.get<FarmerPage>("/api/admin/farmers", { params: { offset, limit, ...(q ? { q } : {}) } });
   return data;
 }
 

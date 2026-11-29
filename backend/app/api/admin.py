@@ -35,9 +35,10 @@ def put_content(filename: str, body: ContentPayload) -> ContentPayload:
 def farmers(
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=20, ge=1, le=100),
+    q: str = Query(default="", max_length=60, description="Farmer id prefix, district, channel or language"),
     db: Session = Depends(get_db),
 ) -> FarmerPage:
-    rows, total = FarmerRepository(db).list_page(offset, limit)
+    rows, total = FarmerRepository(db).list_page(offset, limit, q)
     items = [
         FarmerListItem(
             farmer_id=str(f.farmer_id),

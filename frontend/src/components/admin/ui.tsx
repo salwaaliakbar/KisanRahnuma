@@ -175,3 +175,42 @@ export function Badge({ tone = "neutral", children }: { tone?: "good" | "bad" | 
     </span>
   );
 }
+
+/** A round spinning loader. */
+export function Spinner({ size = 20, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      role="status"
+      aria-label="Loading"
+      className={`animate-spin text-brand-600 ${className}`}
+    >
+      <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeOpacity="0.18" strokeWidth="3" />
+      <path d="M21.5 12a9.5 9.5 0 0 0-9.5-9.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** First load of a page: a centred spinner with a short message. */
+export function LoadingState({ label = "Loading…" }: { label?: string }) {
+  return (
+    <div className="grid place-items-center rounded-2xl border border-line bg-white/70 px-6 py-16" aria-busy="true">
+      <div className="flex flex-col items-center gap-3">
+        <Spinner size={32} />
+        <p className="text-sm font-medium text-ink-2">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Background refresh while older data stays on screen. */
+export function UpdatingNote() {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-3">
+      <Spinner size={14} /> Updating…
+    </span>
+  );
+}

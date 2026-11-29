@@ -6,6 +6,7 @@ os.environ.setdefault("DATABASE_URL", "sqlite+pysqlite:///:memory:")
 os.environ.setdefault("IDENTITY_HASH_SECRET", "test-secret")
 os.environ.setdefault("ADMIN_PASSWORD", "test-admin-password")
 os.environ.setdefault("ADMIN_TOKEN_SECRET", "test-admin-token-secret")
+os.environ["DASHBOARD_CACHE_SECONDS"] = "0"  # every test sees fresh numbers
 os.environ["WEATHER_PROVIDER"] = "json"  # fixed sample forecasts; tests never call Open-Meteo
 
 import pytest

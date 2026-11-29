@@ -60,6 +60,8 @@ class Settings(BaseSettings):
     open_meteo_url: str = "https://api.open-meteo.com/v1/forecast"
     # A district's forecast is fetched at most once per this many minutes.
     weather_cache_minutes: int = 60
+    # Seconds the admin overview numbers are reused before the database is asked again (0 = off).
+    dashboard_cache_seconds: int = 30
     weather_timeout_seconds: float = 10
 
     # WhatsApp Business Cloud API (Meta). See app/api/whatsapp_webhook.py.

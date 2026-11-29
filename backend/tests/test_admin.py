@@ -54,6 +54,31 @@ def test_farmers_list(client, db, admin_headers):
     assert all("farmer_id" in item for item in data["items"])
 
 
+def test_farmers_search_and_pagination(client, db, admin_headers):
+    seed(db, farmers=12)
+    everyone = client.get("/api/admin/farmers?limit=100", headers=admin_headers).json()
+
+    # Pages don't overlap and together cover every farmer.
+    page1 = client.get("/api/admin/farmers?limit=5&offset=0", headers=admin_headers).json()["items"]
+    page3 = client.get("/api/admin/farmers?limit=5&offset=10", headers=admin_headers).json()["items"]
+    assert len(page1) == 5 and len(page3) == 2
+    assert not {f["farmer_id"] for f in page1} & {f["farmer_id"] for f in page3}
+
+    # Search by the 8-character id prefix shown in the dashboard.
+    target = everyone["items"][3]
+    found = client.get(f"/api/admin/farmers?q={target['farmer_id'][:8]}", headers=admin_headers).json()
+    assert found["total"] == 1 and found["items"][0]["farmer_id"] == target["farmer_id"]
+
+    # Search by language name, and by district; the total counts only matches.
+    urdu = client.get("/api/admin/farmers?q=urdu", headers=admin_headers).json()
+    assert urdu["total"] == sum(1 for f in everyone["items"] if f["language"] == "ur")
+    district = next(f["district"] for f in everyone["items"] if f["district"])
+    in_district = client.get(f"/api/admin/farmers?q={district}", headers=admin_headers).json()
+    assert in_district["total"] == sum(1 for f in everyone["items"] if f["district"] == district)
+
+    assert client.get("/api/admin/farmers?q=zzzz-nothing", headers=admin_headers).json()["total"] == 0
+
+
 def _get(client, headers, filename):
     return client.get(f"/api/admin/content/{filename}", headers=headers).json()["content"]
 
