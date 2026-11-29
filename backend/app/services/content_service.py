@@ -10,6 +10,7 @@ from typing import Any
 
 from fastapi import HTTPException
 
+from app.services.content_validation import validate
 from app.services.data_loader import DATA_DIR, load_json
 
 EDITABLE_FILES = {"crop_rates.json", "credit_info.json", "certifications.json", "knowledge_base.json"}
@@ -24,6 +25,13 @@ def read(filename: str) -> Any:
 def write(filename: str, data: Any) -> None:
     if filename not in EDITABLE_FILES:
         raise HTTPException(status_code=404, detail="Unknown content file")
+    problems = validate(filename, data)
+    if problems:
+        # Nothing is written: the file on disk (and every farmer's reply) stays as it was.
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "The content was not saved because of these problems.", "problems": problems},
+        )
     try:
         text = json.dumps(data, ensure_ascii=False, indent=2)
     except (TypeError, ValueError) as exc:

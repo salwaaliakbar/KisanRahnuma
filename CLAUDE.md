@@ -62,6 +62,9 @@ Content stays in `backend/app/data/*.json` as the source of truth: `app/services
 file and clears `data_loader.load_json`'s cache, so an edit applies on the very next request (`ConversationService`
 builds fresh `CropService`/`CreditService`/etc. per request - see `app/api/chat.py`). Tests that write content use
 the `isolated_content_dir` fixture (`tests/conftest.py`) so they never touch the real files on disk.
+Every save is checked first by `app/services/content_validation.py` (complete translations, unique ids, menu labels
+<= 24 characters, at most 9 topics per menu); problems come back as a 422 with `detail.problems` and nothing is written.
+The Content page (`src/pages/admin/content/`) edits these files through forms and mirrors those checks client-side.
 
 ## Frontend notes
 

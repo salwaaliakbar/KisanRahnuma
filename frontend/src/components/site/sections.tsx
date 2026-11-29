@@ -58,7 +58,7 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: 
 }
 
 /** Decorative furrow lines, like a ploughed field, behind dark banners. */
-function FieldLines() {
+export function FieldLines() {
   return (
     <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]" aria-hidden preserveAspectRatio="none" viewBox="0 0 800 400">
       {Array.from({ length: 14 }, (_, i) => (

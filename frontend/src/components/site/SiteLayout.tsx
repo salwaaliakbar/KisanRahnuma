@@ -14,9 +14,9 @@ export const SITE_NAV = [
   { to: "/contact", label: "Contact" },
 ];
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, to = "/" }: { light?: boolean; to?: string }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="KisanRahnuma home">
+    <Link to={to} className="flex items-center gap-2.5" aria-label="KisanRahnuma home">
       <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">
         <LeafIcon width={20} height={20} />
       </span>

@@ -53,3 +53,12 @@ export async function saveContent(filename: string, content: unknown): Promise<u
   const { data } = await adminApi.put<{ content: unknown }>(`/api/admin/content/${filename}`, { content });
   return data.content;
 }
+
+/** The list of problems the server found in rejected content (HTTP 422 from a content save), if any. */
+export function contentProblems(err: unknown): string[] {
+  if (err instanceof AxiosError && err.response?.status === 422) {
+    const detail = (err.response.data as { detail?: { problems?: unknown } })?.detail;
+    if (detail && Array.isArray(detail.problems)) return detail.problems.map(String);
+  }
+  return [];
+}

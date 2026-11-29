@@ -1,6 +1,9 @@
 import copy
 
+import pytest
+
 from app.database.seed import seed
+from app.services.content_validation import MAX_TOPICS, validate
 from app.services.data_loader import load_json
 
 
@@ -49,3 +52,66 @@ def test_farmers_list(client, db, admin_headers):
     assert data["total"] == 5
     assert len(data["items"]) == 3
     assert all("farmer_id" in item for item in data["items"])
+
+
+def _get(client, headers, filename):
+    return client.get(f"/api/admin/content/{filename}", headers=headers).json()["content"]
+
+
+def _put(client, headers, filename, content):
+    return client.put(f"/api/admin/content/{filename}", json={"content": content}, headers=headers)
+
+
+@pytest.mark.parametrize("filename", ["credit_info.json", "certifications.json", "knowledge_base.json", "crop_rates.json"])
+def test_current_content_passes_validation(filename):
+    assert validate(filename, load_json(filename)) == []
+
+
+def test_menu_label_too_long_for_whatsapp_is_rejected(client, admin_headers, isolated_content_dir):
+    content = _get(client, admin_headers, "credit_info.json")
+    bad = copy.deepcopy(content)
+    bad["programmes"][0]["label"]["en"] = "A label far too long for a WhatsApp list row"
+
+    res = _put(client, admin_headers, "credit_info.json", bad)
+
+    assert res.status_code == 422
+    assert any("label" in p and "WhatsApp allows 24" in p for p in res.json()["detail"]["problems"])
+    # Nothing was written.
+    assert load_json("credit_info.json") == content
+
+
+def test_missing_translation_and_duplicate_id_are_rejected(client, admin_headers, isolated_content_dir):
+    bad = _get(client, admin_headers, "certifications.json")
+    bad["certifications"][0]["summary"]["sd"] = "  "
+    bad["certifications"][1]["id"] = bad["certifications"][0]["id"]
+
+    problems = _put(client, admin_headers, "certifications.json", bad).json()["detail"]["problems"]
+
+    assert any("summary: sd text is missing" in p for p in problems)
+    assert any("is used twice" in p for p in problems)
+
+
+def test_too_many_topics_for_one_menu_is_rejected():
+    data = copy.deepcopy(load_json("credit_info.json"))
+    while len(data["programmes"]) <= MAX_TOPICS:
+        extra = copy.deepcopy(data["programmes"][0])
+        extra["id"] = f"extra{len(data['programmes'])}"
+        data["programmes"].append(extra)
+    assert any("at most" in p for p in validate("credit_info.json", data))
+
+
+def test_knowledge_entry_needs_keywords_and_known_source():
+    data = copy.deepcopy(load_json("knowledge_base.json"))
+    data["entries"][0]["keywords"] = {}
+    data["entries"][1]["source"] = "nowhere"
+    problems = validate("knowledge_base.json", data)
+    assert any("needs at least one keyword" in p for p in problems)
+    assert any("unknown source 'nowhere'" in p for p in problems)
+
+
+def test_valid_edit_is_saved(client, admin_headers, isolated_content_dir):
+    content = _get(client, admin_headers, "knowledge_base.json")
+    content["entries"][0]["answer"]["en"] = "Sow wheat in November."
+
+    assert _put(client, admin_headers, "knowledge_base.json", content).status_code == 200
+    assert load_json("knowledge_base.json")["entries"][0]["answer"]["en"] == "Sow wheat in November."

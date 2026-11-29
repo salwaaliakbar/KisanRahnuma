@@ -92,3 +92,7 @@ html {
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-chevron { transform: rotate(45deg); }
+
+/* Scrollable but without a visible scrollbar (used inside the WhatsApp phone preview). */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
