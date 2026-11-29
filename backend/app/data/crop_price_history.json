@@ -1,0 +1,363 @@
+{
+  "_note": "Derived from the team's verified research spreadsheets by scripts/build_crop_price_history.py. Prices are Rs per 40 kg. 'government' series are official support/notified/intervention prices; 'market' series are averages of newspaper-reported observations, with n = number of observations behind that year's average. Regenerate this file (don't hand-edit it) when the spreadsheets change.",
+  "series": {
+    "wheat": {
+      "government": [
+        {
+          "year": 2011,
+          "value": 950.0
+        },
+        {
+          "year": 2012,
+          "value": 1050.0
+        },
+        {
+          "year": 2013,
+          "value": 1200.0
+        },
+        {
+          "year": 2014,
+          "value": 1200.0
+        },
+        {
+          "year": 2015,
+          "value": 1300.0
+        },
+        {
+          "year": 2016,
+          "value": 1300.0
+        },
+        {
+          "year": 2017,
+          "value": 1300.0
+        },
+        {
+          "year": 2018,
+          "value": 1300.0
+        },
+        {
+          "year": 2019,
+          "value": 1300.0
+        },
+        {
+          "year": 2020,
+          "value": 1400.0
+        },
+        {
+          "year": 2021,
+          "value": 2000.0
+        },
+        {
+          "year": 2022,
+          "value": 2200.0
+        },
+        {
+          "year": 2023,
+          "value": 4000.0
+        },
+        {
+          "year": 2024,
+          "value": 4000.0
+        },
+        {
+          "year": 2026,
+          "value": 3500.0
+        }
+      ],
+      "market": [
+        {
+          "year": 2017,
+          "value": 1300.0,
+          "n": 1
+        },
+        {
+          "year": 2019,
+          "value": 1510.0,
+          "n": 4
+        },
+        {
+          "year": 2020,
+          "value": 1914.0,
+          "n": 5
+        },
+        {
+          "year": 2021,
+          "value": 2100.0,
+          "n": 2
+        },
+        {
+          "year": 2022,
+          "value": 3072.0,
+          "n": 5
+        },
+        {
+          "year": 2023,
+          "value": 5150.0,
+          "n": 2
+        },
+        {
+          "year": 2025,
+          "value": 3780.0,
+          "n": 1
+        },
+        {
+          "year": 2026,
+          "value": 4640.0,
+          "n": 8
+        }
+      ]
+    },
+    "cotton": {
+      "khairpur_seasonal": [
+        {
+          "year": 1999,
+          "value": 509.0,
+          "n": 1
+        },
+        {
+          "year": 2000,
+          "value": 953.0,
+          "n": 1
+        },
+        {
+          "year": 2001,
+          "value": 773.0,
+          "n": 1
+        },
+        {
+          "year": 2002,
+          "value": 873.0,
+          "n": 1
+        },
+        {
+          "year": 2003,
+          "value": 116.0,
+          "n": 1
+        },
+        {
+          "year": 2004,
+          "value": 795.0,
+          "n": 1
+        },
+        {
+          "year": 2005,
+          "value": 1019.0,
+          "n": 1
+        },
+        {
+          "year": 2006,
+          "value": 1134.0,
+          "n": 1
+        },
+        {
+          "year": 2007,
+          "value": 1405.0,
+          "n": 1
+        },
+        {
+          "year": 2008,
+          "value": 1546.0,
+          "n": 1
+        },
+        {
+          "year": 2009,
+          "value": 1866.0,
+          "n": 1
+        },
+        {
+          "year": 2010,
+          "value": 3720.0,
+          "n": 1
+        },
+        {
+          "year": 2011,
+          "value": 2142.0,
+          "n": 1
+        },
+        {
+          "year": 2012,
+          "value": 2444.0,
+          "n": 1
+        },
+        {
+          "year": 2013,
+          "value": 2943.0,
+          "n": 1
+        },
+        {
+          "year": 2014,
+          "value": 2159.0,
+          "n": 1
+        },
+        {
+          "year": 2015,
+          "value": 2794.0,
+          "n": 1
+        },
+        {
+          "year": 2016,
+          "value": 3061.0,
+          "n": 1
+        },
+        {
+          "year": 2017,
+          "value": 3086.0,
+          "n": 1
+        },
+        {
+          "year": 2018,
+          "value": 3758.0,
+          "n": 1
+        },
+        {
+          "year": 2019,
+          "value": 3900.0,
+          "n": 1
+        },
+        {
+          "year": 2020,
+          "value": 4000.0,
+          "n": 1
+        },
+        {
+          "year": 2021,
+          "value": 6016.67,
+          "n": 3
+        },
+        {
+          "year": 2023,
+          "value": 6525.0,
+          "n": 2
+        },
+        {
+          "year": 2024,
+          "value": 9300.0,
+          "n": 1
+        },
+        {
+          "year": 2025,
+          "value": 8400.0,
+          "n": 1
+        },
+        {
+          "year": 2026,
+          "value": 8725.0,
+          "n": 2
+        }
+      ],
+      "lint_national": [
+        {
+          "year": 2020,
+          "value": 11370.49,
+          "n": 1
+        },
+        {
+          "year": 2021,
+          "value": 17859.69,
+          "n": 2
+        },
+        {
+          "year": 2023,
+          "value": 18950.8,
+          "n": 2
+        },
+        {
+          "year": 2024,
+          "value": 22626.11,
+          "n": 1
+        },
+        {
+          "year": 2025,
+          "value": 19180.51,
+          "n": 1
+        },
+        {
+          "year": 2026,
+          "value": 21764.71,
+          "n": 2
+        }
+      ]
+    },
+    "sugarcane": {
+      "government": [
+        {
+          "year": 2011,
+          "value": 155.0
+        },
+        {
+          "year": 2012,
+          "value": 178.0
+        },
+        {
+          "year": 2013,
+          "value": 172.0
+        },
+        {
+          "year": 2014,
+          "value": 182.0
+        },
+        {
+          "year": 2015,
+          "value": 172.0
+        },
+        {
+          "year": 2016,
+          "value": 182.0
+        },
+        {
+          "year": 2017,
+          "value": 182.0
+        },
+        {
+          "year": 2018,
+          "value": 182.0
+        },
+        {
+          "year": 2019,
+          "value": 192.0
+        },
+        {
+          "year": 2020,
+          "value": 202.0
+        },
+        {
+          "year": 2021,
+          "value": 250.0
+        },
+        {
+          "year": 2022,
+          "value": 302.0
+        },
+        {
+          "year": 2023,
+          "value": 425.0
+        },
+        {
+          "year": 2024,
+          "value": 425.0
+        },
+        {
+          "year": 2025,
+          "value": 302.0
+        }
+      ],
+      "market": [
+        {
+          "year": 2018,
+          "value": 130.0,
+          "n": 1
+        },
+        {
+          "year": 2021,
+          "value": 267.5,
+          "n": 4
+        },
+        {
+          "year": 2022,
+          "value": 290.0,
+          "n": 2
+        }
+      ]
+    }
+  }
+}

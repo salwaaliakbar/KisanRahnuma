@@ -142,6 +142,7 @@ React simulator ──► POST /api/chat ──► channels/web.py ──┐
 | `backend/app/services/*_service.py` | Feature services returning structured data from swappable providers. |
 | `backend/app/channels/web.py` | Web JSON ⇄ internal messages. |
 | `backend/app/repositories/` | All SQL queries. |
+| `backend/app/services/crop_prediction.py` | Next-season crop price forecasts from real historical data (see §9). |
 
 ### Database tables
 
@@ -208,11 +209,41 @@ The `backend/app/data/*.json` files stay the single source of truth - an admin s
 clears the loader's cache (`app/services/content_service.py`), so the next chat turn sees the change immediately,
 with no restart. `/api/dashboard/*` now requires the same admin login.
 
-## 9. Later phases (not implemented)
+## 9. Crop price forecasting
 
-Google Sheet crop rates and SARIMA/Prophet expected ranges (`CropRateProvider`),
+`expected` price ranges for **wheat, cotton and sugarcane** are a real forecast, not a guess:
+`backend/app/services/crop_prediction.py` fits a trend model (statsmodels ARIMA, falling back
+to a linear-trend regression when ARIMA doesn't converge - these are short, thin series) on
+`backend/app/data/crop_price_history.json`, built once from the team's verified research
+spreadsheets by `backend/scripts/build_crop_price_history.py` (re-run that script by hand when
+the spreadsheets get new verified figures - it is not part of the running app, and needs
+`pandas`/`openpyxl`, which the app itself does not depend on).
+
+**Rice and dates keep their static placeholder `expected` range.** The source spreadsheets have
+only a handful of price observations for each, all from a single year, so there is no real
+trend to model yet - the master workbook's own notes say as much. Don't add a forecast for
+these until there's an actual multi-year series to fit.
+
+The three districts (Sukkur, Khairpur, Ghotki) get the **same** forecast per crop: almost none
+of the real price history is broken out by district (the one exception, a Khairpur-specific
+cotton series, is used for all three rather than inventing numbers for the other two). This is
+a deliberate choice over the old placeholder data, which had different numbers per district
+with no real basis behind them.
+
+Set `CROP_RATE_PROVIDER=json` in `backend/.env` to fall back to the static sample `expected`
+ranges in `crop_rates.json` for every crop (e.g. for a demo where you want fixed numbers); the
+default, `predicted`, is live. `/admin/crop-prices` shows a forecast chart for the three
+modeled crops, via `GET /api/admin/crop-forecast`.
+
+## 10. Later phases (not implemented)
+
 RAG/LLM for Ask Anything (`KnowledgeService.search`), speech-to-text for voice notes, native-speaker review of the Urdu/Sindhi
-translations, automated weekly updates, Looker Studio reporting, Alembic migrations, and Docker deployment.
+translations, automated weekly updates, Looker Studio reporting, Alembic migrations, and Docker deployment. A real,
+machine-readable Google Sheet (or similar) feed for day-to-day crop rates, replacing the admin-edited `crop_rates.json`
+grid, is still open too - see `Gaps_ToCollect` in the team's research workbook for what's missing to make the
+forecast itself more precise (monthly, district-level mandi prices).
 
-> Weather is live from Open-Meteo (free for non-commercial use). All crop rates, credit, certification and knowledge-base content in `backend/app/data/` is **placeholder sample
-> data** and must be replaced with the project team's verified content before any pilot.
+> Weather is live from Open-Meteo (free for non-commercial use). Credit, certification and knowledge-base content in
+> `backend/app/data/` is **placeholder sample data** and must be replaced with the project team's verified content
+> before any pilot. Crop rates (current day-to-day price, still admin-edited) are placeholder too; the forecast
+> ranges for wheat/cotton/sugarcane are real, but every district currently sees the same number (see §9).

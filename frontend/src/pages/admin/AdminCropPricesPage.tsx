@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { contentProblems, getContent, saveContent } from "../../api/adminClient";
+import { contentProblems, getContent, getCropForecast, saveContent } from "../../api/adminClient";
 import { errorMessage } from "../../api/client";
 import { AdminPageHeader, Badge, btnPrimary, btnSecondary, ErrorNotice, LoadingBlocks } from "../../components/admin/ui";
+import CropForecastChart from "../../components/admin/CropForecastChart";
 import { AlertIcon, CheckIcon, PencilIcon, PriceIcon } from "../../components/icons";
+import type { CropForecastItem } from "../../types/admin";
 
 interface LocalizedText {
   en: string;
@@ -54,6 +56,7 @@ export default function AdminCropPricesPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const [forecasts, setForecasts] = useState<CropForecastItem[] | null>(null);
 
   useEffect(() => {
     getContent(FILENAME)
@@ -63,6 +66,9 @@ export default function AdminCropPricesPage() {
         if (params.get("edit") === "1") setDraft(structuredClone(file)); // ?edit=1 opens in edit mode
       })
       .catch((err) => setLoadError(errorMessage(err)));
+    getCropForecast()
+      .then((page) => setForecasts(page.items))
+      .catch(() => setForecasts([])); // the price grid above still works without the forecast
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -194,6 +200,26 @@ export default function AdminCropPricesPage() {
       {saveError && (
         <div role="alert" className="flex items-start gap-2 rounded-xl border border-negative/30 bg-negative/5 px-4 py-3 text-sm text-negative">
           <AlertIcon width={16} height={16} className="mt-0.5 shrink-0" /> Not saved: {saveError}
+        </div>
+      )}
+
+      {forecasts && forecasts.length > 0 && !editing && (
+        <div className="space-y-4">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-3">Price forecast</h2>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {forecasts.map((item) => (
+              <section key={item.crop_id} className="rounded-2xl border border-line bg-white p-4 shadow-sm shadow-brand-950/[0.03]">
+                <header className="mb-2 flex items-baseline justify-between gap-2">
+                  <h3 className="font-semibold text-brand-950">{item.label}</h3>
+                  <span className="text-xs text-ink-3">{item.n_years} years of data</span>
+                </header>
+                <CropForecastChart item={item} />
+                <p className="mt-2 text-xs text-ink-2">
+                  {item.target_year} estimate: <b className="text-wheat-700">Rs {Math.round(item.low).toLocaleString()} – {Math.round(item.high).toLocaleString()}</b> per {item.unit}
+                </p>
+              </section>
+            ))}
+          </div>
         </div>
       )}
 

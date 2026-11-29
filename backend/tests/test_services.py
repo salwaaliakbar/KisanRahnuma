@@ -1,6 +1,6 @@
 from app.services.certification_service import CertificationService
 from app.services.credit_service import CreditService
-from app.services.crop_service import CropService
+from app.services.crop_service import CropService, JsonCropRateProvider, PredictedCropRateProvider
 from app.services.knowledge_service import KnowledgeService
 from app.services.weather_service import DayForecast, WeatherService, farm_advice
 
@@ -29,6 +29,26 @@ def test_crop_report_contains_rate_trend_and_range():
     assert report.rate > 0 and report.source and report.date
     assert report.expected.low < report.expected.high
     assert report.trend.summer_avg > 0
+
+
+def test_predicted_crop_rate_provider_models_wheat_cotton_sugarcane():
+    service = CropService(PredictedCropRateProvider())
+    static = CropService(JsonCropRateProvider())
+    for crop_id in ("wheat", "cotton", "sugarcane"):
+        predicted = service.get_report(crop_id, "sukkur")
+        placeholder = static.get_report(crop_id, "sukkur")
+        assert predicted.expected.low < predicted.expected.high
+        assert predicted.expected.season == placeholder.expected.season  # season label is kept
+        assert predicted.expected.basis != placeholder.expected.basis  # but basis text is the model's
+
+
+def test_predicted_crop_rate_provider_falls_back_for_rice_and_dates():
+    service = CropService(PredictedCropRateProvider())
+    static = CropService(JsonCropRateProvider())
+    for crop_id in ("rice", "dates"):
+        predicted = service.get_report(crop_id, "sukkur")
+        placeholder = static.get_report(crop_id, "sukkur")
+        assert predicted.expected == placeholder.expected
 
 
 def test_info_services_load_topics():

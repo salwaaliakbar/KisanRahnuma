@@ -62,6 +62,7 @@ STRINGS: dict[str, str] = {
         "{note}"
     ),
     "crop_expected": "*متوقع قيمت، {season}*\n{low} – {high} رپيا في {unit}\n_{basis}_",
+    "crop_expected_basis_model": "هي اندازو {years} سالن جي اگهن جي ڊيٽا ({first_year}–{last_year}) تي ٻڌل آهي.",
     "crop_followup": "📍 ٻئي فصل يا ضلعي لاءِ *مک مينيو* دٻايو.",
     "crop_unavailable": "معاف ڪجو، {district} ۾ {crop} جو اگهه اڃا موجود ناهي.",
     # Credit & certifications

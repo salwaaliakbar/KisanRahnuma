@@ -64,6 +64,10 @@ class Settings(BaseSettings):
     dashboard_cache_seconds: int = 30
     weather_timeout_seconds: float = 10
 
+    # Crop rate expected-range source: "predicted" (model forecast from app/data/crop_price_history.json,
+    # for crops with enough history) or "json" (static sample data in app/data/crop_rates.json only).
+    crop_rate_provider: Literal["predicted", "json"] = "predicted"
+
     # WhatsApp Business Cloud API (Meta). See app/api/whatsapp_webhook.py.
     # Each setting also accepts the shorter name in brackets.
     # Access token (ACCESS_TOKEN). The test token from "API Setup" expires after 24 hours;

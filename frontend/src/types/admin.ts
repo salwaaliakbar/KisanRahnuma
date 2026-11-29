@@ -72,3 +72,23 @@ export interface FarmerPage {
   offset: number;
   limit: number;
 }
+
+export interface CropHistoryPoint {
+  year: number;
+  value: number;
+}
+
+export interface CropForecastItem {
+  crop_id: string;
+  label: string;
+  unit: string;
+  history: CropHistoryPoint[];
+  low: number;
+  high: number;
+  target_year: number;
+  n_years: number;
+}
+
+export interface CropForecastPage {
+  items: CropForecastItem[];
+}

@@ -4,6 +4,7 @@ sqlalchemy>=2.0.36,<2.1
 psycopg[binary]>=3.2
 pydantic-settings>=2.6
 httpx>=0.27  # WhatsApp Cloud API client
+statsmodels>=0.14  # crop price forecasting (app/services/crop_prediction.py)
 
 # tests
 pytest>=8

@@ -2,12 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
+from app.i18n import pick
 from app.database.session import get_db
 from app.repositories.farmer_repository import FarmerRepository
 from app.schemas.admin import AdminLoginRequest, AdminLoginResponse, ContentPayload
+from app.schemas.crop_forecast import CropForecastItem, CropForecastPage, CropHistoryPoint
 from app.schemas.dashboard import FarmerListItem, FarmerPage
-from app.services import content_service
+from app.services import content_service, crop_prediction
 from app.services.admin_auth import issue_token, password_is_valid, require_admin
+from app.services.crop_service import CropService
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -53,3 +56,29 @@ def farmers(
         for f in rows
     ]
     return FarmerPage(items=items, total=total, offset=offset, limit=limit)
+
+
+@router.get("/crop-forecast", response_model=CropForecastPage, dependencies=[Depends(require_admin)])
+def crop_forecast() -> CropForecastPage:
+    """History + next-season forecast for the crops with enough real price data to model
+    (wheat, cotton, sugarcane) - see app/services/crop_prediction.py."""
+    crops = {c.id: c for c in CropService().crops()}
+    items = []
+    for crop_id, crop in crops.items():
+        f = crop_prediction.forecast(crop_id)
+        if f is None:
+            continue
+        points = crop_prediction.history(crop_id)
+        items.append(
+            CropForecastItem(
+                crop_id=crop_id,
+                label=pick(crop.name, "en"),
+                unit=pick(crop.unit, "en"),
+                history=[CropHistoryPoint(year=year, value=value) for year, value in points],
+                low=f.low,
+                high=f.high,
+                target_year=f.target_year,
+                n_years=f.n_years,
+            )
+        )
+    return CropForecastPage(items=items)

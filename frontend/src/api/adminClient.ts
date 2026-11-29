@@ -1,7 +1,7 @@
 import axios, { AxiosError } from "axios";
 
 import { clearAdminToken, getAdminToken } from "../lib/adminAuth";
-import type { DashboardSummary, FarmerPage, MessageUsage } from "../types/admin";
+import type { CropForecastPage, DashboardSummary, FarmerPage, MessageUsage } from "../types/admin";
 import { API_BASE_URL } from "./client";
 
 const adminApi = axios.create({
@@ -41,6 +41,11 @@ export async function getMessageUsage(): Promise<MessageUsage> {
 
 export async function getFarmers(offset = 0, limit = 20, q = ""): Promise<FarmerPage> {
   const { data } = await adminApi.get<FarmerPage>("/api/admin/farmers", { params: { offset, limit, ...(q ? { q } : {}) } });
+  return data;
+}
+
+export async function getCropForecast(): Promise<CropForecastPage> {
+  const { data } = await adminApi.get<CropForecastPage>("/api/admin/crop-forecast");
   return data;
 }
 

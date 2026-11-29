@@ -25,6 +25,18 @@ def test_unknown_content_file_rejected(client, admin_headers):
     assert client.get("/api/admin/content/not_a_file.json", headers=admin_headers).status_code == 404
 
 
+def test_crop_forecast_requires_admin_login(client):
+    assert client.get("/api/admin/crop-forecast").status_code == 401
+
+
+def test_crop_forecast_covers_wheat_cotton_sugarcane_only(client, admin_headers):
+    items = client.get("/api/admin/crop-forecast", headers=admin_headers).json()["items"]
+    assert {item["crop_id"] for item in items} == {"wheat", "cotton", "sugarcane"}
+    for item in items:
+        assert item["low"] <= item["high"]
+        assert len(item["history"]) == item["n_years"]
+
+
 def test_content_roundtrip_and_cache_invalidation(client, admin_headers, isolated_content_dir):
     original = client.get("/api/admin/content/crop_rates.json", headers=admin_headers).json()["content"]
     updated = copy.deepcopy(original)

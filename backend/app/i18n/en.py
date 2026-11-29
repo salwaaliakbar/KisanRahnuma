@@ -62,6 +62,7 @@ STRINGS: dict[str, str] = {
         "{note}"
     ),
     "crop_expected": "*Expected price, {season}*\nPKR {low} – {high} per {unit}\n_{basis}_",
+    "crop_expected_basis_model": "Estimate from {years} years of price data ({first_year}–{last_year}).",
     "crop_followup": "📍 For another crop or district, tap *Home*.",
     "crop_unavailable": "Sorry, no rate is available for {crop} in {district} yet.",
     # Credit & certifications

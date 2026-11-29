@@ -62,6 +62,7 @@ STRINGS: dict[str, str] = {
         "{note}"
     ),
     "crop_expected": "*متوقع قیمت، {season}*\n{low} – {high} روپے فی {unit}\n_{basis}_",
+    "crop_expected_basis_model": "یہ تخمینہ {years} سالوں کے قیمتی اعداد و شمار ({first_year}–{last_year}) پر مبنی ہے۔",
     "crop_followup": "📍 کسی اور فصل یا ضلع کے لیے *مین مینو* دبائیں۔",
     "crop_unavailable": "معذرت، {district} میں {crop} کا نرخ ابھی دستیاب نہیں ہے۔",
     # Credit & certifications
