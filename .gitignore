@@ -5,9 +5,10 @@ __pycache__/
 .pytest_cache/
 
 # Secrets
-.env
 
 # Node
 frontend/node_modules/
 frontend/dist/
 frontend/npm_log.txt
+config.bat
+node_modules

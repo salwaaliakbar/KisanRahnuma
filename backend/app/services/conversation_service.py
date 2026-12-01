@@ -13,7 +13,7 @@ Cost rules (every outbound WhatsApp message is billed; inbound ones are free):
 
 Routing order for every message:
   0. Duplicate delivery / double tap      -> no reply
-  1. Feedback button (fb:...)            -> record it, reply with the main menu
+  1. Feedback button (fb:...)            -> record it, no reply (saves a billed message)
   2. Voice note                           -> "not supported yet" reply
   3. Language button / language name      -> switch language (works at any step)
   4. Onboarding not finished              -> language, then district, then consent
@@ -270,8 +270,10 @@ class ConversationService:
         if msg.option_id and (fb := parse_feedback_option_id(msg.option_id)):
             helpful, service, response_id = fb
             self.feedback.record(turn.farmer, response_id, service, helpful, turn.session.id)
-            # "Thanks" and the main menu in ONE message: the farmer's next step costs nothing extra.
-            return self._show_main_menu(turn, intro=t("feedback_thanks", turn.lang))
+            # No reply: a "thanks" would be one more billed WhatsApp message. The farmer sees their
+            # own tap in the chat, the answer above still has Home, and the state is kept, so in
+            # Ask Anything they can simply type the next question.
+            return []
 
         if msg.kind == InboundKind.VOICE:
             return [OutboundMessage(t("voice_unsupported", turn.lang), options=[p.home_option(turn.lang)])]

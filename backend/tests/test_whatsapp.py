@@ -124,8 +124,7 @@ def test_full_flow_uses_buttons_and_lists(wa):
     assert answer["interactive"]["type"] == "button" and len(ids) == 3
     assert ids[0].startswith("fb:y:weather:") and ids[1].startswith("fb:n:weather:") and ids[2] == "nav:home"
 
-    [after_vote] = send(wa, tap(ids[0]))
-    assert "Thank you" in after_vote["interactive"]["body"]["text"]
+    assert send(wa, tap(ids[0])) == []  # the vote is saved; no billed "thanks" message
 
 
 def test_feedback_tap_is_saved(wa, db):

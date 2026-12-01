@@ -30,7 +30,6 @@ STRINGS: dict[str, str] = {
     "feedback_yes": "Yes, helpful",
     "feedback_no": "Not helpful",
     "list_button": "Choose",  # WhatsApp list-message button
-    "feedback_thanks": "Thank you for your feedback!",
     # Weather
     "weather_pick_district": "*Weather*\nSelect your district:",
     "weather_header": "*3-day weather forecast: {district}*",
