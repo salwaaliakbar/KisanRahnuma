@@ -68,6 +68,31 @@ class Settings(BaseSettings):
     # for crops with enough history) or "json" (static sample data in app/data/crop_rates.json only).
     crop_rate_provider: Literal["predicted", "json"] = "predicted"
 
+    # Ask Anything: "rag" (find passages in app/data, then a free Gemini model writes the answer
+    # from them) or "keyword" (the old keyword search over knowledge_base.json only).
+    # "rag" without GEMINI_API_KEY, or when Gemini fails, falls back to "keyword".
+    ask_provider: Literal["rag", "keyword"] = "rag"
+    # Free key from https://aistudio.google.com/apikey (GEMINI_API_KEY or GOOGLE_API_KEY).
+    gemini_api_key: str = Field("", validation_alias=AliasChoices("GEMINI_API_KEY", "GOOGLE_API_KEY"))
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_embedding_model: str = "gemini-embedding-001"
+    # Embeddings find passages by meaning (Roman Urdu, other wording); off = keyword ranking only.
+    rag_use_embeddings: bool = True
+    # How many passages are given to the model per question.
+    rag_top_k: int = 5
+    # Kept short: WhatsApp and the web chat (15 s timeout) wait for the answer.
+    llm_timeout_seconds: float = 9
+    embedding_timeout_seconds: float = 4
+    # Fallback model when Gemini fails or its free quota is used up. Free key:
+    # https://console.groq.com/keys. Any OpenAI-compatible API works (e.g. xAI Grok:
+    # GROQ_BASE_URL=https://api.x.ai/v1 and a Grok model name). Empty key = no fallback.
+    groq_api_key: str = ""
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_timeout_seconds: float = 7
+    # After Gemini says "quota used up" (HTTP 429), go straight to the fallback for this long.
+    llm_quota_cooldown_seconds: float = 60
+
     # WhatsApp Business Cloud API (Meta). See app/api/whatsapp_webhook.py.
     # Each setting also accepts the shorter name in brackets.
     # Access token (ACCESS_TOKEN). The test token from "API Setup" expires after 24 hours;

@@ -9,6 +9,10 @@ os.environ.setdefault("ADMIN_TOKEN_SECRET", "test-admin-token-secret")
 os.environ["DASHBOARD_CACHE_SECONDS"] = "0"  # every test sees fresh numbers
 os.environ["WEATHER_PROVIDER"] = "json"  # fixed sample forecasts; tests never call Open-Meteo
 os.environ["CROP_RATE_PROVIDER"] = "json"  # fixed sample expected ranges; model tests set this explicitly
+# Ask Anything never calls Gemini in tests: keyword search by default, a fake model in test_ask_anything.py.
+os.environ["ASK_PROVIDER"] = "keyword"
+os.environ["GEMINI_API_KEY"] = ""
+os.environ["GROQ_API_KEY"] = ""
 
 import pytest
 from fastapi.testclient import TestClient

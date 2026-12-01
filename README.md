@@ -109,8 +109,15 @@ chat simulator at `/chat` instead.
 5. **Certifications** → *Organic*.
 6. **Ask Anything**, or just type at any time:
    - `When should I sow wheat?` → answered from the knowledge base
-   - `How to control pink bollworm` → answered
+   - `Zarkhez loan ke liye kya chahiye?` → answered from the credit booklet (needs `GEMINI_API_KEY`)
    - `What is the price of gold?` → "not currently available" fallback
+
+   With `GEMINI_API_KEY` set in `backend/.env` (free key from [Google AI Studio](https://aistudio.google.com/apikey)),
+   Ask Anything is RAG: it finds the most relevant passages in **all** the bot's data (knowledge base, credit,
+   certifications, crop rates) and a free Gemini model writes a short answer in the farmer's language from those
+   passages only, with the source underneath. If the data doesn't cover the question it says so instead of guessing.
+   Add `GROQ_API_KEY` too (free key from [Groq](https://console.groq.com/keys)) and Groq answers whenever Gemini fails
+   or its free quota is used up. Without any key, or when both fail, it falls back to the keyword search.
 7. Under every answer, click **Yes, helpful** / **Not helpful**. The vote is saved in the `feedback` table.
 8. Click **Home** (header or quick reply) or type `home`/`menu` at any point.
 9. Click the **mic** button. A mock voice note is sent and the backend replies that voice isn't supported yet.
@@ -237,7 +244,7 @@ modeled crops, via `GET /api/admin/crop-forecast`.
 
 ## 10. Later phases (not implemented)
 
-RAG/LLM for Ask Anything (`KnowledgeService.search`), speech-to-text for voice notes, native-speaker review of the Urdu/Sindhi
+Speech-to-text for voice notes, native-speaker review of the Urdu/Sindhi
 translations, automated weekly updates, Looker Studio reporting, Alembic migrations, and Docker deployment. A real,
 machine-readable Google Sheet (or similar) feed for day-to-day crop rates, replacing the admin-edited `crop_rates.json`
 grid, is still open too - see `Gaps_ToCollect` in the team's research workbook for what's missing to make the

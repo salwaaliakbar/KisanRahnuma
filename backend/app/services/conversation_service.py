@@ -526,10 +526,10 @@ class ConversationService:
         return [self._answer_question(turn)] if turn.text else None
 
     def _answer_question(self, turn: Turn) -> OutboundMessage:
-        result = self.knowledge.search(turn.message.text or "")
+        result = self.knowledge.ask(turn.message.text or "", turn.lang)
         # Only the matched topic id is recorded, never the farmer's question text.
         if result:
             self.usage.record(turn.farmer, turn.session.id, Service.ASK_ANYTHING, "question_answered", {"topic": result.topic_id})
         else:
             self.usage.record(turn.farmer, turn.session.id, Service.ASK_ANYTHING, "question_unanswered")
-        return p.knowledge_answer(result, turn.lang)
+        return p.ask_answer(result, turn.lang)

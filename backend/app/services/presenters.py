@@ -5,12 +5,12 @@ switching language does not touch the conversation logic or the feature services
 """
 from datetime import date
 
-from app.domain.messages import Option, OutboundMessage
+from app.domain.messages import MAX_INTERACTIVE_TEXT, Option, OutboundMessage
 from app.domain.states import Service
 from app.i18n import LANGUAGE_NAMES, language_prompt, pick, t
 from app.services.crop_service import CropRateReport
 from app.services.info_topics import InfoIntro, InfoSection, InfoTopic
-from app.services.knowledge_service import KnowledgeAnswer
+from app.services.knowledge_service import AskResult
 from app.services.weather_service import WeatherReport
 
 HOME_OPTION_ID = "nav:home"
@@ -157,8 +157,23 @@ def info_answer(topic: InfoTopic, service: Service, lang: str) -> OutboundMessag
     return answer("\n\n".join(blocks), service, lang)
 
 
-def knowledge_answer(result: KnowledgeAnswer | None, lang: str) -> OutboundMessage:
+def _shorten(text: str, limit: int) -> str:
+    """Cut at the last sentence or line end that fits (word end at worst), so the message stays one message."""
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    for stops in ("\n", ".۔!?؟", " "):
+        end = max(cut.rfind(c) for c in stops)
+        if end > limit // 2:
+            return cut[: end + 1].rstrip() + "…"
+    return cut.rstrip() + "…"
+
+
+def ask_answer(result: AskResult | None, lang: str) -> OutboundMessage:
     if result is None:
         return answer(t("ask_fallback", lang), Service.ASK_ANYTHING, lang)
-    text = f"{pick(result.answer, lang)}\n\n{t('ask_source', lang, source=pick(result.source, lang))}"
-    return answer(text, Service.ASK_ANYTHING, lang)
+    footer = t("ask_source", lang, source=", ".join(result.sources))
+    if result.generated:
+        footer += "\n" + t("ask_ai_note", lang)
+    body = _shorten(result.text, MAX_INTERACTIVE_TEXT - len(footer) - 2)
+    return answer(f"{body}\n\n{footer}", Service.ASK_ANYTHING, lang)

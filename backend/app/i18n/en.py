@@ -74,6 +74,11 @@ STRINGS: dict[str, str] = {
     # Ask anything
     "ask_prompt": "*Ask Anything*\nType your farming question. I answer only from the project's knowledge base.",
     "ask_source": "_Source: {source}_",
+    "ask_ai_note": "_AI answer from the project's information. Please confirm before you spend money._",
+    # Source names under an Ask Anything answer, one per data file
+    "rag_source_credit": "Project credit booklet (November 2026)",
+    "rag_source_cert": "Project certification notes (October 2026)",
+    "rag_source_crops": "Crop rates",
     "ask_fallback": (
         "Sorry, this information is not currently available in my knowledge base.\n"
         "Try rephrasing, or use the main menu for weather, crop rates, credit and certifications."
