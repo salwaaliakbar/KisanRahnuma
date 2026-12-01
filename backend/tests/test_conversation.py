@@ -227,11 +227,11 @@ def test_feedback_button_through_engine(db):
     f = Farmer(db, channel="whatsapp", ref="923001234567")
     f.onboard()
     f.say("1")
-    answer = f.say("ghotki").messages[0]
+    answered = f.say("ghotki")
+    answer = answered.messages[0]
     r = f.say(option_id=feedback_option_id(True, answer.service, answer.id))
-    # Thanks and the main menu arrive in one message, so continuing costs nothing extra.
-    assert len(r.messages) == 1 and "Thank you" in r.messages[0].text
-    assert r.state == "MAIN_MENU" and r.messages[0].options[0].id == "menu:weather"
+    # Saved without a reply: a "thanks" would be one more billed WhatsApp message.
+    assert r.messages == [] and r.state == answered.state
     fb = db.scalar(select(Feedback))
     assert fb.helpful is True and fb.service == "weather"
 

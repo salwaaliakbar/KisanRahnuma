@@ -30,7 +30,6 @@ STRINGS: dict[str, str] = {
     "feedback_yes": "ها، فائديمند",
     "feedback_no": "فائديمند ناهي",
     "list_button": "چونڊيو",  # WhatsApp list-message button
-    "feedback_thanks": "توهان جي راءِ جي مهرباني!",
     # Weather
     "weather_pick_district": "*موسم*\nپنهنجو ضلعو چونڊيو:",
     "weather_header": "*3 ڏينهن جي موسمي اڳڪٿي: {district}*",
