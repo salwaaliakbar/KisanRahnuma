@@ -16,7 +16,7 @@ export const SITE_NAV = [
 
 export function Logo({ light = false, to = "/" }: { light?: boolean; to?: string }) {
   return (
-    <Link to={to} className="flex items-center gap-2.5" aria-label="KisanRahnuma home">
+    <Link to={to} className="flex shrink-0 items-center gap-2.5" aria-label="KisanRahnuma home">
       <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">
         <LeafIcon width={20} height={20} />
       </span>
@@ -59,10 +59,13 @@ export default function SiteLayout() {
               </NavLink>
             ))}
           </nav>
-          <WhatsAppButton label="WhatsApp" className="ml-auto hidden sm:inline-flex lg:ml-2" />
+          {/* The wrapper hides the button on phones: WhatsAppButton always sets `inline-flex`, which beats a `hidden` class. */}
+          <div className="ml-auto hidden shrink-0 sm:block lg:ml-2">
+            <WhatsAppButton label="WhatsApp" />
+          </div>
           <button
             type="button"
-            className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-ink-2 hover:bg-brand-50 sm:ml-0 lg:hidden"
+            className="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-brand-50 sm:ml-0 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -71,10 +74,13 @@ export default function SiteLayout() {
           </button>
         </div>
         {open && (
-          <nav className="rise-in border-t border-line/70 px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile">
+          <nav
+            className="rise-in max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line/70 px-4 pb-4 pt-2 lg:hidden"
+            aria-label="Mobile"
+          >
             <div className="flex flex-col gap-0.5">
               {SITE_NAV.map((n) => (
-                <NavLink key={n.to} to={n.to} end className={mobileLinkCls}>
+                <NavLink key={n.to} to={n.to} end className={mobileLinkCls} onClick={() => setOpen(false)}>
                   {n.label}
                 </NavLink>
               ))}
