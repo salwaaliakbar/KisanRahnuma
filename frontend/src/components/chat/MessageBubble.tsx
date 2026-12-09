@@ -14,7 +14,7 @@ interface Props {
 export default function MessageBubble({ item, ui, onFeedback }: Props) {
   if (item.kind === "user") {
     return (
-      <div className="flex justify-end">
+      <div className="rise-in flex justify-end">
         <div className="max-w-[85%] rounded-2xl rounded-ee-md bg-bubble-user px-3.5 py-2 text-[15px] leading-relaxed text-ink shadow-[0_1px_0_rgba(0,0,0,0.04)] sm:max-w-[70%]">
           {item.voice ? (
             <VoiceNote label={ui.voiceNote} />
@@ -30,7 +30,7 @@ export default function MessageBubble({ item, ui, onFeedback }: Props) {
   }
 
   return (
-    <div className="flex justify-start">
+    <div className="rise-in flex justify-start">
       <div className="max-w-[90%] rounded-2xl rounded-es-md border border-line bg-surface px-3.5 py-2.5 text-[15px] leading-relaxed text-ink shadow-[0_1px_0_rgba(0,0,0,0.03)] sm:max-w-[75%]">
         <div dir="auto" className="break-words">
           <RichText text={item.text} />

@@ -55,13 +55,7 @@ export function PhonePreview({ lang, children }: { lang: Lang; children: ReactNo
           ref={chat}
           lang={lang}
           dir={rtl ? "rtl" : "ltr"}
-          className="no-scrollbar h-[clamp(260px,calc(100dvh-330px),460px)] space-y-2 overflow-y-auto overscroll-contain px-3 py-4 text-[13px] leading-relaxed text-ink"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(11,37,20,0.06) 1px, transparent 1px), radial-gradient(rgba(11,37,20,0.04) 1px, transparent 1px)",
-            backgroundSize: "18px 18px, 18px 18px",
-            backgroundPosition: "0 0, 9px 9px",
-          }}
+          className="chat-texture no-scrollbar h-[clamp(260px,calc(100dvh-330px),460px)] space-y-2 overflow-y-auto overscroll-contain px-3 py-4 text-[13px] leading-relaxed text-ink"
         >
           <div className="flex justify-center">
             <span className="rounded-md bg-white/80 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-3 shadow-sm">Today</span>

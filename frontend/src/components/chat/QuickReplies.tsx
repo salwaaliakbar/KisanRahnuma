@@ -11,7 +11,7 @@ interface Props {
 export default function QuickReplies({ options, disabled, onSelect }: Props) {
   if (!options.length) return null;
   return (
-    <div className="flex flex-wrap gap-2 ps-1" role="group" aria-label="Quick replies">
+    <div className="rise-in flex flex-wrap gap-2 ps-1" role="group" aria-label="Quick replies">
       {options.map((option) => {
         const isHome = option.id === "nav:home";
         return (
@@ -23,8 +23,8 @@ export default function QuickReplies({ options, disabled, onSelect }: Props) {
             dir="auto"
             className={
               isHome
-                ? "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:bg-canvas disabled:opacity-50"
-                : "rounded-full border border-brand-200 bg-surface px-3.5 py-1.5 text-sm font-medium text-brand-700 transition-colors hover:border-brand-500 hover:bg-brand-50 disabled:opacity-50"
+                ? "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[15px] font-medium text-ink-2 shadow-sm transition hover:bg-canvas active:scale-[0.97] disabled:opacity-50"
+                : "min-h-10 rounded-full border border-brand-200 bg-surface px-4 py-2 text-[15px] font-medium text-brand-700 shadow-sm transition hover:border-brand-500 hover:bg-brand-50 active:scale-[0.97] disabled:opacity-50"
             }
           >
             {isHome && <HomeIcon width={14} height={14} />}

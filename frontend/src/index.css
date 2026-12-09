@@ -66,6 +66,29 @@ body {
   line-height: 1.9;
 }
 
+/* Visible keyboard focus everywhere (mouse clicks don't show it). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--color-wheat-300);
+  color: var(--color-brand-950);
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* New chat messages and opened menus ease in instead of popping. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 0.22s ease-out both; }
+
 @keyframes typing {
   0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
   30% { opacity: 1; transform: translateY(-2px); }
@@ -76,6 +99,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .typing-dot { animation: none; opacity: 0.6; }
+  .rise-in { animation: none; }
 }
 
 /* Website */
@@ -96,3 +120,12 @@ details[open] .faq-chevron { transform: rotate(45deg); }
 /* Scrollable but without a visible scrollbar (used inside the WhatsApp phone preview). */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Faint seed-dot texture behind chat threads (web chat and the admin WhatsApp preview). */
+.chat-texture {
+  background-image:
+    radial-gradient(rgba(11, 37, 20, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(11, 37, 20, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px, 18px 18px;
+  background-position: 0 0, 9px 9px;
+}

@@ -92,7 +92,7 @@ export function StatTile({
 const BTN_BASE =
   "inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50";
 
-export const btnPrimary = `${BTN_BASE} bg-brand-600 px-5 py-2.5 text-white shadow-sm hover:bg-brand-700`;
+export const btnPrimary = `${BTN_BASE} bg-brand-600 px-5 py-2.5 text-white shadow-sm hover:bg-brand-700 active:scale-[0.98]`;
 export const btnSecondary = `${BTN_BASE} border border-line bg-white px-4 py-2 text-ink-2 hover:border-brand-200 hover:text-brand-700`;
 
 export const inputCls =

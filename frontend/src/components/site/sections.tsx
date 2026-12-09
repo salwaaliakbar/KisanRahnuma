@@ -81,16 +81,12 @@ function SectionLink({ to, children }: { to: string; children: ReactNode }) {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-800 text-white">
+    <section className="relative overflow-hidden bg-brand-950 text-white">
       <FieldLines />
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-wheat-500/20 blur-3xl" aria-hidden />
-      <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+      <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-brand-100">
-            <LeafIcon width={16} height={16} className="text-wheat-300" />
-            Climate-smart farming for Sindh
-          </p>
-          <h1 className="font-display mt-6 text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
+          <p className="text-sm font-medium text-wheat-300">For the farmers of {SITE.districts.join(", ")} and all of Sindh</p>
+          <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
             Farming advice in your pocket, <span className="text-wheat-300">in your language.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">
@@ -101,15 +97,20 @@ export function Hero() {
             <WhatsAppButton size="lg" />
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5"
             >
               Explore services
-              <ArrowRightIcon width={18} height={18} />
+              <ArrowRightIcon width={18} height={18} className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
             </Link>
           </div>
-          <p className="mt-6 text-sm text-brand-200">
-            Pilot districts: {SITE.districts.join(", ")} · No app, no sign-up
-          </p>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-200">
+            {["Free for every farmer", "No app, no sign-up", "Answers any time of day"].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <CheckIcon width={16} height={16} className="text-wheat-300" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
         <PhoneMockup />
       </Container>
@@ -120,7 +121,7 @@ export function Hero() {
 function PhoneMockup() {
   return (
     <div className="mx-auto w-full max-w-[320px]" aria-label="Example WhatsApp conversation with KisanRahnuma" role="img">
-      <div className="rounded-[2.5rem] border-[10px] border-brand-950 bg-brand-950 shadow-2xl shadow-black/40">
+      <div className="rounded-[2.5rem] border-[10px] border-brand-900 bg-brand-900 shadow-2xl shadow-black/50 ring-1 ring-white/10">
         <div className="overflow-hidden rounded-[1.8rem] bg-[#efe7dd]">
           <div className="flex items-center gap-2.5 bg-[#075e54] px-4 py-3 text-white">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-500">
@@ -178,13 +179,15 @@ export function Stats() {
   ];
   return (
     <section className="border-b border-line bg-white">
-      <Container className="grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <p className="font-display text-4xl font-semibold text-brand-700">{s.value}</p>
-            <p className="mt-1 text-sm text-ink-2">{s.label}</p>
-          </div>
-        ))}
+      <Container>
+        <ul className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-line">
+          {stats.map((s, i) => (
+            <li key={s.label} className={`flex items-baseline gap-3 py-6 md:py-8 ${i > 0 ? "md:ps-6" : ""}`}>
+              <span className="font-display text-4xl font-semibold tabular-nums text-brand-700">{s.value}</span>
+              <span className="text-sm leading-snug text-ink-2">{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -243,19 +246,17 @@ export function AboutSection({ full = false }: { full?: boolean }) {
             </div>
           )}
         </div>
-        <div className="grid gap-4">
+        <ul className="divide-y divide-line border-y border-line lg:mt-14">
           {PILLARS.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
-                <Icon width={22} height={22} />
-              </span>
+            <li key={title} className="flex gap-4 py-6">
+              <Icon width={26} height={26} className="mt-0.5 shrink-0 text-brand-600" />
               <div>
-                <h3 className="font-semibold text-brand-950">{title}</h3>
-                <p className="mt-1 text-ink-2">{text}</p>
+                <h3 className="text-lg font-semibold text-brand-950">{title}</h3>
+                <p className="mt-1 leading-relaxed text-ink-2">{text}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );
@@ -274,11 +275,11 @@ export function MissionVision() {
   ];
   return (
     <section className="bg-white py-20">
-      <Container className="grid gap-6 md:grid-cols-2">
+      <Container className="grid gap-10 md:grid-cols-2 md:gap-14">
         {items.map((i) => (
-          <div key={i.title} className="rounded-3xl bg-gradient-to-br from-wheat-100 to-soil p-8">
-            <h2 className="font-display text-2xl font-semibold text-brand-950">{i.title}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-ink-2">{i.text}</p>
+          <div key={i.title} className="border-s-4 border-wheat-500 ps-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-wheat-700">{i.title}</h2>
+            <p className="font-display mt-3 text-2xl leading-snug text-brand-950 sm:text-[1.7rem]">{i.text}</p>
           </div>
         ))}
       </Container>
@@ -319,7 +320,7 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
           {SERVICES.map((s) => {
             const Icon = SERVICE_ICON[s.key];
             return (
-              <article key={s.key} className="flex flex-col rounded-2xl border border-line bg-soil/60 p-6 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-brand-900/5">
+              <article key={s.key} className="flex flex-col rounded-2xl border border-line bg-soil/60 p-6">
                 <span className={`grid h-12 w-12 place-items-center rounded-xl ${SERVICE_TINT[s.key]}`}>
                   <Icon width={24} height={24} />
                 </span>
@@ -362,15 +363,24 @@ export function HowItWorks() {
   return (
     <section className="py-20">
       <Container>
-        <SectionHeading eyebrow="How it works" title="From “Hi” to helpful advice in four steps" center />
-        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading eyebrow="How it works" title="From “Hi” to helpful advice in four steps" />
+        {/* A path of numbered steps: vertical on phones, one row on large screens. */}
+        <ol className="relative mt-12 grid gap-8 lg:grid-cols-4 lg:gap-6">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative rounded-2xl border border-line bg-white p-6">
-              <span className="font-display grid h-10 w-10 place-items-center rounded-full bg-wheat-300 text-lg font-semibold text-brand-950">
+            <li key={s.title} className="relative flex gap-5 lg:block">
+              {i < STEPS.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute start-5 top-12 -bottom-8 w-px bg-wheat-300 lg:start-14 lg:-end-2 lg:top-5 lg:bottom-auto lg:h-px lg:w-auto"
+                />
+              )}
+              <span className="font-display relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-wheat-300 text-lg font-semibold text-brand-950">
                 {i + 1}
               </span>
-              <h3 className="mt-4 font-semibold text-brand-950">{s.title}</h3>
-              <p className="mt-1.5 text-ink-2">{s.text}</p>
+              <div>
+                <h3 className="font-semibold text-brand-950 lg:mt-5">{s.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-ink-2 lg:pe-4">{s.text}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -572,7 +582,7 @@ export function CtaBand() {
   return (
     <section className="py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 to-brand-950 px-6 py-14 text-center text-white sm:px-12">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-14 text-center text-white sm:px-12">
           <FieldLines />
           <div className="relative">
             <h2 className="font-display text-3xl font-semibold sm:text-4xl">Start a conversation with KisanRahnuma</h2>
@@ -583,7 +593,7 @@ export function CtaBand() {
               <WhatsAppButton size="lg" />
               <Link
                 to="/chat"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold transition hover:border-white/50 hover:bg-white/5"
               >
                 Try the web demo
               </Link>

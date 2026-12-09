@@ -35,9 +35,8 @@ export default function AdminLoginPage() {
   return (
     <div className="grid min-h-dvh bg-soil lg:grid-cols-[1.1fr_1fr]">
       {/* Brand panel, same treatment as the website hero */}
-      <section className="relative hidden overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-800 text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <section className="relative hidden overflow-hidden bg-brand-950 text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
         <FieldLines />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-wheat-500/20 blur-3xl" aria-hidden />
         <div className="relative">
           <Logo light />
         </div>

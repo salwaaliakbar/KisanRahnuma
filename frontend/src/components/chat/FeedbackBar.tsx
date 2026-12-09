@@ -1,6 +1,6 @@
 import type { FeedbackState } from "../../hooks/useChat";
 import type { UIStrings } from "../../lib/i18n";
-import { ThumbDownIcon, ThumbUpIcon } from "../icons";
+import { CheckIcon, ThumbDownIcon, ThumbUpIcon } from "../icons";
 
 interface Props {
   ui: UIStrings;
@@ -12,7 +12,8 @@ interface Props {
 export default function FeedbackBar({ ui, state, onVote }: Props) {
   if (state === "yes" || state === "no") {
     return (
-      <div className="mt-2 border-t border-line pt-2 text-xs text-ink-2">
+      <div role="status" className="rise-in mt-2 flex items-center gap-1.5 border-t border-line pt-2 text-xs text-ink-2">
+        <CheckIcon width={14} height={14} className="shrink-0 text-brand-600" />
         {state === "yes" ? ui.thanksYes : ui.thanksNo}
       </div>
     );
@@ -20,7 +21,7 @@ export default function FeedbackBar({ ui, state, onVote }: Props) {
 
   const busy = state === "sending";
   const btn =
-    "inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-2 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 disabled:opacity-50";
+    "inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line px-3 py-1 text-[13px] font-medium text-ink-2 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.97] disabled:opacity-50";
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">

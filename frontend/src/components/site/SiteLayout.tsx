@@ -42,6 +42,11 @@ export default function SiteLayout() {
       isActive ? "bg-brand-50 text-brand-700" : "text-ink-2 hover:text-brand-700"
     }`;
 
+  const mobileLinkCls = ({ isActive }: { isActive: boolean }) =>
+    `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+      isActive ? "bg-brand-50 text-brand-700" : "text-ink-2 hover:bg-brand-50/60 hover:text-brand-700"
+    }`;
+
   return (
     <div className="min-h-dvh bg-soil">
       <header className="sticky top-0 z-20 border-b border-line/70 bg-soil/90 backdrop-blur">
@@ -66,10 +71,10 @@ export default function SiteLayout() {
           </button>
         </div>
         {open && (
-          <nav className="border-t border-line/70 px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile">
-            <div className="flex flex-col">
+          <nav className="rise-in border-t border-line/70 px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile">
+            <div className="flex flex-col gap-0.5">
               {SITE_NAV.map((n) => (
-                <NavLink key={n.to} to={n.to} end className={linkCls}>
+                <NavLink key={n.to} to={n.to} end className={mobileLinkCls}>
                   {n.label}
                 </NavLink>
               ))}
