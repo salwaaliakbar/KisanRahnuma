@@ -136,13 +136,13 @@ def test_onboarding_language_question_is_reasked(db):
 @pytest.mark.parametrize(
     "question, topic",
     [
-        ("گندم کب کاشت کریں؟", "wheat_sowing_time"),
-        ("گندم کے لیے کتنی یوریا", "wheat_fertilizer"),
-        ("کپاس میں گلابی سنڈی", "cotton_pink_bollworm"),
-        ("ڪڻڪ ڪڏهن پوکجي؟", "wheat_sowing_time"),
-        ("ڪڻڪ کي ڪيترو ڀاڻ گهرجي", "wheat_fertilizer"),
-        ("ڪپهه ۾ اڇي مک", "cotton_whitefly"),
-        ("مٽي جي جاچ ڪيئن ڪجي", "soil_testing"),
+        ("گندم کب کاشت کریں؟", "wheat_season"),
+        ("زہر چڑھ جائے تو اسپتال", "pesticide_poisoning"),
+        ("کمپوسٹ کیسے بنائیں مٹی کے لیے", "soil_health"),
+        ("ڪڻڪ ڪڏهن پوکجي؟", "wheat_season"),
+        ("کجي ڪيئن سُڪايو", "dates_drying"),
+        ("ٻنيءَ جي ڊائري ڪيئن رکجي", "farm_diary"),
+        ("مٽي جي جاچ ڪيئن ڪجي", "soil_health"),
     ],
 )
 def test_knowledge_search_in_urdu_and_sindhi(question, topic):

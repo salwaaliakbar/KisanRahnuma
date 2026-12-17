@@ -3,8 +3,6 @@
 All wording comes from the i18n catalogue (and localized data values via `pick`), so
 switching language does not touch the conversation logic or the feature services.
 """
-from datetime import date
-
 from app.domain.messages import MAX_INTERACTIVE_TEXT, Option, OutboundMessage
 from app.domain.states import Service
 from app.i18n import LANGUAGE_NAMES, language_prompt, pick, t
@@ -12,6 +10,7 @@ from app.services.crop_service import CropRateReport
 from app.services.info_topics import InfoIntro, InfoSection, InfoTopic
 from app.services.knowledge_service import AskResult
 from app.services.weather_service import WeatherReport
+from app.services.weather_text import forecast_text
 
 HOME_OPTION_ID = "nav:home"
 LANGUAGE_OPTION_PREFIX = "lang"
@@ -85,37 +84,8 @@ def answer(text: str, service: Service, lang: str) -> OutboundMessage:
     return OutboundMessage(text=text, options=[home_option(lang)], feedback=True, service=service.value)
 
 
-def _day_label(day: date, lang: str) -> str:
-    delta = (day - date.today()).days
-    if delta == 0:
-        return t("today", lang)
-    if delta == 1:
-        return t("tomorrow", lang)
-    return t(f"weekday_{day.weekday()}", lang)
-
-
-def _short_date(day: date, lang: str) -> str:
-    return f"{day.day:02d} {t(f'month_{day.month}', lang)}"
-
-
 def weather_answer(report: WeatherReport, lang: str) -> OutboundMessage:
-    lines = [t("weather_header", lang, district=pick(report.district.name, lang))]
-    for d in report.days:
-        lines.append(
-            t(
-                "weather_day",
-                lang,
-                day=_day_label(d.date, lang),
-                date=_short_date(d.date, lang),
-                condition=t(f"cond_{d.condition}", lang),
-                temp_min=round(d.temp_min_c),
-                temp_max=round(d.temp_max_c),
-                rain=round(d.rain_mm),
-                wind=round(d.wind_kmh),
-            )
-        )
-    advice = " ".join(t(key, lang) for key in report.advice_keys)
-    text = "\n".join(lines) + "\n\n" + t("weather_advice", lang, advice=advice) + "\n\n" + t("weather_followup", lang)
+    text = forecast_text(report, lang) + "\n\n" + t("weather_followup", lang)
     return answer(text, Service.WEATHER, lang)
 
 

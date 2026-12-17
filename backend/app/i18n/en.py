@@ -65,7 +65,7 @@ STRINGS: dict[str, str] = {
     "crop_followup": "📍 For another crop or district, tap *Home*.",
     "crop_unavailable": "Sorry, no rate is available for {crop} in {district} yet.",
     # Credit & certifications
-    "credit_menu": "*Credit information*\nWhich programme would you like to know about?",
+    "credit_menu": "*Credit information*\n{intro}\n\nWhich programme would you like to know about?",
     "cert_menu": "*Certifications*\n{intro}\n\nChoose your crop below to see which certificate is realistic for it.",
     "credit_disclaimer": "_From the project credit booklet (November 2026). Terms change and some details are still being checked. Confirm with the bank or office before you apply. We do not recommend any one bank or lender._",
     "cert_disclaimer": "_From the project certification notes (October 2026). Some details are still being checked. Confirm with Agriculture Extension or your buyer before you spend money._",
@@ -78,6 +78,11 @@ STRINGS: dict[str, str] = {
     "rag_source_credit": "Project credit booklet (November 2026)",
     "rag_source_cert": "Project certification notes (October 2026)",
     "rag_source_crops": "Crop rates",
+    "rag_source_weather": "Live weather forecast (Open-Meteo)",
+    "rag_weather_info": (
+        "Weather: Kisan Rahnuma gives a live 3-day weather forecast for {districts}, with farm advice on "
+        "irrigation, spraying and harvest. Tap *Weather* in the main menu, or ask about the weather in your district."
+    ),
     "ask_fallback": (
         "Sorry, this information is not currently available in my knowledge base.\n"
         "Try rephrasing, or use the main menu for weather, crop rates, credit and certifications."

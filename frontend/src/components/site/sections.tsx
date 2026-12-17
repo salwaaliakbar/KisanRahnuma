@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-import { FAQ, GOALS, SERVICES, SITE, STEPS, TEAM, TIMELINE, type Milestone, type Service } from "../../content/site";
+import { FAQ, GOALS, MONTHS, SERVICES, SITE, STEPS, TEAM, TEXT, TIMELINE, type Milestone, type Service } from "../../content/site";
+import type { Language } from "../../lib/i18n";
+import { useSiteLanguage } from "../../lib/siteLanguage";
 import {
   ArrowRightIcon,
   BadgeIcon,
@@ -72,7 +74,7 @@ function SectionLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link to={to} className="group inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900">
       {children}
-      <ArrowRightIcon width={18} height={18} className="transition-transform group-hover:translate-x-0.5" />
+      <ArrowRightIcon width={18} height={18} className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
     </Link>
   );
 }
@@ -80,34 +82,32 @@ function SectionLink({ to, children }: { to: string; children: ReactNode }) {
 /* ---------- hero ---------- */
 
 export function Hero() {
+  const { tr, list } = useSiteLanguage();
   return (
     <section className="relative overflow-hidden bg-brand-950 text-white">
       <FieldLines />
       <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
         <div>
-          <p className="text-sm font-medium text-wheat-300">For the farmers of {SITE.districts.join(", ")} and all of Sindh</p>
+          <p className="text-sm font-medium text-wheat-300">{tr(TEXT.heroEyebrow, { districts: list(SITE.districts) })}</p>
           <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
-            Farming advice in your pocket, <span className="text-wheat-300">in your language.</span>
+            {tr(TEXT.heroTitle)} <span className="text-wheat-300">{tr(TEXT.heroTitleHighlight)}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">
-            KisanRahnuma is a free WhatsApp assistant for farmers. Get weather alerts, crop rates, credit and
-            certification guidance, and answers to farming questions in Sindhi, Urdu and English.
-          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">{tr(TEXT.heroIntro)}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <WhatsAppButton size="lg" />
             <Link
               to="/services"
               className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5"
             >
-              Explore services
+              {tr(TEXT.exploreServices)}
               <ArrowRightIcon width={18} height={18} className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
             </Link>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-200">
-            {["Free for every farmer", "No app, no sign-up", "Answers any time of day"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
+            {TEXT.heroPerks.map((perk) => (
+              <li key={perk.en} className="flex items-center gap-1.5">
                 <CheckIcon width={16} height={16} className="text-wheat-300" />
-                {t}
+                {tr(perk)}
               </li>
             ))}
           </ul>
@@ -118,9 +118,22 @@ export function Hero() {
   );
 }
 
-function PhoneMockup() {
+/** Shows `template` with its `{name}` placeholder replaced by `bold` in bold. */
+function withBold(template: string, name: string, bold: string) {
+  const [before, after = ""] = template.split(`{${name}}`);
   return (
-    <div className="mx-auto w-full max-w-[320px]" aria-label="Example WhatsApp conversation with KisanRahnuma" role="img">
+    <>
+      {before}
+      <b>{bold}</b>
+      {after}
+    </>
+  );
+}
+
+function PhoneMockup() {
+  const { tr, dir } = useSiteLanguage();
+  return (
+    <div className="mx-auto w-full max-w-[320px]" aria-label={tr(TEXT.mockLabel)} role="img">
       <div className="rounded-[2.5rem] border-[10px] border-brand-900 bg-brand-900 shadow-2xl shadow-black/50 ring-1 ring-white/10">
         <div className="overflow-hidden rounded-[1.8rem] bg-[#efe7dd]">
           <div className="flex items-center gap-2.5 bg-[#075e54] px-4 py-3 text-white">
@@ -129,29 +142,29 @@ function PhoneMockup() {
             </span>
             <div className="leading-tight">
               <p className="text-sm font-semibold">KisanRahnuma</p>
-              <p className="text-[11px] text-white/75">online</p>
+              <p className="text-[11px] text-white/75">{tr(TEXT.mockOnline)}</p>
             </div>
           </div>
           <div className="space-y-2 px-3 py-4 text-[13px] leading-snug text-ink">
-            <Bubble me>Hi</Bubble>
+            <Bubble me>{tr(TEXT.mockHi)}</Bubble>
             <Bubble>
-              Welcome to <b>KisanRahnuma</b>! What would you like to know?
+              {withBold(tr(TEXT.mockWelcome), "brand", tr(TEXT.mockBrand))}
               <div className="mt-2 grid gap-1">
-                {["Weather", "Crop Rates", "Ask Anything"].map((o) => (
-                  <span key={o} className="rounded-md border border-line bg-white py-1 text-center text-[12px] font-medium text-[#027eb5]">
-                    {o}
+                {TEXT.mockOptions.map((o) => (
+                  <span key={o.en} className="rounded-md border border-line bg-white py-1 text-center text-[12px] font-medium text-[#027eb5]">
+                    {tr(o)}
                   </span>
                 ))}
               </div>
             </Bubble>
             <Bubble me>
-              <span lang="sd" dir="rtl" className="block text-right">
-                ڪڻڪ ڪڏهن پوکجي؟
+              <span dir={dir} className="block text-start">
+                {tr(TEXT.mockQuestion)}
               </span>
             </Bubble>
             <Bubble>
-              In upper Sindh, sow wheat between <b>1 and 30 November</b>. Late sowing can reduce yield.
-              <p className="mt-1.5 text-[11px] text-ink-3">Was this helpful? 👍 👎</p>
+              {withBold(tr(TEXT.mockAnswer), "bold", tr(TEXT.mockAnswerBold))}
+              <p className="mt-1.5 text-[11px] text-ink-3">{tr(TEXT.mockHelpful)} 👍 👎</p>
             </Bubble>
           </div>
         </div>
@@ -171,20 +184,15 @@ function Bubble({ me = false, children }: { me?: boolean; children: ReactNode })
 /* ---------- stats ---------- */
 
 export function Stats() {
-  const stats = [
-    { value: "5", label: "farmer services" },
-    { value: "3", label: "languages: Sindhi, Urdu, English" },
-    { value: "3", label: "pilot districts in Sindh" },
-    { value: "0", label: "phone numbers in usage records" },
-  ];
+  const { tr } = useSiteLanguage();
   return (
     <section className="border-b border-line bg-white">
       <Container>
         <ul className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-line">
-          {stats.map((s, i) => (
-            <li key={s.label} className={`flex items-baseline gap-3 py-6 md:py-8 ${i > 0 ? "md:ps-6" : ""}`}>
+          {TEXT.stats.map((s, i) => (
+            <li key={s.label.en} className={`flex items-baseline gap-3 py-6 md:py-8 ${i > 0 ? "md:ps-6" : ""}`}>
               <span className="font-display text-4xl font-semibold tabular-nums text-brand-700">{s.value}</span>
-              <span className="text-sm leading-snug text-ink-2">{s.label}</span>
+              <span className="text-sm leading-snug text-ink-2">{tr(s.label)}</span>
             </li>
           ))}
         </ul>
@@ -195,67 +203,39 @@ export function Stats() {
 
 /* ---------- about ---------- */
 
-const PILLARS = [
-  {
-    icon: GlobeIcon,
-    title: "In the farmer’s language",
-    text: "Every answer is available in Sindhi, Urdu and English, written in plain words.",
-  },
-  {
-    icon: SunCloudIcon,
-    title: "Built for a changing climate",
-    text: "Heat waves, floods and erratic rain are hitting Sindh harder. Timely, local advice helps farmers adapt.",
-  },
-  {
-    icon: ShieldIcon,
-    title: "Private by design",
-    text: "Farmers choose whether usage is recorded. Records are anonymous and never hold a phone number.",
-  },
-];
+const PILLAR_ICONS = [GlobeIcon, SunCloudIcon, ShieldIcon];
 
 export function AboutSection({ full = false }: { full?: boolean }) {
+  const { tr, list } = useSiteLanguage();
   return (
     <section className="py-20">
       <Container className="grid gap-12 lg:grid-cols-2 lg:items-start">
         <div>
-          <SectionHeading
-            eyebrow="About KisanRahnuma"
-            title="A trusted guide (rahnuma) for every kisan"
-          />
+          <SectionHeading eyebrow={tr(TEXT.aboutEyebrow)} title={tr(TEXT.aboutTitle)} />
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink-2">
-            <p>
-              Small farmers in Sindh make big decisions every season, often without timely information on weather,
-              prices or support schemes. Extension services are stretched thin, and most digital tools are in
-              English or need a smartphone app.
-            </p>
-            <p>
-              KisanRahnuma meets farmers where they already are: on WhatsApp. One message brings reliable, local
-              advice in their own language, any time of day.
-            </p>
-            {full && (
-              <p>
-                The project runs from October 2026 to February 2027. It starts with a pilot in {SITE.districts.join(", ")}
-                , gathers feedback on every answer, and uses what farmers tell us to improve the service before it
-                grows to more districts.
-              </p>
-            )}
+            <p>{tr(TEXT.aboutP1)}</p>
+            <p>{tr(TEXT.aboutP2)}</p>
+            {full && <p>{tr(TEXT.aboutP3, { districts: list(SITE.districts) })}</p>}
           </div>
           {!full && (
             <div className="mt-6">
-              <SectionLink to="/about">More about the project</SectionLink>
+              <SectionLink to="/about">{tr(TEXT.aboutMore)}</SectionLink>
             </div>
           )}
         </div>
         <ul className="divide-y divide-line border-y border-line lg:mt-14">
-          {PILLARS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-4 py-6">
+          {TEXT.pillars.map(({ title, text }, i) => {
+            const Icon = PILLAR_ICONS[i];
+            return (
+            <li key={title.en} className="flex gap-4 py-6">
               <Icon width={26} height={26} className="mt-0.5 shrink-0 text-brand-600" />
               <div>
-                <h3 className="text-lg font-semibold text-brand-950">{title}</h3>
-                <p className="mt-1 leading-relaxed text-ink-2">{text}</p>
+                <h3 className="text-lg font-semibold text-brand-950">{tr(title)}</h3>
+                <p className="mt-1 leading-relaxed text-ink-2">{tr(text)}</p>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </Container>
     </section>
@@ -263,15 +243,10 @@ export function AboutSection({ full = false }: { full?: boolean }) {
 }
 
 export function MissionVision() {
+  const { tr } = useSiteLanguage();
   const items = [
-    {
-      title: "Mission",
-      text: "Give every small farmer in Sindh free, timely and trustworthy farming advice in their own language, through the phone they already use.",
-    },
-    {
-      title: "Vision",
-      text: "Resilient farming communities that grow more with less water and fewer chemicals, earn fair prices, and stay ahead of climate risks.",
-    },
+    { title: tr(TEXT.mission), text: tr(TEXT.missionText) },
+    { title: tr(TEXT.vision), text: tr(TEXT.visionText) },
   ];
   return (
     <section className="bg-white py-20">
@@ -306,15 +281,12 @@ const SERVICE_TINT: Record<Service["key"], string> = {
 };
 
 export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
+  const { tr } = useSiteLanguage();
   return (
     <section className={detailed ? "py-20" : "bg-white py-20"}>
       <Container>
         {!detailed && (
-          <SectionHeading
-            eyebrow="Services"
-            title="Everything a farmer needs, in one chat"
-            intro="Five services, available in a single WhatsApp conversation. Tap a button or just type your question."
-          />
+          <SectionHeading eyebrow={tr(TEXT.navServices)} title={tr(TEXT.servicesTitle)} intro={tr(TEXT.servicesIntro)} />
         )}
         <div className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${detailed ? "" : "mt-12"}`}>
           {SERVICES.map((s) => {
@@ -324,14 +296,14 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
                 <span className={`grid h-12 w-12 place-items-center rounded-xl ${SERVICE_TINT[s.key]}`}>
                   <Icon width={24} height={24} />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold text-brand-950">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-ink-2">{s.summary}</p>
+                <h3 className="mt-5 text-lg font-semibold text-brand-950">{tr(s.title)}</h3>
+                <p className="mt-2 leading-relaxed text-ink-2">{tr(s.summary)}</p>
                 {detailed && (
                   <ul className="mt-4 space-y-2 text-sm text-ink-2">
                     {s.points.map((p) => (
-                      <li key={p} className="flex gap-2">
+                      <li key={p.en} className="flex gap-2">
                         <CheckIcon width={18} height={18} className="shrink-0 text-brand-600" />
-                        {p}
+                        {tr(p)}
                       </li>
                     ))}
                   </ul>
@@ -341,17 +313,15 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
           })}
           <article className="flex flex-col justify-between rounded-2xl bg-brand-800 p-6 text-white">
             <div>
-              <h3 className="font-display text-2xl font-semibold">Try it now</h3>
-              <p className="mt-2 text-brand-100">
-                Say “Hi” and the assistant will guide you. It takes less than a minute to get started.
-              </p>
+              <h3 className="font-display text-2xl font-semibold">{tr(TEXT.tryNow)}</h3>
+              <p className="mt-2 text-brand-100">{tr(TEXT.tryNowText)}</p>
             </div>
             <WhatsAppButton className="mt-6 self-start" />
           </article>
         </div>
         {!detailed && (
           <div className="mt-8">
-            <SectionLink to="/services">See service details</SectionLink>
+            <SectionLink to="/services">{tr(TEXT.seeServiceDetails)}</SectionLink>
           </div>
         )}
       </Container>
@@ -360,14 +330,15 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
 }
 
 export function HowItWorks() {
+  const { tr } = useSiteLanguage();
   return (
     <section className="py-20">
       <Container>
-        <SectionHeading eyebrow="How it works" title="From “Hi” to helpful advice in four steps" />
+        <SectionHeading eyebrow={tr(TEXT.howEyebrow)} title={tr(TEXT.howTitle)} />
         {/* A path of numbered steps: vertical on phones, one row on large screens. */}
         <ol className="relative mt-12 grid gap-8 lg:grid-cols-4 lg:gap-6">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative flex gap-5 lg:block">
+            <li key={s.title.en} className="relative flex gap-5 lg:block">
               {i < STEPS.length - 1 && (
                 <span
                   aria-hidden
@@ -378,8 +349,8 @@ export function HowItWorks() {
                 {i + 1}
               </span>
               <div>
-                <h3 className="font-semibold text-brand-950 lg:mt-5">{s.title}</h3>
-                <p className="mt-1.5 leading-relaxed text-ink-2 lg:pe-4">{s.text}</p>
+                <h3 className="font-semibold text-brand-950 lg:mt-5">{tr(s.title)}</h3>
+                <p className="mt-1.5 leading-relaxed text-ink-2 lg:pe-4">{tr(s.text)}</p>
               </div>
             </li>
           ))}
@@ -391,32 +362,30 @@ export function HowItWorks() {
 
 /* ---------- climate & sustainability ---------- */
 
+const CLIMATE_ICONS = [DropletIcon, SunCloudIcon, LeafIcon];
+
 export function ClimateGoals() {
+  const { tr } = useSiteLanguage();
   return (
     <section className="relative overflow-hidden bg-sky-soft py-20">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <div>
-            <SectionHeading
-              eyebrow="Climate & sustainability"
-              title="Helping farms adapt to a changing climate"
-              intro="Pakistan is among the countries most affected by climate change, and Sindh’s farmers feel it first: the 2022 floods, record heat and shifting rains. KisanRahnuma turns climate and market data into simple, timely actions."
-            />
+            <SectionHeading eyebrow={tr(TEXT.climateEyebrow)} title={tr(TEXT.climateTitle)} intro={tr(TEXT.climateIntro)} />
             <ul className="mt-6 space-y-3 text-ink-2">
-              {[
-                { icon: DropletIcon, t: "Water-smart irrigation timed to the forecast" },
-                { icon: SunCloudIcon, t: "Early alerts for heat, frost, wind and rain" },
-                { icon: LeafIcon, t: "Guidance on organic and good-practice farming" },
-              ].map(({ icon: Icon, t }) => (
-                <li key={t} className="flex items-center gap-3">
-                  <Icon width={20} height={20} className="shrink-0 text-sky-deep" />
-                  {t}
-                </li>
-              ))}
+              {TEXT.climatePoints.map((point, i) => {
+                const Icon = CLIMATE_ICONS[i];
+                return (
+                  <li key={point.en} className="flex items-center gap-3">
+                    <Icon width={20} height={20} className="shrink-0 text-sky-deep" />
+                    {tr(point)}
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div>
-            <p className="text-sm font-semibold text-ink-2">Contributing to the UN Sustainable Development Goals</p>
+            <p className="text-sm font-semibold text-ink-2">{tr(TEXT.sdgIntro)}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {GOALS.map((g) => (
                 <div key={g.sdg} className="flex gap-3 rounded-2xl bg-white p-4 shadow-sm">
@@ -428,8 +397,8 @@ export function ClimateGoals() {
                     {g.sdg}
                   </span>
                   <div>
-                    <h3 className="font-semibold text-brand-950">{g.title}</h3>
-                    <p className="mt-0.5 text-sm text-ink-2">{g.text}</p>
+                    <h3 className="font-semibold text-brand-950">{tr(g.title)}</h3>
+                    <p className="mt-0.5 text-sm text-ink-2">{tr(g.text)}</p>
                   </div>
                 </div>
               ))}
@@ -455,45 +424,42 @@ function statusOf(m: Milestone, today = new Date()): Status {
   return "next";
 }
 
-function monthLabel(ym: string) {
+function monthLabel(ym: string, lang: Language) {
   const [y, m] = ym.split("-").map(Number);
-  return new Date(y, m - 1, 1).toLocaleString("en-GB", { month: "short", year: "numeric" });
+  return `${MONTHS[lang][m - 1]} ${y}`;
 }
 
-const STATUS_UI: Record<Status, { label: string; dot: string; chip: string }> = {
-  done: { label: "Completed", dot: "bg-brand-600 text-white", chip: "bg-brand-50 text-brand-700" },
-  now: { label: "In progress", dot: "bg-wheat-500 text-brand-950 ring-4 ring-wheat-300/50", chip: "bg-wheat-100 text-wheat-700" },
-  next: { label: "Upcoming", dot: "bg-white text-ink-3 border-2 border-line", chip: "bg-canvas text-ink-3" },
+const STATUS_UI: Record<Status, { label: typeof TEXT.statusDone; dot: string; chip: string }> = {
+  done: { label: TEXT.statusDone, dot: "bg-brand-600 text-white", chip: "bg-brand-50 text-brand-700" },
+  now: { label: TEXT.statusNow, dot: "bg-wheat-500 text-brand-950 ring-4 ring-wheat-300/50", chip: "bg-wheat-100 text-wheat-700" },
+  next: { label: TEXT.statusNext, dot: "bg-white text-ink-3 border-2 border-line", chip: "bg-canvas text-ink-3" },
 };
 
 export function TimelineSection({ compact = false }: { compact?: boolean }) {
+  const { tr, lang } = useSiteLanguage();
   return (
     <section className={compact ? "bg-white py-20" : "py-20"}>
       <Container>
         {compact && (
-          <SectionHeading
-            eyebrow="Project timeline"
-            title="October 2026 to February 2027"
-            intro="Five months from field research to a working pilot with farmers."
-          />
+          <SectionHeading eyebrow={tr(TEXT.timelineEyebrow)} title={tr(TEXT.timelineTitle)} intro={tr(TEXT.timelineIntroShort)} />
         )}
-        <ol className={`relative ${compact ? "mt-12" : ""} space-y-6 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-0.5 before:bg-line`}>
+        <ol className={`relative ${compact ? "mt-12" : ""} space-y-6 before:absolute before:bottom-4 before:start-[19px] before:top-4 before:w-0.5 before:bg-line`}>
           {TIMELINE.map((m, i) => {
             const st = statusOf(m);
             const ui = STATUS_UI[st];
-            const when = m.start === m.end ? monthLabel(m.start) : `${monthLabel(m.start)} – ${monthLabel(m.end)}`;
+            const when = m.start === m.end ? monthLabel(m.start, lang) : `${monthLabel(m.start, lang)} – ${monthLabel(m.end, lang)}`;
             return (
-              <li key={m.title} className="relative flex gap-5">
+              <li key={m.title.en} className="relative flex gap-5">
                 <span className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold ${ui.dot}`}>
                   {st === "done" ? <CheckIcon width={18} height={18} /> : i + 1}
                 </span>
                 <div className="flex-1 rounded-2xl border border-line bg-white p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <p className="text-sm font-semibold text-wheat-700">{when}</p>
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${ui.chip}`}>{ui.label}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${ui.chip}`}>{tr(ui.label)}</span>
                   </div>
-                  <h3 className="mt-1.5 text-lg font-semibold text-brand-950">{m.title}</h3>
-                  <p className="mt-1.5 text-ink-2">{m.text}</p>
+                  <h3 className="mt-1.5 text-lg font-semibold text-brand-950">{tr(m.title)}</h3>
+                  <p className="mt-1.5 text-ink-2">{tr(m.text)}</p>
                 </div>
               </li>
             );
@@ -520,32 +486,31 @@ function initials(name: string) {
 const AVATAR_TINTS = ["bg-brand-100 text-brand-800", "bg-wheat-100 text-wheat-700", "bg-sky-soft text-sky-deep"];
 
 export function TeamSection({ limit }: { limit?: number }) {
+  const { tr } = useSiteLanguage();
   const members = limit ? TEAM.slice(0, limit) : TEAM;
   return (
     <section className="py-20">
       <Container>
         {limit && (
-          <SectionHeading
-            eyebrow="Our team"
-            title="The people behind KisanRahnuma"
-            intro="Agriculture, climate, technology and language experts working with farming communities."
-          />
+          <SectionHeading eyebrow={tr(TEXT.teamEyebrow)} title={tr(TEXT.teamTitle)} intro={tr(TEXT.teamIntroShort)} />
         )}
         <div className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${limit ? "mt-12" : ""}`}>
           {members.map((m, i) => (
-            <article key={`${m.role}-${i}`} className="rounded-2xl border border-line bg-white p-6">
+            <article key={m.name} className="rounded-2xl border border-line bg-white p-6">
               <span className={`font-display grid h-16 w-16 place-items-center rounded-2xl text-xl font-semibold ${AVATAR_TINTS[i % AVATAR_TINTS.length]}`}>
                 {initials(m.name)}
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-brand-950">{m.name}</h3>
-              <p className="text-sm font-medium text-wheat-700">{m.role}</p>
-              <p className="mt-2 text-ink-2">{m.bio}</p>
+              <h3 lang="en" className="mt-4 text-lg font-semibold text-brand-950">
+                {m.name}
+              </h3>
+              <p className="text-sm font-medium text-wheat-700">{tr(m.role)}</p>
+              <p className="mt-2 text-ink-2">{tr(m.bio)}</p>
             </article>
           ))}
         </div>
         {limit && TEAM.length > limit && (
           <div className="mt-8">
-            <SectionLink to="/team">Meet the whole team</SectionLink>
+            <SectionLink to="/team">{tr(TEXT.meetTeam)}</SectionLink>
           </div>
         )}
       </Container>
@@ -556,20 +521,21 @@ export function TeamSection({ limit }: { limit?: number }) {
 /* ---------- FAQ & call to action ---------- */
 
 export function FaqSection() {
+  const { tr } = useSiteLanguage();
   return (
     <section className="bg-white py-20">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-        <SectionHeading eyebrow="FAQ" title="Common questions" intro="Can’t find your answer? Send us a message." />
+        <SectionHeading eyebrow={tr(TEXT.faqEyebrow)} title={tr(TEXT.faqTitle)} intro={tr(TEXT.faqIntro)} />
         <div className="divide-y divide-line rounded-2xl border border-line">
           {FAQ.map((f) => (
-            <details key={f.q} className="group px-5 py-4">
+            <details key={f.q.en} className="group px-5 py-4">
               <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold text-brand-950">
-                {f.q}
+                {tr(f.q)}
                 <span className="faq-chevron grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-lg leading-none text-brand-700 transition-transform">
                   +
                 </span>
               </summary>
-              <p className="mt-3 leading-relaxed text-ink-2">{f.a}</p>
+              <p className="mt-3 leading-relaxed text-ink-2">{tr(f.a)}</p>
             </details>
           ))}
         </div>
@@ -579,23 +545,22 @@ export function FaqSection() {
 }
 
 export function CtaBand() {
+  const { tr } = useSiteLanguage();
   return (
     <section className="py-20">
       <Container>
         <div className="relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-14 text-center text-white sm:px-12">
           <FieldLines />
           <div className="relative">
-            <h2 className="font-display text-3xl font-semibold sm:text-4xl">Start a conversation with KisanRahnuma</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-brand-100">
-              Send “Hi” on WhatsApp and get farming advice in Sindhi, Urdu or English. Free for every farmer.
-            </p>
+            <h2 className="font-display text-3xl font-semibold sm:text-4xl">{tr(TEXT.ctaTitle)}</h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-brand-100">{tr(TEXT.ctaText)}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <WhatsAppButton size="lg" />
               <Link
                 to="/chat"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold transition hover:border-white/50 hover:bg-white/5"
               >
-                Try the web demo
+                {tr(TEXT.tryWebDemo)}
               </Link>
             </div>
           </div>

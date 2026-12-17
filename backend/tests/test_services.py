@@ -56,10 +56,10 @@ def test_info_services_load_topics():
         "zarkhez", "hari_card", "sindh_bank", "pm_youth", "ztbl", "interest_free", "other", "compare", "before_borrowing"
     }
     assert [t.id for t in CertificationService().topics()] == [
-        "cotton", "dates", "mango", "rice", "wheat", "other", "organic"
+        "cotton", "dates", "mango", "rice", "wheat", "other", "organic", "steps"
     ]
     assert CertificationService().intro() is not None
-    assert CreditService().intro() is None
+    assert CreditService().intro() is not None  # 'Which door is for me?' guide above the list
 
 
 def test_certification_answers_fit_one_whatsapp_message():
@@ -92,9 +92,9 @@ def test_certification_menu_with_intro_fits_one_whatsapp_message():
 
 def test_knowledge_search_matches_and_falls_back():
     kb = KnowledgeService()
-    assert kb.search("How to control pink bollworm?").topic_id == "cotton_pink_bollworm"
-    assert kb.search("When should I sow wheat").topic_id == "wheat_sowing_time"
-    assert kb.search("when to plant cotton").topic_id == "cotton_sowing"
+    assert kb.search("How do I use pesticide safely with a mask?").topic_id == "pesticide_safety"
+    assert kb.search("When should I sow wheat").topic_id == "wheat_season"
+    assert kb.search("how to level land with a laser leveller").topic_id == "land_levelling"
     assert kb.search("what is the price of gold") is None
     assert kb.search("") is None
 

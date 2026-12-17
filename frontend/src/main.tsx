@@ -4,11 +4,14 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
 import "./index.css";
+import { SiteLanguageProvider } from "./lib/siteLanguage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <SiteLanguageProvider>
+        <App />
+      </SiteLanguageProvider>
     </BrowserRouter>
   </StrictMode>,
 );

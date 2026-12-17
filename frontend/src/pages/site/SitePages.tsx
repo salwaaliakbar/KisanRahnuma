@@ -17,17 +17,22 @@ import {
   TimelineSection,
 } from "../../components/site/sections";
 import WhatsAppButton from "../../components/site/WhatsAppButton";
-import { SITE } from "../../content/site";
+import { SITE, TEXT } from "../../content/site";
+import { useSiteLanguage, type L } from "../../lib/siteLanguage";
 import { WHATSAPP_ENABLED } from "../../lib/whatsapp";
 
-function useTitle(title?: string) {
+/** Sets the browser tab title in the website's language; returns the translator for the page. */
+function usePage(title?: L) {
+  const page = useSiteLanguage();
+  const { tr } = page;
   useEffect(() => {
-    document.title = title ? `${title} · KisanRahnuma` : "KisanRahnuma: Farmer Assistant";
-  }, [title]);
+    document.title = title ? `${tr(title)} · KisanRahnuma` : tr(TEXT.homeTitle);
+  }, [title, tr]);
+  return page;
 }
 
 export function HomePage() {
-  useTitle();
+  usePage();
   return (
     <>
       <Hero />
@@ -45,14 +50,10 @@ export function HomePage() {
 }
 
 export function AboutPage() {
-  useTitle("About");
+  const { tr } = usePage(TEXT.navAbout);
   return (
     <>
-      <PageHeader
-        eyebrow="About"
-        title="Reliable farming advice for the farmers of Sindh"
-        intro="KisanRahnuma (“farmer’s guide”) is a WhatsApp chatbot that brings weather, market, credit and farming knowledge to small farmers in their own language."
-      />
+      <PageHeader eyebrow={tr(TEXT.navAbout)} title={tr(TEXT.aboutPageTitle)} intro={tr(TEXT.aboutPageIntro)} />
       <AboutSection full />
       <MissionVision />
       <ClimateGoals />
@@ -62,14 +63,10 @@ export function AboutPage() {
 }
 
 export function ServicesPage() {
-  useTitle("Services");
+  const { tr } = usePage(TEXT.navServices);
   return (
     <>
-      <PageHeader
-        eyebrow="Services"
-        title="Five services in one WhatsApp chat"
-        intro="Every service works in Sindhi, Urdu and English. Each answer ends with a quick “Was this helpful?” so we can keep improving."
-      />
+      <PageHeader eyebrow={tr(TEXT.navServices)} title={tr(TEXT.servicesPageTitle)} intro={tr(TEXT.servicesPageIntro)} />
       <ServicesSection detailed />
       <HowItWorks />
       <CtaBand />
@@ -78,14 +75,10 @@ export function ServicesPage() {
 }
 
 export function TimelinePage() {
-  useTitle("Timeline");
+  const { tr } = usePage(TEXT.navTimeline);
   return (
     <>
-      <PageHeader
-        eyebrow="Project timeline"
-        title="October 2026 to February 2027"
-        intro="From listening to farmers, to a working WhatsApp assistant, to a pilot in three districts of Sindh."
-      />
+      <PageHeader eyebrow={tr(TEXT.timelineEyebrow)} title={tr(TEXT.timelineTitle)} intro={tr(TEXT.timelinePageIntro)} />
       <TimelineSection />
       <CtaBand />
     </>
@@ -93,14 +86,10 @@ export function TimelinePage() {
 }
 
 export function TeamPage() {
-  useTitle("Team");
+  const { tr } = usePage(TEXT.navTeam);
   return (
     <>
-      <PageHeader
-        eyebrow="Our team"
-        title="The people behind KisanRahnuma"
-        intro="A team of agriculture, climate, technology and language specialists working alongside farming communities."
-      />
+      <PageHeader eyebrow={tr(TEXT.teamEyebrow)} title={tr(TEXT.teamTitle)} intro={tr(TEXT.teamPageIntro)} />
       <TeamSection />
       <CtaBand />
     </>
@@ -108,40 +97,34 @@ export function TeamPage() {
 }
 
 export function ContactPage() {
-  useTitle("Contact");
+  const { tr, list } = usePage(TEXT.navContact);
   const cards = [
     {
       icon: WhatsAppIcon,
-      title: "WhatsApp",
-      text: WHATSAPP_ENABLED
-        ? "Farmers: message us and the assistant replies instantly."
-        : "Our WhatsApp number launches soon. Until then, try the web version of the chatbot.",
-      action: <WhatsAppButton className="mt-5" label={WHATSAPP_ENABLED ? "Chat on WhatsApp" : "Open web chat"} />,
+      title: tr(TEXT.whatsApp),
+      text: tr(WHATSAPP_ENABLED ? TEXT.contactWhatsAppText : TEXT.contactWhatsAppSoon),
+      action: <WhatsAppButton className="mt-5" label={tr(WHATSAPP_ENABLED ? TEXT.chatOnWhatsApp : TEXT.openWebChat)} />,
     },
     {
       icon: MailIcon,
-      title: "Email",
-      text: "Partnerships, research and media enquiries.",
+      title: tr(TEXT.email),
+      text: tr(TEXT.contactEmailText),
       action: (
-        <a href={`mailto:${SITE.email}`} className="mt-5 inline-block font-semibold text-brand-700 hover:text-brand-900">
+        <a href={`mailto:${SITE.email}`} dir="ltr" className="mt-5 inline-block font-semibold text-brand-700 hover:text-brand-900">
           {SITE.email}
         </a>
       ),
     },
     {
       icon: PinIcon,
-      title: "Location",
-      text: `Working with farmers in ${SITE.districts.join(", ")}.`,
-      action: <p className="mt-5 font-semibold text-brand-950">{SITE.location}</p>,
+      title: tr(TEXT.location),
+      text: tr(TEXT.contactLocationText, { districts: list(SITE.districts) }),
+      action: <p className="mt-5 font-semibold text-brand-950">{tr(SITE.location)}</p>,
     },
   ];
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title="Get in touch"
-        intro="Farmers can reach the assistant on WhatsApp any time. For partnerships and everything else, contact the team."
-      />
+      <PageHeader eyebrow={tr(TEXT.navContact)} title={tr(TEXT.contactTitle)} intro={tr(TEXT.contactIntro)} />
       <section className="py-20">
         <Container className="grid gap-5 md:grid-cols-3">
           {cards.map(({ icon: Icon, title, text, action }) => (

@@ -199,7 +199,7 @@ class ConversationService:
         self.crops = crops or CropService()
         self.credit = credit or CreditService()
         self.certifications = certifications or CertificationService()
-        self.knowledge = knowledge or KnowledgeService()
+        self.knowledge = knowledge or KnowledgeService(weather=self.weather)
 
         self._handlers: dict[S, Handler] = {
             S.CHOOSE_LANGUAGE: self._on_choose_language,
@@ -528,7 +528,7 @@ class ConversationService:
         return [self._answer_question(turn)] if turn.text else None
 
     def _answer_question(self, turn: Turn) -> OutboundMessage:
-        result = self.knowledge.ask(turn.message.text or "", turn.lang)
+        result = self.knowledge.ask(turn.message.text or "", turn.lang, turn.farmer.district)
         # Only the matched topic id is recorded, never the farmer's question text.
         if result:
             self.usage.record(turn.farmer, turn.session.id, Service.ASK_ANYTHING, "question_answered", {"topic": result.topic_id})

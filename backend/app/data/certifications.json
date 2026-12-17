@@ -1,5 +1,5 @@
 {
-  "_note": "Certification content from 'Certification Options for Farmers' (Kisan Rahnuma knowledge base, prepared 14 Oct 2026, Sukkur IBA University). Organised by crop, because farmers know their crop rather than certificate names; organic gets its own entry because it applies to every crop. The general guidance ('start here') is the menu intro, shown with the list of crops. Only VERIFIED or CORROBORATED facts and the document's draft farmer messages (section 4) are shown to farmers; SINGLE-SOURCE facts are attributed ('Dawn reports'); NOT VERIFIED, NOT FOUND and FROM MEETING items are left out (see _pending). Each topic's _status names the document sections and _sources numbers it is built from. Urdu/Sindhi are machine-drafted and must be checked (Prof. Dr Altaf) before use. Each answer must stay under 1,024 characters in every language (tests/test_services.py).",
+  "_note": "Certification content from 'Certification Options for Farmers' (Kisan Rahnuma knowledge base, prepared 14 Oct 2026, Sukkur IBA University). Organised by crop, because farmers know their crop rather than certificate names; organic gets its own entry because it applies to every crop. The general guidance ('start here') is the menu intro, shown with the list of crops. Only VERIFIED or CORROBORATED facts and the document's draft farmer messages (section 4) are shown to farmers; SINGLE-SOURCE facts are attributed ('Dawn reports'); NOT VERIFIED, NOT FOUND and FROM MEETING items are left out (see _pending). Each topic's _status names the document sections and _sources numbers it is built from. Urdu/Sindhi are machine-drafted and must be checked (Prof. Dr Altaf) before use. Each answer must stay under 1,024 characters in every language (tests/test_services.py). Updated December 2026 to match the farmer booklet (Session 1, v3): intro, rice and dates wording from page 15, and the '5 steps' topic from page 17.",
   "_sources": {
     "1": "IPO Pakistan, notified GIs: https://ipo.gov.pk/gi_notifiedGIs",
     "2": "MDPI Sustainability (2025), GIs in Pakistan: https://www.mdpi.com/2071-1050/17/11/5114",
@@ -24,11 +24,11 @@
     "Organic banana and Nizamo farm, Tando Jam (FROM MEETING, not checked)."
   ],
   "intro": {
-    "_status": "Section 4 message 1, the 'How to use' guidance and the group route (CORROBORATED). Shown above the crop list.",
+    "_status": "Booklet Session 1 v3, pages 15 and 16 (route by crop; no price guarantee). Shown above the crop list.",
     "summary": {
-      "en": "A certificate shows buyers that your crop meets a standard. Small farmers rarely get one alone: it usually comes through a buyer, exporter, ginner or farmer group.",
-      "ur": "سرٹیفکیٹ خریدار کو بتاتا ہے کہ آپ کی فصل ایک معیار پر پوری اترتی ہے۔ چھوٹا کسان عموماً اکیلے یہ حاصل نہیں کرتا: یہ زیادہ تر خریدار، ایکسپورٹر، جننگ فیکٹری یا کسان گروپ کے ذریعے ملتا ہے۔",
-      "sd": "سرٽيفڪيٽ خريدار کي ٻڌائي ٿو ته توهان جو فصل هڪ معيار تي پورو آهي. ننڍو هاري عام طور تي اڪيلو اهو حاصل نٿو ڪري: اهو گهڻو ڪري خريدار، ايڪسپورٽر، جننگ فيڪٽري يا هارين جي گروپ ذريعي ملي ٿو."
+      "en": "A farmer doesn't get a certificate alone. It comes through a buyer, exporter, factory or a farmers' group. A certificate tells the buyer the crop was grown with good practices.",
+      "ur": "سرٹیفکیٹ اکیلا کسان نہیں لیتا۔ یہ خریدار، ایکسپورٹر، فیکٹری یا کسانوں کے گروپ کے ذریعے آتا ہے۔ سرٹیفکیٹ خریدار کو بتاتا ہے کہ فصل اچھے طریقوں سے اگائی گئی ہے۔",
+      "sd": "سرٽيفڪيٽ اڪيلو هاري نٿو وٺي. اهو خريدار، ايڪسپورٽر، ڪارخاني يا هارين جي گروپ ذريعي اچي ٿو. سرٽيفڪيٽ خريدار کي ٻڌائي ٿو ته فصل سٺن طريقن سان پوکيل آهي."
     },
     "sections": [
       {
@@ -39,19 +39,14 @@
         },
         "items": [
           {
-            "en": "Ask your ginner, exporter or a programme partner which certificate they want",
-            "ur": "اپنی جننگ فیکٹری، ایکسپورٹر یا پروگرام پارٹنر سے پوچھیں کہ انہیں کون سا سرٹیفکیٹ چاہیے",
-            "sd": "پنهنجي جننگ فيڪٽري، ايڪسپورٽر يا پروگرام پارٽنر کان پڇو ته کين ڪهڙو سرٽيفڪيٽ گهرجي"
+            "en": "Ask your factory, exporter or the Agriculture Extension department",
+            "ur": "اپنی فیکٹری، ایکسپورٹر یا محکمہ زراعت توسیع سے پوچھیں",
+            "sd": "پنهنجي ڪارخاني، ايڪسپورٽر يا زرعي توسيع کاتي کان پڇو"
           },
           {
-            "en": "Join a group: farmers certified together pay much less",
-            "ur": "گروپ میں شامل ہوں: کسان مل کر سرٹیفیکیشن کروائیں تو خرچ بہت کم ہوتا ہے",
-            "sd": "گروپ ۾ شامل ٿيو: هاري گڏجي سرٽيفڪيشن ڪرائين ته خرچ گهڻو گهٽ ٿئي ٿو"
-          },
-          {
-            "en": "It takes time, and a higher price is not guaranteed",
-            "ur": "اس میں وقت لگتا ہے، اور زیادہ قیمت کی کوئی ضمانت نہیں",
-            "sd": "ان ۾ وقت لڳي ٿو، ۽ وڌيڪ قيمت جي ڪا ضمانت ناهي"
+            "en": "A certificate does not guarantee a higher price, but costs can fall and the market door opens",
+            "ur": "سرٹیفکیٹ زیادہ قیمت کی ضمانت نہیں، مگر خرچ کم ہو سکتا ہے اور منڈی کا دروازہ کھلتا ہے",
+            "sd": "سرٽيفڪيٽ وڌيڪ اگهه جي ضمانت ناهي، پر خرچ گهٽجي سگهي ٿو ۽ مارڪيٽ جو دروازو کلي ٿو"
           }
         ]
       }
@@ -61,7 +56,14 @@
     {
       "id": "cotton",
       "_status": "Sections 2 (cotton row), 3.2 and 3.3; section 4 message 2. Scale and free cost VERIFIED/CORROBORATED (sources BC, 5); CABI Sindh CORROBORATED (5); REEL Ghotki CORROBORATED (ILO). Partner for our districts NOT VERIFIED: not named. CCRI project is not in our districts (4): not mentioned.",
-      "aliases": ["better cotton", "bci", "reel", "reel cotton", "kapas", "phutti"],
+      "aliases": [
+        "better cotton",
+        "bci",
+        "reel",
+        "reel cotton",
+        "kapas",
+        "phutti"
+      ],
       "label": {
         "en": "Cotton",
         "ur": "کپاس",
@@ -131,7 +133,13 @@
     {
       "id": "dates",
       "_status": "Sections 2 (dates row), 3.1, 3.4 and 3.7; section 4 messages 3 and 4. Aseel GI registration VERIFIED (1, 2). Organic 3-year conversion CORROBORATED. Processor standards (HACCP/ISO 22000/Halal) from 3.7. GI area, fee and 10-year term NOT VERIFIED/SINGLE-SOURCE: omitted.",
-      "aliases": ["aseel", "aseel dates", "khajoor", "khajur", "gi"],
+      "aliases": [
+        "aseel",
+        "aseel dates",
+        "khajoor",
+        "khajur",
+        "gi"
+      ],
       "label": {
         "en": "Dates (Aseel)",
         "ur": "کھجور (اصیل)",
@@ -143,9 +151,9 @@
         "sd": "کجور: اصيل جي آءِ ۽ آرگينڪ"
       },
       "summary": {
-        "en": "For dates, the value is in processing and export, so certificates come through grower groups and processors.",
-        "ur": "کھجور میں اصل فائدہ پروسیسنگ اور برآمد میں ہے، اس لیے سرٹیفکیٹ کاشتکار گروپوں اور پروسیسرز کے ذریعے ملتے ہیں۔",
-        "sd": "کجور ۾ اصل فائدو پروسيسنگ ۽ برآمد ۾ آهي، ان ڪري سرٽيفڪيٽ هارين جي گروپن ۽ پروسيسرن ذريعي ملن ٿا."
+        "en": "For dates, the route is the \"Aseel dates\" name (GI) and clean processing. Certificates come through grower groups and processors.",
+        "ur": "کھجور کے لیے راستہ ہے \"اصیل کھجور\" کا نام (GI) اور صاف پروسیسنگ۔ سرٹیفکیٹ کاشتکار گروپوں اور پروسیسرز کے ذریعے آتے ہیں۔",
+        "sd": "کجيءَ لاءِ رستو آهي \"اصيل کجي\" جو نالو (GI) ۽ صاف پروسيسنگ. سرٽيفڪيٽ آبادگارن جي گروپن ۽ پروسيسرن ذريعي اچن ٿا."
       },
       "sections": [
         {
@@ -210,7 +218,16 @@
     {
       "id": "mango",
       "_status": "Sections 2 (mango row), 3.1, 3.5 and 3.6; section 4 messages 4 and 5. Sindhri GI VERIFIED (1, 3). GlobalG.A.P. growers SINGLE-SOURCE, attributed to Dawn (9). Export steps from 3.6 (7). Whether the GI covers Sukkur/Khairpur NOT VERIFIED: not claimed.",
-      "aliases": ["sindhri", "sindhri mango", "aam", "globalgap", "global gap", "globalg.a.p.", "export", "phytosanitary"],
+      "aliases": [
+        "sindhri",
+        "sindhri mango",
+        "aam",
+        "globalgap",
+        "global gap",
+        "globalg.a.p.",
+        "export",
+        "phytosanitary"
+      ],
       "label": {
         "en": "Mango (Sindhri)",
         "ur": "آم (سندھڑی)",
@@ -284,7 +301,13 @@
     {
       "id": "rice",
       "_status": "Sections 2 (rice row), 3.1 and 3.6; section 4 message 5. EU limits and extra checks CORROBORATED (6). Basmati first GI VERIFIED (1, 2). Old interception counts (61/106/30) NOT VERIFIED: omitted.",
-      "aliases": ["chawal", "basmati", "paddy", "residue", "aflatoxin"],
+      "aliases": [
+        "chawal",
+        "basmati",
+        "paddy",
+        "residue",
+        "aflatoxin"
+      ],
       "label": {
         "en": "Rice",
         "ur": "چاول",
@@ -296,9 +319,9 @@
         "sd": "چانور: برآمد لاءِ محفوظ اسپري"
       },
       "summary": {
-        "en": "Rice farmers do not need a certificate of their own, but exporters must meet strict EU limits. Safe spraying matters more than any certificate.",
-        "ur": "چاول کے کسان کو اپنا سرٹیفکیٹ نہیں چاہیے، لیکن ایکسپورٹر کو یورپی یونین کی سخت حدیں پوری کرنی ہوتی ہیں۔ محفوظ اسپرے کسی بھی سرٹیفکیٹ سے زیادہ اہم ہے۔",
-        "sd": "چانورن جي هاريءَ کي پنهنجو سرٽيفڪيٽ نه گهرجي، پر ايڪسپورٽر کي يورپي يونين جون سخت حدون پوريون ڪرڻيون پون ٿيون. محفوظ اسپري ڪنهن به سرٽيفڪيٽ کان وڌيڪ اهم آهي."
+        "en": "Rice farmers do not need a certificate of their own. The route is safe spraying and dry storage: exporters must meet strict EU limits for pesticide residue and aflatoxin.",
+        "ur": "چاول کے کسان کو اپنا سرٹیفکیٹ نہیں چاہیے۔ راستہ ہے محفوظ اسپرے اور خشک ذخیرہ: ایکسپورٹرز کو دوا کی باقیات اور افلاٹاکسن کی یورپی سخت حدیں پوری کرنی ہوتی ہیں۔",
+        "sd": "چانورن جي هاريءَ کي پنهنجو سرٽيفڪيٽ نه گهرجي. رستو آهي محفوظ اسپري ۽ سُڪو ذخيرو: ايڪسپورٽرن کي دوا جي بقايا ۽ افلاٽاڪسن جون يورپي سخت حدون پوريون ڪرڻيون پون ٿيون."
       },
       "sections": [
         {
@@ -341,6 +364,11 @@
               "en": "Wait the stated days between the last spray and harvest",
               "ur": "آخری اسپرے اور کٹائی کے درمیان بتائے گئے دن انتظار کریں",
               "sd": "آخري اسپري ۽ لاباري جي وچ ۾ ٻڌايل ڏينهن انتظار ڪريو"
+            },
+            {
+              "en": "Dry the grain and store it in a raised, dry place: wet grain gets toxic mould and is rejected",
+              "ur": "اناج سکھا کر اونچی اور خشک جگہ پر رکھیں: گیلے اناج میں زہریلی پھپھوندی لگتی ہے اور وہ رد ہو جاتا ہے",
+              "sd": "اناج سُڪائي مٿانهين ۽ سُڪي جاءِ تي رکو: آلي اناج ۾ زهريلي ڦڦوندي لڳي ٿي ۽ اهو رد ٿئي ٿو"
             }
           ]
         }
@@ -349,7 +377,13 @@
     {
       "id": "wheat",
       "_status": "Sections 2 (wheat row) and 3.6; section 4 message 6. FSC&RD enforcement from PID (8). Sukkur FSC&RD office NOT VERIFIED: omitted.",
-      "aliases": ["gandum", "seed", "seeds", "beej", "certified seed"],
+      "aliases": [
+        "gandum",
+        "seed",
+        "seeds",
+        "beej",
+        "certified seed"
+      ],
       "label": {
         "en": "Wheat & seed",
         "ur": "گندم اور بیج",
@@ -395,7 +429,14 @@
     {
       "id": "other",
       "_status": "Section 2 (sugarcane row: none found) and 3.5 (GlobalG.A.P. is mainly for fruit and vegetables, group option CORROBORATED). Banana NOT VERIFIED: omitted.",
-      "aliases": ["sugarcane", "ganna", "kamand", "vegetables", "sabzi", "fruit"],
+      "aliases": [
+        "sugarcane",
+        "ganna",
+        "kamand",
+        "vegetables",
+        "sabzi",
+        "fruit"
+      ],
       "label": {
         "en": "Sugarcane & other",
         "ur": "گنا اور دیگر",
@@ -441,7 +482,11 @@
     {
       "id": "organic",
       "_status": "Section 3.4; section 4 message 3. Conversion periods and group route CORROBORATED; Sindh rules and domestic label NOT FOUND (stated as 'none found'). Certifier names, offices and fees NOT VERIFIED: omitted.",
-      "aliases": ["organic", "namiyati", "ics"],
+      "aliases": [
+        "organic",
+        "namiyati",
+        "ics"
+      ],
       "label": {
         "en": "Organic (any crop)",
         "ur": "آرگینک (ہر فصل)",
@@ -517,6 +562,93 @@
               "en": "We found no Sindh or national organic scheme for the local market yet",
               "ur": "مقامی منڈی کے لیے ابھی تک سندھ یا قومی سطح کی کوئی آرگینک اسکیم نہیں ملی",
               "sd": "مقامي منڊي لاءِ اڃا تائين سنڌ يا قومي سطح جي ڪا آرگينڪ اسڪيم نه ملي"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "_status": "Booklet Session 1 v3, page 17 (5 steps to a certificate). Contact numbers are left out until the team fills them in.",
+      "aliases": [
+        "steps",
+        "how to get",
+        "apply",
+        "inspection",
+        "farmer field school",
+        "qadam"
+      ],
+      "label": {
+        "en": "5 steps to a certificate",
+        "ur": "سرٹیفکیٹ تک 5 قدم",
+        "sd": "سرٽيفڪيٽ تائين 5 قدم"
+      },
+      "title": {
+        "en": "5 steps to a certificate",
+        "ur": "سرٹیفکیٹ تک 5 قدم",
+        "sd": "سرٽيفڪيٽ تائين 5 قدم"
+      },
+      "summary": {
+        "en": "How a farmer gets from today to a certified sale.",
+        "ur": "کسان آج سے سرٹیفکیٹ والی فروخت تک کیسے پہنچے۔",
+        "sd": "هاري اڄ کان سرٽيفڪيٽ واري وڪري تائين ڪيئن پهچي."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "The steps",
+            "ur": "قدم",
+            "sd": "قدم"
+          },
+          "items": [
+            {
+              "en": "Ask a buyer: ask your factory, exporter or Agriculture Extension which programme is running",
+              "ur": "خریدار سے پوچھیں: اپنی فیکٹری، ایکسپورٹر یا محکمہ زراعت توسیع سے پوچھیں کہ کون سا پروگرام چل رہا ہے",
+              "sd": "خريدار کان پڇو: پنهنجي ڪارخاني، ايڪسپورٽر يا زرعي توسيع کاتي کان پڇو ته ڪهڙو پروگرام هلي ٿو"
+            },
+            {
+              "en": "Join a group: neighbouring farmers get together. A Farmer Field School is also a group",
+              "ur": "گروپ میں شامل ہوں: پڑوس کے کسان اکٹھے ہوں۔ فارمر فیلڈ اسکول بھی ایک گروپ ہے",
+              "sd": "گروپ ۾ شامل ٿيو: پاڙي جا هاري گڏجو. فارمر فيلڊ اسڪول به هڪ گروپ آهي"
+            },
+            {
+              "en": "Adopt the practices and keep a diary for one full season",
+              "ur": "طریقے اپنائیں، ڈائری لکھیں: ایک پورے موسم چلائیں",
+              "sd": "طريقا اپنايو، ڊائري لکو: هڪ پوري مُند هلايو"
+            },
+            {
+              "en": "Registration and inspection: the inspector checks the field and the diary",
+              "ur": "اندراج اور معائنہ: معائنہ کرنے والا کھیت اور ڈائری دیکھے گا",
+              "sd": "داخلا ۽ معائنو: معائنو ڪندڙ ٻني ۽ ڊائري ڏسندو"
+            },
+            {
+              "en": "Certificate and sale: it is renewed every season or year, so keep up the practices",
+              "ur": "سرٹیفکیٹ اور فروخت: سرٹیفکیٹ ہر موسم یا سال تازہ ہوتا ہے۔ طریقے جاری رکھیں",
+              "sd": "سرٽيفڪيٽ ۽ وڪرو: سرٽيفڪيٽ هر مُند يا سال نئون ٿئي ٿو. طريقا جاري رکو"
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Where to get help",
+            "ur": "مدد کہاں سے ملے گی؟",
+            "sd": "مدد ڪٿان ملندي؟"
+          },
+          "items": [
+            {
+              "en": "Agriculture Extension office",
+              "ur": "محکمہ زراعت توسیع",
+              "sd": "زراعت توسيع آفيس"
+            },
+            {
+              "en": "Farmer Field School",
+              "ur": "فارمر فیلڈ اسکول",
+              "sd": "فارمر فيلڊ اسڪول"
+            },
+            {
+              "en": "RSSWO",
+              "ur": "RSSWO",
+              "sd": "RSSWO"
             }
           ]
         }

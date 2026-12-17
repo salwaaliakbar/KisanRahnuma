@@ -1,219 +1,911 @@
 {
-  "_note": "PLACEHOLDER knowledge base for keyword search. Each keyword has a weight; an entry is returned only if its score reaches min_score. Keywords cover English, Roman Urdu, Urdu and Sindhi script, so a question in any language finds the entry; the answer is shown in the farmer's chosen language. Urdu/Sindhi text is machine-drafted and needs native review. Will be replaced by RAG over the project's documents.",
+  "_note": "Farming answers come from the Kisan Rahnuma farmer booklet (Session 1, v3, November 2026: green farming, market and certification). Urdu and Sindhi are the booklet's own text; English is translated from the Urdu booklet. Fill-in fields from the booklet ([phone], [name] ...) are left out until the team fills them in. about_* entries describe the project itself. Keywords (English, Roman Urdu, Urdu and Sindhi script) feed the keyword fallback; each has a weight and an entry is returned only if its score reaches min_score. Ask Anything (RAG) indexes the question and answer of every entry.",
   "min_score": 2,
   "sources": {
-    "extension_guide": { "en": "Sample extension guide (placeholder)", "ur": "نمونہ زرعی توسیعی گائیڈ (عارضی)", "sd": "نمونو زرعي توسيعي گائيڊ (عارضي)" }
+    "booklet": {
+      "en": "Kisan Rahnuma farmer booklet (Session 1)",
+      "ur": "کسان رہنما کسان کتابچہ (سیشن 1)",
+      "sd": "ڪسان رهنما هاري ڪتابچو (سيشن 1)"
+    },
+    "project_info": {
+      "en": "Kisan Rahnuma project information",
+      "ur": "کسان رہنما پروجیکٹ کی معلومات",
+      "sd": "ڪسان رهنما پروجيڪٽ جي معلومات"
+    }
   },
   "entries": [
     {
-      "id": "wheat_sowing_time",
-      "question": { "en": "When should I sow wheat?", "ur": "گندم کب کاشت کریں؟", "sd": "ڪڻڪ ڪڏهن پوکجي؟" },
+      "id": "green_why",
+      "question": {
+        "en": "Why do green (sustainable) farming?",
+        "ur": "سبز کاشتکاری کیوں؟",
+        "sd": "پائدار پوکي ڇو؟"
+      },
       "keywords": {
-        "wheat": 1, "sow": 1, "sowing": 1, "plant": 1, "time": 1, "when": 1, "gandum": 1, "kab": 1,
-        "گندم": 1, "کاشت": 1, "بوائی": 1, "وقت": 1, "کب": 1,
-        "ڪڻڪ": 1, "پوک": 1, "پوکڻ": 1, "پوکجي": 1, "ڪڏهن": 1
+        "green": 2,
+        "sustainable": 2,
+        "organic": 1,
+        "why": 1,
+        "benefit": 1,
+        "sabz": 2,
+        "kashtkari": 1,
+        "paidar": 2,
+        "سبز": 2,
+        "کاشتکاری": 1,
+        "پائیدار": 2,
+        "فائدہ": 1,
+        "پائدار": 2,
+        "پائيدار": 2,
+        "سائي": 2,
+        "پوکي": 1,
+        "فائدو": 1
       },
       "answer": {
-        "en": "In upper Sindh, the best time to sow wheat is *November 1 to November 30*. Late sowing (after mid-December) can reduce yield. Use certified seed and prepare a level field for even irrigation.",
-        "ur": "بالائی سندھ میں گندم کی کاشت کا بہترین وقت *1 سے 30 نومبر* ہے۔ دیر سے کاشت (دسمبر کے وسط کے بعد) پیداوار کم کر سکتی ہے۔ تصدیق شدہ بیج استعمال کریں اور یکساں آبپاشی کے لیے کھیت ہموار کریں۔",
-        "sd": "مٿئين سنڌ ۾ ڪڻڪ پوکڻ جو بهترين وقت *1 کان 30 نومبر* آهي. دير سان پوک (ڊسمبر جي وچ کان پوءِ) پيداوار گهٽائي سگهي ٿي. تصديق ٿيل ٻج استعمال ڪريو ۽ برابر پاڻي ڏيڻ لاءِ زمين سنئين ڪريو."
+        "en": "*Why green farming?*\nGreen farming means farming while protecting the soil, water and health. Lower costs, better soil, new doors to the market.\n\n• *Lower costs:* less money on fertiliser, pesticide and water\n• *Fertile soil:* the soil gets better year after year\n• *Health protected:* family and livestock are protected from poison\n• *Better market:* clean produce and a certificate build the buyer's trust",
+        "ur": "*سبز کاشتکاری کیوں؟*\nسبز کاشتکاری یعنی زمین، پانی اور صحت بچا کر کھیتی کرنا۔ خرچ کم، زمین بہتر، منڈی کے نئے دروازے۔\n\n• *خرچ کم:* کھاد، دوا اور پانی پر کم پیسے\n• *زمین زرخیز:* مٹی سال بہ سال بہتر ہوتی ہے\n• *صحت محفوظ:* گھر والے اور مویشی زہر سے بچتے ہیں\n• *بہتر منڈی:* صاف مال اور سرٹیفکیٹ سے خریدار کا اعتماد بڑھتا ہے",
+        "sd": "*پائدار پوکي ڇو؟*\nپائدار پوکي يعني زمين، آبهوا، پاڻي ۽ صحت بچائي پوکي ڪرڻ. زمين بهتر، خرچ گهٽ، مارڪيٽ جا نوان دروازا.\n\n• *خرچ گهٽ:* ڀاڻ، دوا ۽ پاڻيءَ تي گهٽ پئسا\n• *زمين زرخيز:* مٽي سال به سال بهتر ٿيندي\n• *صحت محفوظ:* گهر ڀاتي ۽ مال زهر کان بچن ٿا\n• *بهتر مارڪيٽ:* صاف مال ۽ سرٽيفڪيٽ سان خريدار جو اعتبار وڌي ٿو\n• *بهتر آبهوا:* ماحول ۽ فضا محفوظ ٿيندي"
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "wheat_fertilizer",
-      "question": { "en": "How much fertiliser does wheat need?", "ur": "گندم کو کتنی کھاد چاہیے؟", "sd": "ڪڻڪ کي ڪيترو ڀاڻ گهرجي؟" },
+      "id": "wheat_season",
+      "question": {
+        "en": "What should I do first in the wheat season?",
+        "ur": "گندم کے موسم میں پہلے کون سے کام کریں؟",
+        "sd": "ڪڻڪ جي مُند ۾ پهرين ڪهڙا ڪم ڪجن؟"
+      },
       "keywords": {
-        "wheat": 1, "fertilizer": 2, "fertiliser": 2, "urea": 2, "dap": 2, "dose": 1, "nitrogen": 2, "khad": 2,
-        "گندم": 1, "کھاد": 2, "یوریا": 2, "نائٹروجن": 2, "مقدار": 1,
-        "ڪڻڪ": 1, "ڀاڻ": 2, "يوريا": 2, "نائٽروجن": 2
+        "wheat": 2,
+        "season": 1,
+        "sow": 1,
+        "when": 1,
+        "first": 1,
+        "tasks": 1,
+        "gandum": 2,
+        "mausam": 1,
+        "kab": 1,
+        "گندم": 2,
+        "موسم": 1,
+        "بوائی": 1,
+        "کاشت": 1,
+        "کب": 1,
+        "ڪڻڪ": 2,
+        "مُند": 1,
+        "مند": 1,
+        "پوک": 1,
+        "پوکجي": 1,
+        "ڪڏهن": 1
       },
       "answer": {
-        "en": "A common recommendation for wheat is *1 bag DAP per acre at sowing* and *1.5–2 bags urea per acre*, split between the first and second irrigation. A soil test gives the most accurate dose.",
-        "ur": "گندم کے لیے عام سفارش *بوائی کے وقت 1 بوری ڈی اے پی فی ایکڑ* اور *1.5–2 بوری یوریا فی ایکڑ* ہے، جو پہلے اور دوسرے پانی میں تقسیم کر کے دی جائے۔ مٹی کا تجزیہ سب سے درست مقدار بتاتا ہے۔",
-        "sd": "ڪڻڪ لاءِ عام سفارش *پوک وقت 1 ٻوري ڊي اي پي في ايڪڙ* ۽ *1.5–2 ٻوريون يوريا في ايڪڙ* آهي، جيڪا پهرين ۽ ٻئي پاڻي ۾ ورهائي ڏني وڃي. مٽي جي جاچ سڀ کان صحيح مقدار ٻڌائي ٿي."
+        "en": "*In the wheat season, first do these four tasks:*\n1. Buy certified, tagged seed\n2. Don't burn crop residue, straw or cotton sticks\n3. Sow wheat on beds or ridges\n4. Plant rows of mustard with the wheat\n\nIn the cotton season (February and March), the key topics are checking the field before spraying, safe pesticide use, and what to do if someone is poisoned.",
+        "ur": "*گندم کے موسم میں پہلے یہ چار کام:*\n1۔ تصدیق شدہ، ٹیگ والا بیج لیں\n2۔ باقیات، پرالی اور کپاس کی چھڑیاں نہ جلائیں\n3۔ گندم پٹڑیوں یا کھیلیوں پر کاشت کریں\n4۔ گندم میں سرسوں کی قطاریں لگائیں\n\nکپاس کے موسم (فروری اور مارچ) میں اہم موضوع: دوا سے پہلے کھیت کا معائنہ، دوا کا محفوظ استعمال، اور زہر چڑھ جائے تو کیا کریں۔",
+        "sd": "*ڪڻڪ جي مُند ۾ پهرين اهي چار ڪم:*\n1. تصديق ٿيل، ٽيگ وارو ٻج وٺو\n2. ناڙ، پلال ۽ ڪپهه جون ڪاٺيون نه ساڙيو\n3. ڪڻڪ بيڊن، ناڙي يا کرين جي ذريعي پوکيو\n4. ڪڻڪ جي ٻنن سان سرنهن جون قطارون پوکيو\n\nڪپهه جي مُند (فيبروري ۽ مارچ) ۾ اهم موضوع: زرعي زهر کان اڳ فصل جو جائزو، زرعي زهر جو محفوظ استعمال، ۽ زهر چڙهي ته ڇا ڪجي."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "wheat_irrigation",
-      "question": { "en": "When should I irrigate wheat?", "ur": "گندم کو پانی کب دیں؟", "sd": "ڪڻڪ کي پاڻي ڪڏهن ڏجي؟" },
+      "id": "soil_health",
+      "question": {
+        "en": "How do I make my soil fertile and healthy?",
+        "ur": "زمین کو طاقت کیسے دیں؟",
+        "sd": "زمين کي زرخيز ۽ صحتمند ڪيئن بڻايو؟"
+      },
       "keywords": {
-        "wheat": 1, "water": 1, "irrigation": 2, "irrigate": 2, "pani": 2,
-        "گندم": 1, "پانی": 2, "آبپاشی": 2, "سیراب": 2,
-        "ڪڻڪ": 1, "پاڻي": 2, "آبپاشي": 2
+        "soil": 2,
+        "compost": 2,
+        "manure": 2,
+        "fertile": 2,
+        "burn": 1,
+        "residue": 1,
+        "stubble": 1,
+        "test": 1,
+        "mitti": 2,
+        "khad": 1,
+        "مٹی": 2,
+        "زمین": 1,
+        "کمپوسٹ": 2,
+        "گوبر": 1,
+        "کھاد": 1,
+        "زرخیز": 2,
+        "ٹیسٹ": 1,
+        "پرالی": 1,
+        "جلائیں": 1,
+        "مٽي": 2,
+        "زمين": 1,
+        "ڪمپوسٽ": 2,
+        "ڇيڻو": 1,
+        "ڀاڻ": 1,
+        "زرخيز": 2,
+        "چڪاس": 1,
+        "ساڙيو": 1,
+        "ناڙ": 1,
+        "جاچ": 1
       },
       "answer": {
-        "en": "Wheat usually needs *4–5 irrigations*. The most important ones are at crown root stage (about 20–25 days after sowing), at tillering, and at flowering and grain filling. Avoid irrigating before strong wind.",
-        "ur": "گندم کو عام طور پر *4–5 پانی* درکار ہوتے ہیں۔ سب سے اہم پانی تاج جڑ کے مرحلے (بوائی کے تقریباً 20–25 دن بعد)، شاخیں نکلنے کے وقت، اور پھول آنے اور دانہ بھرنے کے وقت ہیں۔ تیز ہوا سے پہلے پانی نہ دیں۔",
-        "sd": "ڪڻڪ کي عام طور تي *4–5 پاڻي* گهرجن. سڀ کان اهم پاڻي تاج پاڙ واري مرحلي (پوک کان لڳ ڀڳ 20–25 ڏينهن پوءِ)، ڦٽڻ وقت، ۽ گل اچڻ ۽ داڻو ڀرجڻ وقت آهن. تيز هوا کان اڳ پاڻي نه ڏيو."
+        "en": "*Give your soil strength*\nHealthy soil, healthy crop. Use more natural manure and less chemical fertiliser.\nMake compost · Don't burn crop residue · Get your soil tested\n\n1. Put dung, leaves and crop residue in layers in a pit\n2. Keep it moist and turn it every 15 days\n3. Don't burn crop residue or straw: mix it into the soil\n4. Green manure: grow jantar or guar and plough it into the soil\n5. Get your soil tested before applying fertiliser\n\n_Benefit:_ without a test, fertiliser is guesswork. A test saves unnecessary costs.",
+        "ur": "*زمین کو طاقت دیں*\nصحت مند مٹی سے صحت مند فصل۔ قدرتی کھاد بڑھائیں، کیمیائی کھاد کم کریں۔\nگلی سڑی کھاد (کمپوسٹ) بنائیں · باقیات اور پرالی نہ جلائیں · مٹی کا ٹیسٹ کروائیں\n\n1۔ گوبر، پتے اور باقیات گڑھے میں تہوں میں رکھیں\n2۔ نم رکھیں، ہر 15 دن بعد الٹیں\n3۔ باقیات اور پرالی نہ جلائیں، زمین میں ملائیں\n4۔ سبز کھاد: جنتر یا گوار اگا کر زمین میں ملائیں\n5۔ کھاد سے پہلے مٹی کا ٹیسٹ کروائیں\n\n_فائدہ:_ ٹیسٹ کے بغیر کھاد اندازے کا کھیل ہے۔ ٹیسٹ سے غیر ضروری خرچ بچتا ہے۔",
+        "sd": "*زمين کي زرخيز ۽ صحتمند بڻايو*\nقدرتي ڀاڻ وڌايو، ڪيميائي ڀاڻ گهٽايو. صحتمند مٽي مان صحتمند فصل.\nڳريل ڀاڻ (ڪمپوسٽ) ٺاهيو · فصلن جا باقيات نه ساڙيو · مٽيءَ جي چڪاس ڪرايو\n\n1. زمين جي سنوت ليزر ليولر سان ڪيو\n2. زمين جو سخت تهه ختم ڪريو\n3. زمين ۾ نامياتي مادو وڌايو\n4. سائي ڀاڻ، داليون ۽ ڦرين وارا فصل پوکيو\n5. فصلن جي هير ڦير ڪريو\n6. ڪمپوسٽ يا پراڻو وٿاڻ جو ڀاڻ استعمال ڪريو (ڪمپوسٽ جو طريقو: ڇيڻو، پن ۽ ناڙ کڏ ۾ تهن ۾ رکو، آلو رکو، هر 15 ڏينهن ۾ اٿلايو)\n7. فصلن جا باقيات نه ساڙيو، زمين ۾ ملايو\n8. ڀاڻ کان اڳ مٽيءَ جي چڪاس ڪرايو\n\n_فائدو:_ چڪاس کان سواءِ ڀاڻ اندازي جي راند آهي. چڪاس سان غير ضروري خرچ بچي ٿو."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "wheat_rust",
-      "question": { "en": "How do I control rust in wheat?", "ur": "گندم میں کنگی پر قابو کیسے پائیں؟", "sd": "ڪڻڪ ۾ ڪنگي تي ضابطو ڪيئن ڪجي؟" },
+      "id": "seed_sowing",
+      "question": {
+        "en": "Where do I get good seed, and when should I sow?",
+        "ur": "اچھا بیج کہاں سے لیں اور بوائی کب کریں؟",
+        "sd": "سٺو ٻج ڪٿان وٺجي ۽ پوک ڪڏهن ڪجي؟"
+      },
       "keywords": {
-        "wheat": 1, "rust": 2, "yellow": 1, "disease": 1, "fungus": 2, "spots": 1, "kungi": 2,
-        "گندم": 1, "کنگی": 2, "زنگ": 2, "بیماری": 1, "پھپھوندی": 2, "دھبے": 1,
-        "ڪڻڪ": 1, "ڪنگي": 2, "بيماري": 1, "فنگس": 2, "داغ": 1
+        "seed": 2,
+        "certified": 2,
+        "tag": 1,
+        "variety": 1,
+        "dealer": 1,
+        "sow": 1,
+        "time": 1,
+        "beej": 2,
+        "qism": 1,
+        "بیج": 2,
+        "تصدیق": 1,
+        "ٹیگ": 1,
+        "قسم": 1,
+        "اقسام": 1,
+        "ڈیلر": 1,
+        "بوائی": 1,
+        "وقت": 1,
+        "ٻج": 2,
+        "تصديق": 1,
+        "ٽيگ": 1,
+        "جنس": 1,
+        "ڊيلر": 1,
+        "پوک": 1
       },
       "answer": {
-        "en": "Yellow or brown powdery stripes on wheat leaves are signs of *rust*. Grow resistant varieties, avoid too much urea, and if rust appears early, spray a recommended fungicide after advice from your extension officer.",
-        "ur": "گندم کے پتوں پر پیلی یا بھوری سفوف نما دھاریاں *کنگی (رسٹ)* کی علامت ہیں۔ بیماری کے خلاف مزاحمت رکھنے والی اقسام کاشت کریں، زیادہ یوریا نہ ڈالیں، اور اگر کنگی جلد ظاہر ہو تو زرعی توسیعی افسر کے مشورے سے تجویز کردہ پھپھوندی کش دوا اسپرے کریں۔",
-        "sd": "ڪڻڪ جي پنن تي پيلا يا ناسي پائوڊر جهڙا ليڪا *ڪنگي (رسٽ)* جي نشاني آهن. بيماري جو مقابلو ڪندڙ قسم پوکيو، گهڻي يوريا کان پاسو ڪريو، ۽ جيڪڏهن ڪنگي جلدي ظاهر ٿئي ته زرعي توسيعي آفيسر جي صلاح سان سفارش ڪيل فنگس مار دوا اسپري ڪريو."
+        "en": "*Good seed, sowing on time*\nA good crop starts with good seed and the right time.\nCertified, tagged seed · Sowing on time · Keep receipts and records\n\n1. Buy certified, tagged seed from a registered dealer\n2. Always get a receipt and keep it safe\n3. Ask the Agriculture Extension department before planting a new variety\n4. Sow on time. Late sowing lowers the yield\n5. Listen to the weather forecast before deciding on irrigation and spraying\n\n_Remember:_ the research institute at Sakrand is working on heat-tolerant cotton varieties. Agriculture Extension will announce any new variety.",
+        "ur": "*اچھا بیج، وقت پر بوائی*\nاچھی فصل کی شروعات اچھے بیج اور صحیح وقت سے ہوتی ہے۔\nتصدیق شدہ، ٹیگ والا بیج · وقت پر بوائی · رسید اور ریکارڈ سنبھالیں\n\n1۔ تصدیق شدہ، ٹیگ والا بیج رجسٹرڈ ڈیلر سے لیں\n2۔ رسید ضرور لیں اور سنبھال کر رکھیں\n3۔ نئی قسم لگانے سے پہلے محکمہ زراعت توسیع سے پوچھیں\n4۔ بوائی وقت پر کریں۔ دیر سے پیداوار کم ہوتی ہے\n5۔ موسم کی پیشگوئی سن کر پانی اور اسپرے کا فیصلہ کریں\n\n_یاد رکھیں:_ گرمی برداشت کرنے والی کپاس کی اقسام پر سکرنڈ کے تحقیقی ادارے میں کام ہو رہا ہے۔ نئی قسم کی خبر محکمہ زراعت توسیع دے گا۔",
+        "sd": "*وقت تي پوک، سٺو ٻج*\nسٺي فصل جي شروعات صحيح وقت ۽ سٺي ٻج سان ٿئي ٿي.\nتصديق ٿيل، ٽيگ وارو ٻج · وقت تي پوک · رسيد ۽ رڪارڊ سانڍيو\n\n1. پوک وقت تي ڪريو. دير سان اُپت گهٽجي ٿي\n2. نئين جنس پوکڻ کان اڳ زراعت کاتي کان پڇو\n3. تصديق ٿيل، ٽيگ وارو ٻج رجسٽرڊ ڊيلر کان وٺو\n4. رسيد ضرور وٺو ۽ سانڍي رکو"
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "cotton_pink_bollworm",
-      "question": { "en": "How do I control pink bollworm in cotton?", "ur": "کپاس میں گلابی سنڈی پر قابو کیسے پائیں؟", "sd": "ڪپهه ۾ گلابي سنڊي تي ضابطو ڪيئن ڪجي؟" },
+      "id": "land_levelling",
+      "question": {
+        "en": "How can I save water by levelling my land?",
+        "ur": "زمین ہموار کر کے پانی کیسے بچائیں؟",
+        "sd": "زمين سنئين ڪري پاڻي ڪيئن بچائجي؟"
+      },
       "keywords": {
-        "cotton": 1, "pink": 1, "bollworm": 2, "boll": 1, "worm": 1, "pest": 1, "insect": 1, "sundi": 2, "kapas": 1,
-        "کپاس": 1, "گلابی": 1, "سنڈی": 2, "کیڑا": 1, "کیڑے": 1,
-        "ڪپهه": 1, "گلابي": 1, "سنڊي": 2, "جيت": 1, "ڪيڙو": 1
+        "laser": 2,
+        "level": 2,
+        "leveller": 2,
+        "levelling": 2,
+        "bed": 1,
+        "furrow": 1,
+        "save": 1,
+        "water": 1,
+        "hamwar": 2,
+        "لیزر": 2,
+        "ہموار": 2,
+        "ہمواری": 2,
+        "پٹڑی": 1,
+        "پٹڑیوں": 1,
+        "نالیوں": 1,
+        "پانی": 1,
+        "بچت": 1,
+        "کلر": 1,
+        "ليزر": 2,
+        "سنئين": 2,
+        "سنوت": 2,
+        "بيڊن": 1,
+        "کرين": 1,
+        "پاڻي": 1,
+        "بچايو": 1,
+        "ڪلر": 1
       },
       "answer": {
-        "en": "To control *pink bollworm*: destroy cotton sticks and crop residue after harvest, use pheromone traps (about 5 per acre) to monitor, avoid late sowing, and spray only when trap catches cross the threshold, using a recommended insecticide.",
-        "ur": "*گلابی سنڈی* پر قابو کے لیے: چنائی کے بعد کپاس کی چھڑیاں اور فصل کی باقیات تلف کریں، نگرانی کے لیے فیرومون ٹریپ (تقریباً 5 فی ایکڑ) لگائیں، دیر سے کاشت نہ کریں، اور صرف اس وقت تجویز کردہ کیڑے مار دوا اسپرے کریں جب ٹریپ میں پکڑے گئے پتنگے مقررہ حد سے بڑھ جائیں۔",
-        "sd": "*گلابي سنڊي* تي ضابطي لاءِ: چونڊ کان پوءِ ڪپهه جون ڪاٺيون ۽ فصل جا بچيل حصا ناس ڪريو، نگراني لاءِ فيرومون ٽريپ (لڳ ڀڳ 5 في ايڪڙ) لڳايو، دير سان پوک نه ڪريو، ۽ رڳو تڏهن سفارش ڪيل جيت مار دوا اسپري ڪريو جڏهن ٽريپ ۾ ڦاٿل پتنگ مقرر حد کان وڌي وڃن."
+        "en": "*Save water: level your land*\nIn an uneven field, water is wasted and salinity (kallar) increases.\nUneven field · Laser levelling · Sowing on beds, water in furrows\n\n1. Get your land levelled with a laser leveller\n2. Sow wheat and cotton on beds or ridges\n3. Give water only in the furrows\n4. Divide the field into small plots\n\n_Benefit:_ in a level field, about 5 turns of water do the work of 6. On beds, about a third of the water is saved.",
+        "ur": "*پانی بچائیں: زمین ہموار کریں*\nاونچے نیچے کھیت میں پانی ضائع ہوتا ہے اور کلر بڑھتا ہے۔\nاونچا نیچا کھیت · لیزر سے ہمواری · پٹڑیوں پر کاشت، پانی نالیوں میں\n\n1۔ لیزر لیولر سے زمین ہموار کروائیں\n2۔ گندم اور کپاس پٹڑیوں یا کھیلیوں پر کاشت کریں\n3۔ پانی صرف نالیوں میں دیں\n4۔ کھیت کو چھوٹی کیاریوں میں بانٹیں\n\n_فائدہ:_ ہموار کھیت میں تقریباً 5 باریوں کا پانی 6 باریوں کا کام کرتا ہے۔ پٹڑیوں پر تقریباً ایک تہائی پانی بچتا ہے۔",
+        "sd": "*زمين سنئين ڪريو: پاڻي بچايو*\nاوچي هيٺاهين ٻنيءَ ۾ پاڻي ضايع ٿئي ٿو ۽ ڪلر وڌي ٿو.\nهيٺاهين مٿاهين زمين ۾ پاڻي ضايع ٿئي ٿو، ڪلر وڌي ٿو · ليزر سان سنوت · بيڊن تي پوک، پاڻي نالين ۾\n\n1. ليزر ليولر سان زمين سنئين ڪرايو\n2. فصل بٺن / کرين تي پوکيو\n3. پاڻي رڳو نالين ۾ ڏيو\n4. هر ٻاري کي الڳ سان پاڻي ڏيو\n\n_فائدو:_ سنئين ٻنيءَ ۾ اٽڪل 5 وارن جو پاڻي 6 وارن جو ڪم ڪري ٿو. بيڊن تي اٽڪل ٽيون حصو پاڻي بچي ٿو."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "cotton_whitefly",
-      "question": { "en": "How do I control whitefly in cotton?", "ur": "کپاس میں سفید مکھی پر قابو کیسے پائیں؟", "sd": "ڪپهه ۾ اڇي مک تي ضابطو ڪيئن ڪجي؟" },
+      "id": "irrigation_turn",
+      "question": {
+        "en": "How do I get more from my irrigation turn?",
+        "ur": "اپنی باری کے پانی سے زیادہ فائدہ کیسے لیں؟",
+        "sd": "پنهنجي واري مان وڌيڪ فائدو ڪيئن وٺجي؟"
+      },
       "keywords": {
-        "cotton": 1, "whitefly": 2, "white": 1, "fly": 1, "sucking": 1, "pest": 1, "kapas": 1,
-        "کپاس": 1, "سفید": 1, "مکھی": 2, "رس": 1,
-        "ڪپهه": 1, "اڇي": 1, "مک": 2
+        "irrigation": 2,
+        "irrigate": 2,
+        "water": 1,
+        "turn": 1,
+        "warabandi": 2,
+        "drip": 2,
+        "tubewell": 2,
+        "mulch": 2,
+        "pani": 2,
+        "bari": 2,
+        "آبپاشی": 2,
+        "پانی": 1,
+        "باری": 2,
+        "ڈرپ": 2,
+        "ٹیوب": 1,
+        "ویل": 1,
+        "پرالی": 1,
+        "کیاری": 1,
+        "دھان": 1,
+        "آبپاشي": 2,
+        "پاڻي": 1,
+        "واري": 2,
+        "ڊرپ": 2,
+        "ٽيوب": 1,
+        "ويل": 1,
+        "پلال": 1,
+        "اسپرنڪلر": 2,
+        "سارين": 1
       },
       "answer": {
-        "en": "For *whitefly*: check the underside of leaves twice a week, remove weeds around the field, use yellow sticky traps, and avoid unnecessary early sprays that kill natural enemies. Spray only when numbers are high.",
-        "ur": "*سفید مکھی* کے لیے: ہفتے میں دو بار پتوں کی نچلی سطح چیک کریں، کھیت کے ارد گرد جڑی بوٹیاں ختم کریں، پیلے چپکنے والے ٹریپ استعمال کریں، اور غیر ضروری ابتدائی اسپرے نہ کریں جو دوست کیڑوں کو مار دیتے ہیں۔ صرف تعداد زیادہ ہونے پر اسپرے کریں۔",
-        "sd": "*اڇي مک* لاءِ: هفتي ۾ ٻه ڀيرا پنن جي هيٺين پاسي کي چيڪ ڪريو، فصل جي آس پاس گاهه ختم ڪريو، پيلا چنبڙندڙ ٽريپ استعمال ڪريو، ۽ غير ضروري شروعاتي اسپري نه ڪريو جيڪي دوست جيتن کي ماري ڇڏين ٿا. رڳو تعداد وڌيڪ هجڻ تي اسپري ڪريو."
+        "en": "*Get more from your water turn*\nYour turn's time is fixed, but you can get more work from the same water.\nSpread straw around plants · Tube well: irrigate in the morning or evening · Drip: for orchards and vegetables\n\n1. Close the inlet when water reaches three quarters of the plot\n2. Don't flood the field. Standing water does harm\n3. Spread straw or dry leaves between plants\n4. Tube well users: squeeze soil in your fist to check, then irrigate\n5. Don't keep water standing in rice all the time. Let it dry in between\n6. Drip: for mango, banana and date orchards and vegetables\n\n_Benefit:_ less water, less salinity and waterlogging, higher yield.",
+        "ur": "*اپنی باری سے زیادہ فائدہ لیں*\nباری کا وقت مقرر ہے، مگر اسی پانی سے زیادہ کام لیا جا سکتا ہے۔\nپودوں کے گرد پرالی بچھائیں · ٹیوب ویل: صبح یا شام کو پانی · ڈرپ: باغ اور سبزیوں کے لیے\n\n1۔ پانی کیاری کے چار میں سے تین حصوں تک پہنچے تو ناکا بند کریں\n2۔ کھیت لبالب نہ بھریں۔ کھڑا پانی نقصان ہے\n3۔ پودوں کے درمیان پرالی یا سوکھے پتے بچھائیں\n4۔ ٹیوب ویل والے: مٹی مٹھی میں دبا کر دیکھیں، پھر پانی دیں\n5۔ دھان میں پانی ہر وقت کھڑا نہ رکھیں۔ بیچ میں خشک ہونے دیں\n6۔ ڈرپ: آم، کیلے، کھجور کے باغوں اور سبزیوں کے لیے\n\n_فائدہ:_ کم پانی، کم کلر اور سیم، زیادہ پیداوار۔",
+        "sd": "*پنهنجي واري مان وڌيڪ فائدو وٺو*\nواري جو وقت مقرر آهي، پر ساڳئي پاڻيءَ مان وڌيڪ ڪم وٺي سگهجي ٿو.\nٻوٽن جي چوڌاري پلال وڇايو · ٽيوب ويل: صبح يا شام جو پاڻي · ڊرپ: باغ ۽ ڀاڄين لاءِ\n\n1. پاڻي گهڻو نه ڏيو. بيٺل پاڻي نقصانڪار آهي\n2. ٻوٽن جي وچ ۾ پلال يا سڪل پن وڇايو\n3. پاڻي ضرورت وقت ڏيو (مٽي مُٺ ۾ دٻائي ڏسو، چاڻو نه ٺهي ته پاڻي ڏيو)\n4. سارين ۾ پاڻي هر وقت ۽ گهڻو بيٺل نه رکو\n5. ڊرپ ۽ اسپرنڪلر آبپاشي جي رواج کي عام ڪيو\n\n_فائدو:_ گهٽ پاڻي، وڌيڪ اُپت، گهٽ سم ۽ ڪلر."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "cotton_sowing",
-      "question": { "en": "When should I sow cotton?", "ur": "کپاس کب کاشت کریں؟", "sd": "ڪپهه ڪڏهن پوکجي؟" },
+      "id": "pest_scouting",
+      "question": {
+        "en": "Should I check the field before spraying?",
+        "ur": "دوا سے پہلے کھیت کا معائنہ کیسے کریں؟",
+        "sd": "زرعي زهر کان اڳ فصل جو جائزو ڪيئن وٺجي؟"
+      },
       "keywords": {
-        "cotton": 1, "sow": 1, "sowing": 1, "plant": 1, "time": 1, "when": 1, "kapas": 1, "kab": 1,
-        "کپاس": 1, "کاشت": 1, "بوائی": 1, "وقت": 1, "کب": 1,
-        "ڪپهه": 1, "پوک": 1, "پوکڻ": 1, "پوکجي": 1, "ڪڏهن": 1
+        "pest": 2,
+        "insect": 2,
+        "insects": 2,
+        "spray": 1,
+        "scouting": 2,
+        "check": 1,
+        "trap": 2,
+        "neem": 2,
+        "friendly": 1,
+        "keera": 2,
+        "keeray": 2,
+        "کیڑا": 2,
+        "کیڑے": 2,
+        "معائنہ": 2,
+        "اسپرے": 1,
+        "کارڈ": 1,
+        "پھندے": 2,
+        "نیم": 2,
+        "دوست": 1,
+        "جيت": 2,
+        "جيتن": 2,
+        "جائزو": 2,
+        "اسپري": 1,
+        "ڪارڊ": 1,
+        "ڦندا": 2
       },
       "answer": {
-        "en": "In upper Sindh, cotton is usually sown from *mid-March to the end of April*. Early sowing helps avoid the worst pink bollworm pressure later in the season.",
-        "ur": "بالائی سندھ میں کپاس عام طور پر *مارچ کے وسط سے اپریل کے آخر* تک کاشت کی جاتی ہے۔ جلد کاشت موسم کے آخر میں گلابی سنڈی کے شدید حملے سے بچنے میں مدد دیتی ہے۔",
-        "sd": "مٿئين سنڌ ۾ ڪپهه عام طور تي *مارچ جي وچ کان اپريل جي آخر* تائين پوکي ويندي آهي. جلدي پوک موسم جي آخر ۾ گلابي سنڊي جي سخت حملي کان بچڻ ۾ مدد ڪري ٿي."
+        "en": "*Check the field before spraying*\nNot every insect is an enemy. Spray only when harmful insects are many.\nCheck plants every week · Protect friendly insects · Yellow sticky cards and traps\n\n1. Check 20 plants once a week\n2. Don't kill friendly insects (spiders, ladybirds)\n3. First use yellow cards, traps and neem water\n4. Don't decide only on the shopkeeper's word: check your own field\n5. Don't mix two or three pesticides in one spray\n\n_Benefit:_ fewer sprays, lower costs. It also meets a key certification requirement.",
+        "ur": "*دوا سے پہلے کھیت کا معائنہ*\nہر کیڑا دشمن نہیں۔ اسپرے تب، جب نقصان دہ کیڑے زیادہ ہوں۔\nہر ہفتے پودے دیکھیں · دوست کیڑے بچائیں · پیلے چپکنے والے کارڈ اور پھندے\n\n1۔ ہفتے میں ایک بار 20 پودے دیکھیں\n2۔ دوست کیڑے (مکڑی، لیڈی برڈ) نہ ماریں\n3۔ پہلے پیلے کارڈ، پھندے اور نیم کا پانی\n4۔ صرف دکاندار کے کہنے پر نہیں، اپنا کھیت دیکھ کر فیصلہ کریں\n5۔ دو تین دوائیں ملا کر نہ چھڑکیں\n\n_فائدہ:_ کم اسپرے، کم خرچ۔ سرٹیفکیٹ کی اہم شرط بھی پوری۔",
+        "sd": "*زرعي زهر کان اڳ فصل جو جائزو*\nهر جيت دشمن ناهي. دوست جيت جي موجودگيءَ ۾ اسپري تڏهن ڪيو جڏهن نقصان ڏيندڙ جيت گهڻا هجن.\nهر هفتي ٻوٽا ڏسو · دوست جيت بچايو · پيلا چنبڙندڙ ڪارڊ ۽ ڦندا\n\n1. هفتي ۾ هڪ ڀيرو جيتن جي ڳڻپ ڪيو، 20 ٻوٽا ڏسو\n2. دوست جيت نه ماريو\n3. جيتن کي ڪنٽرول ڪرڻ لاءِ مربوط حڪمت عملي جو استعمال ڪيو\n4. دڪاندار جي چوڻ تي زرعي زهر جو استعمال نه ڪيو، زرعي زهر جو استعمال ڪنهن زرعي ماهر جي مشوري سان ڪريو\n5. ٻه ٽي دوائون ملائي نه هڻو\n\n_فائدو:_ گهٽ اسپري، گهٽ خرچ. سرٽيفڪيشن جي اهم شرط به پوري."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "rice_transplanting",
-      "question": { "en": "When should I transplant rice?", "ur": "چاول کی پنیری کب منتقل کریں؟", "sd": "سارن جي پنيري ڪڏهن لڳائجي؟" },
+      "id": "pesticide_safety",
+      "question": {
+        "en": "How do I use pesticides safely?",
+        "ur": "زرعی دوا کا محفوظ استعمال کیسے کریں؟",
+        "sd": "زرعي زهر جو محفوظ استعمال ڪيئن ڪجي؟"
+      },
       "keywords": {
-        "rice": 1, "paddy": 1, "transplant": 2, "transplanting": 2, "nursery": 2, "seedling": 1, "chawal": 1,
-        "چاول": 1, "دھان": 1, "پنیری": 2, "منتقل": 1,
-        "چانور": 1, "سارا": 1, "سارن": 1, "پنيري": 2, "لڳائڻ": 1
+        "pesticide": 2,
+        "safe": 1,
+        "safety": 2,
+        "spray": 1,
+        "mask": 2,
+        "gloves": 2,
+        "label": 1,
+        "dose": 1,
+        "residue": 1,
+        "dawai": 2,
+        "zehar": 1,
+        "دوا": 2,
+        "محفوظ": 1,
+        "اسپرے": 1,
+        "ماسک": 2,
+        "دستانے": 2,
+        "لیبل": 1,
+        "مقدار": 1,
+        "باقیات": 1,
+        "زهر": 2,
+        "اسپري": 1,
+        "ماسڪ": 2,
+        "دستانا": 2,
+        "ليبل": 1,
+        "بقايا": 1
       },
       "answer": {
-        "en": "Transplant rice seedlings when they are *25–35 days old*, usually from mid-June to mid-July. Plant 2–3 seedlings per hill and keep 2–3 inches of standing water in the first weeks.",
-        "ur": "چاول کی پنیری *25–35 دن کی عمر* میں منتقل کریں، عام طور پر جون کے وسط سے جولائی کے وسط تک۔ ہر جگہ 2–3 پودے لگائیں اور پہلے ہفتوں میں 2–3 انچ کھڑا پانی رکھیں۔",
-        "sd": "سارن جي پنيري *25–35 ڏينهن جي عمر* ۾ لڳايو، عام طور تي جون جي وچ کان جولاءِ جي وچ تائين. هر جاءِ تي 2–3 ٻوٽا لڳايو ۽ شروعاتي هفتن ۾ 2–3 انچ بيٺل پاڻي رکو."
+        "en": "*Safe use of pesticides*\nFarm pesticide is poison. Protect yourself, your children and your animals.\nMask, gloves, shoes, full sleeves · No spraying in strong wind or at midday · Pesticide locked away, far from children\n\n1. Read the label, or have it read to you\n2. Never use more than the dose written\n3. Wear a mask, gloves, shoes and full sleeves\n4. Bathe with soap after spraying\n5. Wash empty containers, make holes in them, and never use them again\n6. Wait the days written on the label before entering the field or harvesting\n\n_Remember:_ the biggest risk for export mangoes and rice is pesticide residue. Follow the dose and the waiting days.",
+        "ur": "*دوا کا محفوظ استعمال*\nزرعی دوا زہر ہے۔ خود کو، بچوں کو اور مویشیوں کو بچائیں۔\nماسک، دستانے، جوتے، پوری آستین · تیز ہوا یا دوپہر میں اسپرے نہیں · دوا تالے میں، بچوں سے دور\n\n1۔ لیبل پڑھیں یا پڑھوائیں\n2۔ لکھی مقدار سے زیادہ دوا نہیں\n3۔ ماسک، دستانے، جوتے اور پوری آستین پہنیں\n4۔ اسپرے کے بعد صابن سے نہائیں\n5۔ خالی ڈبے دھو کر سوراخ کریں، کبھی استعمال نہ کریں\n6۔ کھیت میں جانے اور کٹائی سے پہلے لیبل والے دن انتظار کریں\n\n_یاد رکھیں:_ برآمدی آم اور چاول میں سب سے بڑا خطرہ دوا کی باقیات ہیں۔ مقدار اور انتظار کے دن پورے کریں۔",
+        "sd": "*زرعي زهر جو محفوظ استعمال*\nزرعي زهر خطرناڪ آهي. ماحول کي، پاڻ کي، ٻارن کي ۽ جانورن کي بچايو.\nماسڪ، دستانا، بوٽ، ڊگها ڪپڙا · تيز هوا يا منجهند جو اسپري نه · دوا تالي ۾، ٻارن کان پري\n\n1. ليبل پڙهو يا پڙهايو\n2. لکيل مقدار کان گهٽ يا وڌيڪ زهر استعمال نه ڪيو\n3. ماسڪ، دستانا، بوٽ ۽ ڊگها ڪپڙا پايو\n4. اسپري کان پوءِ صابڻ سان وهنجو\n5. خالي دٻا، بوتلون ضايع ڪري ڇڏيو، ڪڏهن به استعمال نه ڪريو\n6. اسپري ۽ برداشت جي وقفي واري اصول تي عمل ڪيو\n\n_ياد رکو:_ ايڪسپورٽ ٿيندڙ انب ۽ چانورن ۾ سڀ کان وڏو خطرو دوا جا بقايا آهن. مقدار ۽ انتظار جا ڏينهن پورا ڪريو."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "sugarcane_planting",
-      "question": { "en": "When should I plant sugarcane?", "ur": "گنا کب کاشت کریں؟", "sd": "ڪمند ڪڏهن پوکجي؟" },
+      "id": "pesticide_poisoning",
+      "question": {
+        "en": "What should I do if someone is poisoned by pesticide?",
+        "ur": "زہر چڑھ جائے تو کیا کریں؟",
+        "sd": "زهر چڙهي ته ڇا ڪجي؟"
+      },
       "keywords": {
-        "sugarcane": 1, "cane": 1, "plant": 1, "planting": 1, "sow": 1, "time": 1, "when": 1, "ganna": 1, "kab": 1,
-        "گنا": 1, "گنے": 1, "کاشت": 1, "وقت": 1, "کب": 1,
-        "ڪمند": 1, "پوک": 1, "پوکڻ": 1, "پوکجي": 1, "ڪڏهن": 1
+        "poison": 2,
+        "poisoned": 2,
+        "poisoning": 2,
+        "emergency": 2,
+        "hospital": 2,
+        "vomit": 1,
+        "first": 1,
+        "aid": 1,
+        "zehar": 2,
+        "زہر": 2,
+        "چڑھ": 2,
+        "اسپتال": 2,
+        "ایمرجنسی": 2,
+        "الٹی": 1,
+        "مریض": 1,
+        "علامات": 1,
+        "زهر": 2,
+        "چڙهي": 2,
+        "ايمرجنسي": 2,
+        "اُلٽي": 1,
+        "الٽي": 1,
+        "مريض": 1,
+        "نشانيون": 1
       },
       "answer": {
-        "en": "Sugarcane in Sindh is planted in two seasons: *autumn (September–October)*, which gives a better yield, and *spring (February–March)*. Use healthy 3-bud setts from a disease-free crop.",
-        "ur": "سندھ میں گنا دو موسموں میں کاشت ہوتا ہے: *خزاں (ستمبر–اکتوبر)*، جس سے زیادہ پیداوار ملتی ہے، اور *بہار (فروری–مارچ)*۔ بیماری سے پاک فصل سے صحت مند تین آنکھوں والے سمے استعمال کریں۔",
-        "sd": "سنڌ ۾ ڪمند ٻن موسمن ۾ پوکيو ويندو آهي: *سرءُ (سيپٽمبر–آڪٽوبر)*، جنهن مان وڌيڪ پيداوار ملي ٿي، ۽ *بهار (فيبروري–مارچ)*. بيماري کان پاڪ فصل مان صحتمند ٽن اکين وارا ٽڪر استعمال ڪريو."
+        "en": "*What to do if someone is poisoned by pesticide*\nDon't delay. Take the person out of the field immediately.\nWash with soap and plenty of water · No home remedies · Take the pesticide container to hospital\n\n1. Bring the person into shade and fresh air\n2. Remove clothes with pesticide on them\n3. Wash the body with soap and plenty of water\n4. If it gets in the eyes, wash with clean water for 15 minutes\n5. Don't force vomiting. Don't give milk, ghee or home remedies\n6. Take the pesticide container or label and go to hospital at once\n\n_Signs:_ headache, dizziness, vomiting, heavy sweating, difficulty breathing, blurred vision.",
+        "ur": "*زہر چڑھ جائے تو کیا کریں؟*\nدیر نہ کریں۔ مریض کو فوراً کھیت سے باہر نکالیں۔\nصابن اور زیادہ پانی سے دھوئیں · گھریلو ٹوٹکے نہیں · دوا کا ڈبہ لے کر اسپتال جائیں\n\n1۔ مریض کو سائے اور کھلی ہوا میں لائیں\n2۔ دوا لگے کپڑے اتاریں\n3۔ جسم صابن اور زیادہ پانی سے دھوئیں\n4۔ آنکھ میں جائے تو 15 منٹ صاف پانی سے دھوئیں\n5۔ زبردستی الٹی نہ کروائیں۔ دودھ، گھی یا ٹوٹکے نہ دیں\n6۔ دوا کا ڈبہ یا لیبل لے کر فوراً اسپتال جائیں\n\n_علامات:_ سر درد، چکر، الٹی، زیادہ پسینہ، سانس میں تکلیف، نظر دھندلانا۔",
+        "sd": "*زهر چڙهي ته ڇا ڪجي؟*\nدير نه ڪريو. مريض کي فوري طور ٻنيءَ مان ٻاهر ڪڍو.\nصابڻ ۽ گهڻي پاڻيءَ سان ڌوئو · گهريلو ٽوٽڪا نه · دوا جو دٻو کڻي اسپتال وڃو\n\n1. مريض کي ڇانوَ ۽ کليل هوا ۾ آڻيو\n2. دوا لڳل ڪپڙا لاهيو\n3. جسم صابڻ ۽ گهڻي پاڻيءَ سان ڌوئو\n4. اکين ۾ پوي ته 15 منٽ صاف پاڻيءَ سان ڌوئو\n5. اُلٽي زوريءَ نه ڪرايو. کير، گيهه يا ٽوٽڪا نه ڏيو\n6. دوا جو دٻو يا ليبل کڻي فوري اسپتال وڃو\n\n_نشانيون:_ مٿي ۾ سور، چڪر، اُلٽي، گهڻو پگهر، ساهه ۾ تڪليف، نظر ڌنڌلي."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "dates_harvest",
-      "question": { "en": "How do I harvest and store dates?", "ur": "کھجور کیسے اتاریں اور ذخیرہ کریں؟", "sd": "کجيون ڪيئن لاهجن ۽ سانڍجن؟" },
+      "id": "women_farmers",
+      "question": {
+        "en": "What special advice is there for women farmers?",
+        "ur": "خاتون کسان کے لیے خاص باتیں کیا ہیں؟",
+        "sd": "عورت هاريءَ لاءِ خاص ڳالهيون ڪهڙيون آهن؟"
+      },
       "keywords": {
-        "dates": 1, "khajoor": 2, "khajur": 2, "palm": 1, "harvest": 1, "store": 1, "drying": 1, "chhuhara": 2,
-        "کھجور": 2, "چھوہارا": 2, "ذخیرہ": 1, "سکھانا": 1, "اتارنا": 1,
-        "کجي": 2, "کجيون": 2, "کارڪ": 2, "لاباري": 1, "سانڍڻ": 1, "سڪائڻ": 1
+        "women": 2,
+        "woman": 2,
+        "female": 2,
+        "picking": 2,
+        "pregnant": 2,
+        "garden": 1,
+        "aurat": 2,
+        "khawateen": 2,
+        "chunai": 2,
+        "خاتون": 2,
+        "خواتین": 2,
+        "عورت": 2,
+        "چنائی": 2,
+        "حاملہ": 2,
+        "کیاری": 1,
+        "شناختی": 1,
+        "عورتون": 2,
+        "چونڊ": 2,
+        "حامله": 2,
+        "ڪياري": 1,
+        "شناختي": 1
       },
       "answer": {
-        "en": "Harvest dates at the right stage for your market (doka for fresh, dang for drying). Dry them on clean mats or in a solar dryer, never on bare soil, and store them in clean, airy, rodent-proof places.",
-        "ur": "اپنی منڈی کے مطابق صحیح مرحلے پر کھجور اتاریں (تازہ کے لیے ڈوکا، سکھانے کے لیے ڈنگ)۔ انہیں صاف چٹائیوں یا سولر ڈرائر پر سکھائیں، کبھی ننگی زمین پر نہیں، اور صاف، ہوادار اور چوہوں سے محفوظ جگہ پر ذخیرہ کریں۔",
-        "sd": "پنهنجي منڊي موجب صحيح مرحلي تي کجيون لاهيو (تازين لاءِ ڊوڪا، سڪائڻ لاءِ ڊنگ). انهن کي صاف تڏن يا سولر ڊرائر تي سڪايو، ڪڏهن به اگهاڙي زمين تي نه، ۽ صاف، هوادار ۽ ڪوئن کان محفوظ جاءِ تي سانڍيو."
+        "en": "*Special advice for women farmers*\nCotton picking, manure and the home garden: women's work, women's safety.\nAfter spraying, wait the written days before picking · Wash hands before eating and before holding a child · Home vegetable garden\n\n1. Don't pick in a sprayed field before the days on the label\n2. Cover your head, hands and feet while picking\n3. Wash hands and face with soap after picking\n4. Don't keep pesticide in the kitchen or bedroom\n5. Compost from dung and a home garden: income for the household\n6. Keep your ID card and SIM in your own name: needed for subsidies and loans\n\n_Remember:_ pregnant women and children should not spray and should stay away from sprayed fields.",
+        "ur": "*خاتون کسان کے لیے خاص باتیں*\nکپاس کی چنائی، کھاد اور گھر کی کیاری: عورت کی محنت، عورت کی حفاظت۔\nاسپرے کے بعد لکھے دن رک کر چنائی کریں · کھانے اور بچے سے پہلے ہاتھ دھوئیں · گھر کی سبزیوں والی کیاری\n\n1۔ اسپرے والے کھیت میں لیبل کے دنوں سے پہلے چنائی نہیں\n2۔ چنائی کے وقت سر، ہاتھ اور پاؤں ڈھانپیں\n3۔ چنائی کے بعد ہاتھ منہ صابن سے دھوئیں\n4۔ دوا باورچی خانے اور سونے کے کمرے میں نہ رکھیں\n5۔ گوبر سے کمپوسٹ اور گھر کی کیاری: گھر کی آمدنی\n6۔ شناختی کارڈ اور سِم اپنے نام پر رکھیں: سبسڈی اور قرض کے لیے ضروری\n\n_یاد رکھیں:_ حاملہ خواتین اور بچے اسپرے نہ کریں اور اسپرے والے کھیت سے دور رہیں۔",
+        "sd": "*عورت هاريءَ لاءِ خاص ڳالهيون*\nڪپهه جي چونڊ، ڀاڻ ۽ گهر جي ڪياري: عورت جي محنت، عورت جي حفاظت.\nاسپري کان پوءِ لکيل ڏينهن ترسي چونڊ ڪريو · ماني ۽ ٻار کان اڳ هٿ ڌوئو · گهر جي ڀاڄين واري ڪياري\n\n1. اسپري ٿيل ٻنيءَ ۾ ليبل وارن ڏينهن کان اڳ چونڊ نه\n2. چونڊ وقت مٿو، هٿ ۽ پير ڍڪيو\n3. چونڊ کان پوءِ هٿ منهن صابڻ سان ڌوئو\n4. دوا رڌڻي ۽ سمهڻ واري ڪمري ۾ نه رکو\n5. ڇيڻي مان ڪمپوسٽ ۽ گهر جي ڪياري: گهر جي آمدني\n6. شناختي ڪارڊ ۽ سِم پنهنجي نالي تي رکو: سبسڊي ۽ قرض لاءِ ضروري\n\n_ياد رکو:_ حامله عورتون ۽ ٻار اسپري نه ڪن ۽ اسپري ٿيل ٻنيءَ کان پري رهن."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "soil_testing",
-      "question": { "en": "Why and how should I test my soil?", "ur": "مٹی کا تجزیہ کیوں اور کیسے کریں؟", "sd": "مٽي جي جاچ ڇو ۽ ڪيئن ڪجي؟" },
+      "id": "intercropping",
+      "question": {
+        "en": "Can I grow two crops in one field?",
+        "ur": "ایک کھیت میں دو فصلیں کیسے لگائیں؟",
+        "sd": "هڪ ٻنيءَ ۾ ٻه فصل ڪيئن پوکجن؟"
+      },
       "keywords": {
-        "soil": 2, "test": 1, "testing": 1, "sample": 1, "lab": 1, "mitti": 2,
-        "مٹی": 2, "تجزیہ": 1, "ٹیسٹ": 1, "نمونہ": 1, "لیبارٹری": 1,
-        "مٽي": 2, "جاچ": 1, "ٽيسٽ": 1, "نمونو": 1, "ليبارٽري": 1
+        "intercrop": 2,
+        "intercropping": 2,
+        "two": 1,
+        "crops": 1,
+        "mustard": 2,
+        "onion": 1,
+        "berseem": 1,
+        "sarson": 2,
+        "do": 1,
+        "faslen": 1,
+        "دو": 1,
+        "فصلیں": 1,
+        "سرسوں": 2,
+        "پیاز": 1,
+        "برسیم": 1,
+        "درمیانی": 2,
+        "ٻه": 1,
+        "فصل": 1,
+        "سرنهن": 2,
+        "بصر": 1,
+        "برسيم": 1,
+        "وچ": 1
       },
       "answer": {
-        "en": "A *soil test* tells you which nutrients your field needs, so you don't waste money on fertiliser. Take samples from 5–10 spots in the field at 6 inches depth, mix them, and take about 0.5 kg to the nearest soil testing laboratory.",
-        "ur": "*مٹی کا تجزیہ* بتاتا ہے کہ آپ کے کھیت کو کن غذائی اجزاء کی ضرورت ہے، تاکہ کھاد پر پیسہ ضائع نہ ہو۔ کھیت کے 5–10 مقامات سے 6 انچ گہرائی تک نمونے لیں، انہیں ملائیں، اور تقریباً آدھا کلو قریبی مٹی ٹیسٹنگ لیبارٹری لے جائیں۔",
-        "sd": "*مٽي جي جاچ* ٻڌائي ٿي ته توهان جي زمين کي ڪهڙن غذائي جزن جي ضرورت آهي، ته جيئن ڀاڻ تي پئسا ضايع نه ٿين. زمين جي 5–10 هنڌن کان 6 انچ اونهائي تائين نمونا وٺو، انهن کي ملايو، ۽ لڳ ڀڳ اڌ ڪلو ويجهي مٽي جاچ ليبارٽري ۾ کڻي وڃو."
+        "en": "*One field, two crops*\nA short-duration crop between the rows of the main crop. Same land, two incomes.\nMustard with wheat · Onion or wheat with sugarcane · Berseem or vegetables under date palms\n\n1. Rows of mustard in wheat\n2. Onion or wheat in autumn-planted sugarcane\n3. Berseem or vegetables under date palms and young orchards\n4. Pulse crops give the soil strength\n5. Try it on a small plot first\n\n_Remember:_ an intercrop can lower the sugarcane yield a little. Do it only in autumn-planted sugarcane.",
+        "ur": "*ایک کھیت، دو فصلیں*\nبڑی فصل کی قطاروں کے درمیان کم مدت والی فصل۔ وہی زمین، دو آمدنیاں۔\nگندم کے ساتھ سرسوں · گنے کے ساتھ پیاز یا گندم · کھجور کے نیچے برسیم یا سبزیاں\n\n1۔ گندم میں سرسوں کی قطاریں\n2۔ خزاں کے گنے میں پیاز یا گندم\n3۔ کھجور اور نئے باغوں کے نیچے برسیم یا سبزیاں\n4۔ دال والی فصلیں زمین کو طاقت دیتی ہیں\n5۔ پہلے چھوٹے ٹکڑے پر آزمائیں\n\n_یاد رکھیں:_ درمیانی فصل سے گنے کی پیداوار کچھ کم ہو سکتی ہے۔ صرف خزاں کے گنے میں کریں۔",
+        "sd": "*هڪ ٻني، ٻه فصل*\nوڏي فصل جي قطارن جي وچ ۾ ننڍي مدي وارو فصل. ساڳي زمين، ٻه آمدنيون.\nڪڻڪ سان سرنهن · ڪمند سان بصر يا ڪڻڪ · کجين هيٺ برسيم يا ڀاڄيون\n\n1. ڪڻڪ جي ٻنن سان سرنهن جون قطارون\n2. سرءُ واري ڪمند ۾ بصر، ڪلونجي، يا دالين وارا فصل\n3. کجين ۽ نون باغن هيٺ گاهه يا ڀاڄيون\n\n_ياد رکو:_ وچ واري فصل سان ڪمند جي اُپت ڪجهه گهٽجي سگهي ٿي. رڳو سرءُ واري ڪمند ۾ ڪريو."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "heat_stress",
-      "question": { "en": "How do I protect crops in a heatwave?", "ur": "شدید گرمی میں فصل کو کیسے بچائیں؟", "sd": "سخت گرمي ۾ فصل کي ڪيئن بچائجي؟" },
+      "id": "crop_rotation",
+      "question": {
+        "en": "Why and how should I rotate crops?",
+        "ur": "فصل کیوں اور کیسے بدلیں؟",
+        "sd": "فصل ڇو ۽ ڪيئن مٽائجن؟"
+      },
       "keywords": {
-        "heat": 2, "heatwave": 2, "hot": 1, "temperature": 1, "protect": 1, "garmi": 2,
-        "گرمی": 2, "لو": 2, "گرم": 1, "درجہ": 1, "بچاؤ": 1,
-        "گرمي": 2, "لڪ": 2, "بچاءُ": 1
+        "rotation": 2,
+        "rotate": 2,
+        "calendar": 2,
+        "change": 1,
+        "rabi": 1,
+        "kharif": 1,
+        "same": 1,
+        "badlen": 2,
+        "بدلیں": 2,
+        "بدلنا": 2,
+        "کیلنڈر": 2,
+        "ربیع": 1,
+        "خریف": 1,
+        "لگاتار": 1,
+        "مٽايو": 2,
+        "مٽائڻ": 2,
+        "ڪئلينڊر": 2,
+        "ڪيلنڊر": 2,
+        "ربيع": 1,
+        "خريف": 1,
+        "لڳاتار": 1
       },
       "answer": {
-        "en": "During a *heatwave*: irrigate in the evening or early morning, keep the soil moist with light irrigations, avoid spraying in the afternoon heat, and give livestock shade and plenty of water.",
-        "ur": "*لو (شدید گرمی)* کے دوران: شام یا صبح سویرے پانی دیں، ہلکی آبپاشی سے مٹی کو نم رکھیں، دوپہر کی گرمی میں اسپرے نہ کریں، اور مویشیوں کو سایہ اور وافر پانی دیں۔",
-        "sd": "*لُڪ (سخت گرمي)* دوران: شام يا صبح سوير پاڻي ڏيو، هلڪي پاڻي سان مٽي کي آلو رکو، منجهند جي گرمي ۾ اسپري نه ڪريو، ۽ مال کي ڇانو ۽ گهڻو پاڻي ڏيو."
+        "en": "*Rotate crops: my calendar*\nGrowing the same crop every year tires the land and the yield doesn't grow. Change crops.\nExamples: wheat (Rabi), then cotton (Kharif), then berseem or mustard (next Rabi). Or wheat, then rice, then gram or peas.\n\n1. Don't grow the same crop on one plot again and again\n2. Bring in a pulse, fodder or oilseed crop in between\n3. Write a plot-by-plot calendar and keep it with your diary\n4. Ask Agriculture Extension for the recommended dates\n\n_Benefit:_ soil strength restored, fewer diseases and pests, lower fertiliser costs.",
+        "ur": "*فصل بدلیں: میرا کیلنڈر*\nہر سال وہی فصل لگانے سے زمین تھک جاتی ہے اور پیداوار نہیں بڑھتی۔ فصل بدل کر کاشت کریں۔\nمثال: گندم (ربیع)، پھر کپاس (خریف)، پھر برسیم یا سرسوں (اگلی ربیع)۔ یا گندم، پھر دھان، پھر چنا یا مٹر۔\n\n1۔ ایک ٹکڑے پر لگاتار وہی فصل نہ لگائیں\n2۔ بیچ میں دال، چارے یا تیل دار فصل لائیں\n3۔ ٹکڑے وار کیلنڈر لکھیں اور ڈائری کے ساتھ رکھیں\n4۔ تاریخوں کے لیے محکمہ زراعت توسیع کی سفارش پوچھیں\n\n_فائدہ:_ زمین کی طاقت بحال، بیماریاں اور کیڑے کم، کھاد کا خرچ کم۔",
+        "sd": "*فصل مٽايو: منهنجو ڪئلينڊر*\nهر سال ساڳيو فصل پوکڻ سان زمين ٿڪجي ٿي ۽ اُپت نٿي وڌي. فصل مٽائي پوکيو.\nمثال: ڪڻڪ (ربيع)، پوءِ ڪپهه (خريف)، پوءِ برسيم يا سرنهن (ايندڙ ربيع). يا ڪڻڪ، پوءِ ساريون، پوءِ چڻا يا مٽر.\n\n1. ساڳي زمين تي لڳاتار ساڳيو فصل نه پوکيو\n2. وچ ۾ دال، چاري يا تيلي ٻج وارو فصل پوکيو\n3. پوکي جو ڪئلينڊر ٺاهيو، لکت ۾ رکو\n4. بدلجندڙ موسم ۾ پوکي جو ڪئلينڊر تبديل ڪيو\n\n_فائدو:_ زمين جي طاقت بحال، بيماريون ۽ جيت گهٽ، ڀاڻ جو خرچ گهٽ، وڌيڪ پيداوار."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "water_saving",
-      "question": { "en": "How can I save irrigation water?", "ur": "آبپاشی کا پانی کیسے بچائیں؟", "sd": "پاڻي ڪيئن بچائجي؟" },
+      "id": "dates_drying",
+      "question": {
+        "en": "How do I dry and sort dates for a better price?",
+        "ur": "کھجور کیسے سکھائیں اور اچھی قیمت کیسے لیں؟",
+        "sd": "کجي ڪيئن سُڪائجي ۽ سٺو اگهه ڪيئن وٺجي؟"
+      },
       "keywords": {
-        "water": 1, "save": 2, "saving": 2, "shortage": 2, "irrigation": 1, "laser": 2, "bachat": 2,
-        "پانی": 1, "بچت": 2, "بچانا": 2, "بچائیں": 2, "قلت": 2, "کمی": 2, "لیزر": 2,
-        "پاڻي": 1, "بچائڻ": 2, "بچائجي": 2, "کوٽ": 2, "ليزر": 2
+        "dates": 2,
+        "date": 1,
+        "palm": 1,
+        "dry": 1,
+        "drying": 2,
+        "chhuhara": 2,
+        "aseel": 2,
+        "khajoor": 2,
+        "khajur": 2,
+        "kharak": 2,
+        "کھجور": 2,
+        "چھوہارے": 2,
+        "چھوہارا": 2,
+        "سکھائیں": 2,
+        "سکھائی": 2,
+        "اصیل": 2,
+        "کریٹ": 1,
+        "کجي": 2,
+        "کجين": 2,
+        "کارڪون": 2,
+        "کارڪ": 2,
+        "سُڪايو": 2,
+        "سڪايو": 2,
+        "اصيل": 2,
+        "ڪريٽ": 1
       },
       "answer": {
-        "en": "To save water: level your field (laser levelling saves 20–25% water), use bed and furrow planting, irrigate according to crop stage, and repair watercourses to stop losses.",
-        "ur": "پانی بچانے کے لیے: کھیت ہموار کریں (لیزر لیولنگ سے 20–25٪ پانی بچتا ہے)، بیڈ اور کھیلی پر کاشت کریں، فصل کے مرحلے کے مطابق پانی دیں، اور پانی کا ضیاع روکنے کے لیے کھالوں کی مرمت کریں۔",
-        "sd": "پاڻي بچائڻ لاءِ: زمين سنئين ڪريو (ليزر ليولنگ سان 20–25 سيڪڙو پاڻي بچي ٿو)، بيڊ ۽ کڏ تي پوک ڪريو، فصل جي مرحلي موجب پاڻي ڏيو، ۽ نقصان روڪڻ لاءِ واٽر ڪورسن جي مرمت ڪريو."
+        "en": "*Dates: clean drying, better value*\nDates are our region's identity. Cleanly and safely dried produce is worth more in the market.\nDry above the ground on a clean mat · Cover from rain and dust · Sort and pack in clean crates\n\n1. Dry chhuhara on a mat above the ground, not on the soil\n2. Cover from rain and dust. Use a solar dryer if you have one\n3. Remove bad fruit and sort into grades\n4. Pack into clean crates with washed hands\n5. Keep orchard records: the route to GAP and export\n\n_Remember:_ Khairpur's \"Aseel dates\" is a protected name (GI). Processors and groups can apply to use the name.",
+        "ur": "*کھجور: صاف سکھائی، اچھی قدر*\nکھجور ہمارے علاقے کی پہچان ہے۔ صاف اور محفوظ سکھائے مال کی منڈی میں زیادہ قدر ہے۔\nزمین سے اوپر، صاف چٹائی پر سکھائیں · بارش اور مٹی سے ڈھانپیں · چھانٹ کر صاف کریٹوں میں بھریں\n\n1۔ چھوہارے مٹی پر نہیں، اوپر چٹائی پر سکھائیں\n2۔ بارش اور گرد سے ڈھانپیں۔ سولر ڈرائر ہو تو اس میں\n3۔ خراب دانے الگ کریں، درجے بنائیں\n4۔ دھلے ہاتھوں سے صاف کریٹوں میں بھریں\n5۔ باغ کا ریکارڈ رکھیں: GAP اور برآمد کا راستہ\n\n_یاد رکھیں:_ خیرپور کی \"اصیل کھجور\" محفوظ نام (GI) ہے۔ پروسیسر اور گروپ اس نام کے استعمال کی درخواست دے سکتے ہیں۔",
+        "sd": "*کجي: صاف مال، ڇانٽي، سٺو اگهه*\nکجي اسان جي علائقي جي سڃاڻپ آهي. صاف ۽ محفوظ سُڪايل مال جو مارڪيٽ ۾ وڌيڪ قدر آهي.\nزمين کان مٿي، صاف تڏي تي سُڪايو · مينهن ۽ مٽيءَ کان ڍڪيو · ڇانٽي ڪري صاف ڪريٽن ۾ ڀريو\n\n1. کارڪون مٽيءَ تي نه، مٿي تڏي تي سُڪايو\n2. مينهن ۽ دز کان ڍڪيو. سولر ڊرائير هجي ته ان ۾\n3. خراب داڻا ڌار ڪريو، درجا ٺاهيو\n4. ڌوتل هٿن سان صاف ڪريٽن ۾ ڀريو\n5. باغ جو رڪارڊ رکو\n6. GAP ۽ ايڪسپورٽ جو رستو اختيار ڪيو\n\n_ياد رکو:_ خيرپور جي \"اصيل کجي\" محفوظ نالو (GI) آهي. پروسيسر ۽ گروپ ان نالي جي استعمال لاءِ درخواست ڏئي سگهن ٿا."
       },
-      "source": "extension_guide"
+      "source": "booklet"
     },
     {
-      "id": "seed_quality",
-      "question": { "en": "Where can I get good seed?", "ur": "اچھا بیج کہاں سے ملے گا؟", "sd": "سٺو ٻج ڪٿان ملندو؟" },
+      "id": "clean_produce",
+      "question": {
+        "en": "How do I get a better price for clean produce?",
+        "ur": "صاف مال کی اچھی قیمت کیسے ملے؟",
+        "sd": "صاف مال جو سٺو اگهه ڪيئن ملي؟"
+      },
       "keywords": {
-        "seed": 2, "seeds": 2, "certified": 1, "variety": 1, "quality": 1, "beej": 2,
-        "بیج": 2, "تصدیق": 1, "اقسام": 1, "قسم": 1, "معیاری": 1,
-        "ٻج": 2, "تصديق": 1, "معياري": 1
+        "clean": 2,
+        "grading": 2,
+        "grade": 1,
+        "storage": 2,
+        "store": 1,
+        "group": 1,
+        "sell": 1,
+        "buyer": 1,
+        "saaf": 2,
+        "maal": 1,
+        "صاف": 2,
+        "مال": 1,
+        "درجے": 1,
+        "ذخیرہ": 2,
+        "اناج": 1,
+        "گروپ": 1,
+        "خریدار": 1,
+        "پھپھوندی": 2,
+        "درجا": 1,
+        "ذخيرو": 2,
+        "خريدار": 1,
+        "ڦڦوندي": 2
       },
       "answer": {
-        "en": "Buy *certified seed* from registered dealers or the Sindh Seed Corporation, and keep the bag tag and receipt. Ask your extension officer which varieties are approved for your district.",
-        "ur": "رجسٹرڈ ڈیلرز یا سندھ سیڈ کارپوریشن سے *تصدیق شدہ بیج* خریدیں، اور بوری کا ٹیگ اور رسید سنبھال کر رکھیں۔ اپنے زرعی توسیعی افسر سے پوچھیں کہ آپ کے ضلع کے لیے کون سی اقسام منظور شدہ ہیں۔",
-        "sd": "رجسٽرڊ ڊيلرن يا سنڌ سيڊ ڪارپوريشن کان *تصديق ٿيل ٻج* خريد ڪريو، ۽ ٻوري جو ٽيگ ۽ رسيد سنڀالي رکو. پنهنجي زرعي توسيعي آفيسر کان پڇو ته توهان جي ضلعي لاءِ ڪهڙا قسم منظور ٿيل آهن."
+        "en": "*Clean produce, better price*\nInstead of selling straight from the field, clean, sort and sell together for a better price.\nClean cotton picking · Storage in a dry, raised place · Selling together as a group\n\n1. Clean your crop and separate the grades\n2. Pick cotton into cotton cloth. Keep out plastic, hair and rubbish\n3. Dry grain and store it in a raised, dry place\n4. Form a group and sell together: it gives you bargaining power\n5. Fix a buyer first, then spend\n\n_Remember:_ wet grain spoils and gets toxic mould. Such produce is rejected for export.",
+        "ur": "*صاف مال، اچھی قیمت*\nفصل کھیت سے سیدھی بیچنے کے بجائے صاف کر کے، چھانٹ کر اور مل کر بیچیں تو قیمت بہتر ملتی ہے۔\nکپاس کی صاف چنائی · خشک اور اونچی جگہ پر ذخیرہ · گروپ میں اکٹھی فروخت\n\n1۔ فصل صاف کریں اور درجے الگ کریں\n2۔ کپاس سوتی کپڑے میں چنیں۔ پلاسٹک، بال اور کچرا نہ ملے\n3۔ اناج سکھا کر اونچی اور خشک جگہ پر رکھیں\n4۔ گروپ بنا کر اکٹھا بیچیں: سودے کی طاقت بڑھتی ہے\n5۔ پہلے خریدار طے کریں، پھر خرچ کریں\n\n_یاد رکھیں:_ گیلا اناج خراب ہوتا ہے اور اس میں زہریلی پھپھوندی لگتی ہے۔ ایسا مال برآمد میں رد ہو جاتا ہے۔",
+        "sd": "*صاف مال، سٺو اگهه*\nفصل ٻنيءَ مان سڌو وڪڻڻ بدران صاف ڪري، ڇانٽي ڪري ۽ گڏجي وڪڻو ته اگهه بهتر ملي ٿو.\nڪپهه جي صاف چونڊ · سُڪي ۽ مٿانهين جاءِ تي ذخيرو · گروپ ۾ گڏ وڪرو\n\n1. فصل صاف ڪريو ۽ درجابندي ڪريو\n2. ڪپهه سوٽي ڪپڙي ۾ چونڊيو\n3. ڪپهه ۾ پلاسٽڪ، وار ۽ ڪچرو نه ملي\n4. اناج سُڪائي، مٿانهين ۽ سُڪي جاءِ تي رکو\n5. گروپ ٺاهي گڏ وڪڻو: سودي جي طاقت وڌي ٿي\n6. پوکي کان پهريان خريدار طئي ڪريو، پوءِ خرچ ڪريو\n\n_ياد رکو:_ آلو اناج خراب ٿئي ٿو ۽ ان ۾ زهريلي ڦڦوندي لڳي ٿي. اهڙو مال ايڪسپورٽ ۾ رد ٿئي ٿو."
       },
-      "source": "extension_guide"
+      "source": "booklet"
+    },
+    {
+      "id": "price_check",
+      "question": {
+        "en": "What should I check about the rate before selling?",
+        "ur": "بیچنے سے پہلے ریٹ کیسے پوچھیں؟",
+        "sd": "وڪڻڻ کان اڳ اگهه ڪيئن پڇجي؟"
+      },
+      "keywords": {
+        "sell": 2,
+        "selling": 2,
+        "support": 1,
+        "price": 1,
+        "arhti": 2,
+        "discount": 2,
+        "booking": 1,
+        "compare": 1,
+        "bechna": 2,
+        "rate": 1,
+        "بیچنے": 2,
+        "بیچیں": 2,
+        "آڑھتی": 2,
+        "آڑھتیوں": 2,
+        "امدادی": 1,
+        "رعایت": 2,
+        "بکنگ": 1,
+        "ریٹ": 1,
+        "وڪڻڻ": 2,
+        "وڪڻو": 2,
+        "آڙهتي": 2,
+        "آڙهتين": 2,
+        "امدادي": 1,
+        "رعايت": 2,
+        "بڪنگ": 1,
+        "اگهه": 1
+      },
+      "answer": {
+        "en": "*Ask the rate before you sell*\nThe government support price and the market rate are not the same. The farmer gets the rate the mill, factory or commission agent (arhti) pays.\nRate list in the WhatsApp group · Ask two or three commission agents · Compare the crop rate with your costs\n\n1. Join the Agriculture Extension tehsil WhatsApp group\n2. Ask every rate in two places and compare\n3. Ask rates in other cities too: decide where and when to sell\n4. Fertiliser and pesticide: the price printed on the bag is the maximum. Ask for a discount\n5. Use advance booking and seasonal discounts\n\n_Tip:_ check crop rates any time in the *Crop Rates* menu.",
+        "ur": "*بیچنے سے پہلے ریٹ پوچھیں*\nسرکاری امدادی قیمت اور منڈی کا ریٹ ایک چیز نہیں۔ کسان کو وہ ریٹ ملتا ہے جو مل، فیکٹری یا آڑھتی دے۔\nواٹس ایپ گروپ میں ریٹ لسٹ · دو تین آڑھتیوں سے ریٹ پوچھیں · فصل کا ریٹ اور خرچ ملا کر دیکھیں\n\n1۔ محکمہ زراعت توسیع کے تحصیل واٹس ایپ گروپ میں شامل ہوں\n2۔ ہر ریٹ دو جگہ سے پوچھ کر ملائیں\n3۔ دوسرے شہروں کے ریٹ بھی پوچھیں: کہاں اور کب بیچیں\n4۔ کھاد اور دوا: بوری پر چھپی قیمت زیادہ سے زیادہ ہے۔ رعایت پوچھیں\n5۔ پیشگی بکنگ اور موسمی رعایت کا فائدہ اٹھائیں\n\n_مشورہ:_ فصلوں کے نرخ کسی بھی وقت *فصلوں کے نرخ* مینو میں دیکھیں۔",
+        "sd": "*وڪڻڻ کان اڳ اگهه پڇو*\nسرڪاري امدادي اگهه ۽ مارڪيٽ جو اگهه ساڳيا ناهن. هاريءَ کي اهو اگهه ملي ٿو جيڪو مل، ڪارخانو يا آڙهتي ڏئي.\nواٽس ايپ گروپ ۾ ريٽ لسٽ · ٻن ٽن آڙهتين کان اگهه پڇو · فصل جو اگهه ۽ خرچ ڀيٽيو\n\n1. زراعت توسيع جي تعلقي واٽس ايپ گروپ ۾ شامل ٿيو\n2. هر اگهه ٻن کان وڌيڪ هنڌن تان پڇي پوءِ وڪڻو\n3. ٻين شهرن جا اگهه به پڇو\n4. وڪڻڻ کان اڳ طئي ڪيو ته ڪٿي ۽ ڪڏهن وڪڻجي\n5. ڀاڻ ۽ زهر: ليبل تي ڇپيل قيمت وڌ ۾ وڌ آهي. رعايت پڇو\n6. اڳواٽ بڪنگ جي رعايت جو فائدو وٺو\n\n_صلاح:_ فصلن جا اگهه ڪنهن به وقت *فصلن جا اگهه* مينيو ۾ ڏسو."
+      },
+      "source": "booklet"
+    },
+    {
+      "id": "farm_diary",
+      "question": {
+        "en": "Why and how should I keep a farm diary?",
+        "ur": "کھیت کی ڈائری کیوں اور کیسے رکھیں؟",
+        "sd": "ٻنيءَ جي ڊائري ڇو ۽ ڪيئن رکجي؟"
+      },
+      "keywords": {
+        "diary": 2,
+        "record": 2,
+        "records": 2,
+        "receipt": 1,
+        "write": 1,
+        "accounts": 1,
+        "hisab": 1,
+        "diari": 2,
+        "ڈائری": 2,
+        "ریکارڈ": 2,
+        "رسید": 1,
+        "پرچی": 1,
+        "لکھیں": 1,
+        "حساب": 1,
+        "ڊائري": 2,
+        "رڪارڊ": 2,
+        "رسيد": 1,
+        "پرچي": 1,
+        "لکو": 1
+      },
+      "answer": {
+        "en": "*Keep a farm diary*\nBoth certificates and loans need records. What isn't written down can't be proven.\nExample: 12 November, wheat sowing, seed 50 kg · 5 December, first irrigation · 20 December, fertiliser, urea 1 bag\n\n1. Write the date of every task\n2. Write the name, quantity and cost of fertiliser and pesticide\n3. Keep receipts or handwritten slips in a bag\n4. Can't write? Have a child write it, or record a voice note on your mobile\n\n_Benefit:_ you will know where the profit came from and where the loss happened.",
+        "ur": "*کھیت کی ڈائری رکھیں*\nسرٹیفکیٹ اور قرض دونوں کے لیے ریکارڈ چاہیے۔ جو لکھا نہیں، وہ ثابت نہیں ہوتا۔\nمثال: 12 نومبر، گندم کی بوائی، بیج 50 کلو · 5 دسمبر، پہلا پانی · 20 دسمبر، کھاد، یوریا 1 بوری\n\n1۔ ہر کام کی تاریخ لکھیں\n2۔ کھاد اور دوا کا نام، مقدار اور خرچ لکھیں\n3۔ رسید یا کچی پرچی تھیلی میں سنبھالیں\n4۔ لکھ نہیں سکتے؟ بچے سے لکھوائیں یا موبائل پر آواز ریکارڈ کریں\n\n_فائدہ:_ آپ کو پتا چلے گا کہ نفع کہاں سے آیا اور نقصان کہاں ہوا۔",
+        "sd": "*ٻنيءَ جي ڊائري رکو*\nسرٽيفڪيٽ ۽ قرض ٻنهي لاءِ رڪارڊ گهرجي. جيڪو لکيل ناهي، اهو ثابت نٿو ٿئي.\nمثال: 12 نومبر، ڪڻڪ جي پوک، ٻج 50 ڪلو · 5 ڊسمبر، پهريون پاڻي · 20 ڊسمبر، ڀاڻ، يوريا 1 ٻوري\n\n1. هر ڪم جي تاريخ لکو\n2. ڀاڻ ۽ دوا جو نالو، مقدار ۽ خرچ لکو\n3. رسيد يا ڪچي پرچي ٿيلهيءَ ۾ سانڍيو\n4. لکي نٿا سگهو؟ ٻار کان لکرايو يا موبائيل تي آواز رڪارڊ ڪريو\n\n_فائدو:_ توهان کي خبر پوندي ته نفعو ڪٿان آيو ۽ نقصان ڪٿي ٿيو."
+      },
+      "source": "booklet"
+    },
+    {
+      "id": "cert_by_crop",
+      "question": {
+        "en": "Which certificate route suits which crop?",
+        "ur": "کس فصل کے لیے کون سا سرٹیفکیٹ راستہ؟",
+        "sd": "ڪهڙي فصل لاءِ ڪهڙو سرٽيفڪيٽ رستو؟"
+      },
+      "keywords": {
+        "certificate": 2,
+        "certification": 2,
+        "crop": 1,
+        "route": 1,
+        "which": 1,
+        "better": 1,
+        "cotton": 1,
+        "sanad": 1,
+        "سرٹیفکیٹ": 2,
+        "سرٹیفیکیشن": 2,
+        "فصل": 1,
+        "راستہ": 1,
+        "بیٹر": 1,
+        "کاٹن": 1,
+        "سرٽيفڪيٽ": 2,
+        "سرٽيفڪيشن": 2,
+        "رستو": 1,
+        "بيٽر": 1,
+        "ڪاٽن": 1
+      },
+      "answer": {
+        "en": "*Which route for which crop?*\nA farmer doesn't get a certificate alone. It comes through a buyer, exporter, factory or a farmers' group.\n\n• *Cotton:* Better Cotton (free for the farmer)\n• *Dates:* the \"Aseel dates\" name (GI) and clean processing\n• *Mango:* the \"Sindhri\" name (GI) and good agricultural practices (GAP)\n• *Rice:* safe spraying and dry storage\n• *Wheat:* certified, tagged seed\n• *Sugarcane:* no certificate for farmers found\n\nBefore spending, ask your factory, exporter or the Agriculture Extension department.",
+        "ur": "*کس فصل کے لیے کون سا راستہ؟*\nسرٹیفکیٹ اکیلا کسان نہیں لیتا۔ یہ خریدار، ایکسپورٹر، فیکٹری یا کسانوں کے گروپ کے ذریعے آتا ہے۔\n\n• *کپاس:* بیٹر کاٹن (کسان کے لیے مفت)\n• *کھجور:* \"اصیل کھجور\" کا نام (GI) اور صاف پروسیسنگ\n• *آم:* \"سندھڑی\" کا نام (GI) اور اچھے زرعی طریقے (GAP)\n• *چاول:* محفوظ اسپرے اور خشک ذخیرہ\n• *گندم:* تصدیق شدہ، ٹیگ والا بیج\n• *گنا:* کسانوں کے لیے کوئی سرٹیفکیٹ نہیں ملا\n\nخرچ کرنے سے پہلے اپنی فیکٹری، ایکسپورٹر یا محکمہ زراعت توسیع سے پوچھیں۔",
+        "sd": "*ڪهڙي فصل لاءِ ڪهڙو رستو؟*\nسرٽيفڪيٽ اڪيلو هاري نٿو وٺي. اهو خريدار، ايڪسپورٽر، ڪارخاني يا هارين جي گروپ ذريعي اچي ٿو.\n\n• *ڪپهه:* بيٽر ڪاٽن (هاريءَ لاءِ مفت)\n• *کجي:* \"اصيل کجي\" جو نالو (GI) ۽ صاف پروسيسنگ\n• *انب:* \"سنڌڙي\" جو نالو (GI) ۽ سٺا زرعي طريقا (GAP)\n• *چانور:* محفوظ اسپري ۽ سُڪو ذخيرو\n• *ڪڻڪ:* تصديق ٿيل، ٽيگ وارو ٻج\n• *ڪمند:* هارين لاءِ ڪو سرٽيفڪيٽ نه مليو\n\nخرچ ڪرڻ کان اڳ پنهنجي ڪارخاني، ايڪسپورٽر يا زرعي توسيع کاتي کان پڇو."
+      },
+      "source": "booklet"
+    },
+    {
+      "id": "cert_routes",
+      "question": {
+        "en": "What are the three routes to a certificate?",
+        "ur": "سرٹیفکیٹ کے تین راستے کون سے ہیں؟",
+        "sd": "سرٽيفڪيٽ جا ٽي رستا ڪهڙا آهن؟"
+      },
+      "keywords": {
+        "organic": 2,
+        "gap": 2,
+        "better": 1,
+        "cotton": 1,
+        "routes": 2,
+        "three": 1,
+        "gi": 1,
+        "export": 1,
+        "namiyati": 2,
+        "آرگینک": 2,
+        "بیٹر": 1,
+        "کاٹن": 1,
+        "راستے": 2,
+        "تین": 1,
+        "برآمد": 1,
+        "آرگينڪ": 2,
+        "بيٽر": 1,
+        "ڪاٽن": 1,
+        "رستا": 2,
+        "ٽي": 1,
+        "ايڪسپورٽ": 1
+      },
+      "answer": {
+        "en": "*Three routes to a certificate*\nA certificate tells the buyer the crop was grown with good practices. It comes through a group or a buyer.\n\n*1. Better Cotton (cotton): the easiest route*\nFree for the farmer. Training is given in groups, and pesticide and water costs can drop. The partner organisation chooses the villages itself. A REEL Cotton group has also run in Ghotki.\n\n*2. Organic (in a group): the patient route*\nNo chemical fertiliser or pesticide at all. It takes 2 years for wheat and cotton, 3 years for dates and mango. It pays only when a buyer has already agreed.\n\n*3. Good agricultural practices (GAP) and GI name: the export route*\nFor dates, mango and vegetables. Cleanliness, safe pesticide use and records are required. It is done in a group with an exporter or processor.\n\n_Remember:_ a certificate does not guarantee a higher price. With Better Cotton the price gain may be small, but costs fall and the market door opens.",
+        "ur": "*سرٹیفکیٹ کے تین راستے*\nسرٹیفکیٹ خریدار کو بتاتا ہے کہ فصل اچھے طریقوں سے اگائی گئی ہے۔ یہ گروپ یا خریدار کے ذریعے ملتا ہے۔\n\n*1۔ بیٹر کاٹن (کپاس): سب سے آسان راستہ*\nکسان کے لیے مفت۔ تربیت گروپ میں ملتی ہے اور دوا اور پانی کا خرچ کم ہو سکتا ہے۔ شراکت دار تنظیم گاؤں خود چنتی ہے۔ گھوٹکی میں REEL کاٹن کا گروپ بھی چلا ہے۔\n\n*2۔ آرگینک (گروپ میں): صبر والا راستہ*\nکیمیائی کھاد اور دوا بالکل نہیں۔ گندم اور کپاس کے لیے 2 سال، کھجور اور آم کے لیے 3 سال لگتے ہیں۔ تب فائدہ، جب خریدار پہلے سے راضی ہو۔\n\n*3۔ اچھے زرعی طریقے (GAP) اور GI نام: برآمد کا راستہ*\nکھجور، آم اور سبزیوں کے لیے۔ صفائی، محفوظ دوا اور ریکارڈ شرطیں ہیں۔ ایکسپورٹر یا پروسیسر کے ساتھ گروپ میں ہوتا ہے۔\n\n_یاد رکھیں:_ سرٹیفکیٹ زیادہ قیمت کی ضمانت نہیں۔ بیٹر کاٹن میں قیمت کا اضافہ چھوٹا ہو سکتا ہے، مگر خرچ کم ہوتا ہے اور منڈی کا دروازہ کھلتا ہے۔",
+        "sd": "*سرٽيفڪيٽ جا ٽي رستا*\nسرٽيفڪيٽ خريدار کي ٻڌائي ٿو ته فصل سٺن طريقن سان پوکيل آهي. اهو گروپ يا خريدار ذريعي ملي ٿو.\n\n*1. بيٽر ڪاٽن (ڪپهه): سڀ کان سولو رستو*\nهاريءَ لاءِ مفت. سکيا گروپ ۾ ملي ٿي ۽ دوا ۽ پاڻيءَ جو خرچ گهٽجي سگهي ٿو. ڀائيوار تنظيم ڳوٺ پاڻ چونڊي ٿي. گهوٽڪيءَ ۾ REEL ڪاٽن جو گروپ به هليو آهي.\n\n*2. آرگينڪ (گروپ ۾): صبر وارو رستو*\nڪيميائي ڀاڻ ۽ دوا بلڪل نه. ڪڻڪ ۽ ڪپهه لاءِ 2 سال، کجي ۽ انب لاءِ 3 سال لڳن ٿا. تڏهن فائدو، جڏهن خريدار اڳ ۾ ئي راضي هجي.\n\n*3. سٺا زرعي طريقا (GAP) ۽ GI نالو: ايڪسپورٽ جو رستو*\nکجي، انب ۽ ڀاڄين لاءِ. صفائي، محفوظ دوا ۽ رڪارڊ شرط آهن. ايڪسپورٽر يا پروسيسر سان گڏ گروپ ۾ ٿئي ٿو.\n\n_ياد رکو:_ سرٽيفڪيٽ وڌيڪ اگهه جي ضمانت ناهي. بيٽر ڪاٽن ۾ اگهه جو واڌارو ٿورو ٿي سگهي ٿو، پر خرچ گهٽجي ٿو ۽ مارڪيٽ جو دروازو کلي ٿو."
+      },
+      "source": "booklet"
+    },
+    {
+      "id": "cert_steps",
+      "question": {
+        "en": "What are the 5 steps to get a certificate?",
+        "ur": "سرٹیفکیٹ تک 5 قدم کیا ہیں؟",
+        "sd": "سرٽيفڪيٽ تائين 5 قدم ڪهڙا آهن؟"
+      },
+      "keywords": {
+        "steps": 2,
+        "step": 2,
+        "get": 1,
+        "apply": 2,
+        "inspection": 2,
+        "school": 1,
+        "certificate": 1,
+        "qadam": 2,
+        "قدم": 2,
+        "معائنہ": 1,
+        "اندراج": 2,
+        "فارمر": 1,
+        "اسکول": 1,
+        "سرٹیفکیٹ": 1,
+        "حاصل": 1,
+        "معائنو": 1,
+        "داخلا": 2,
+        "اسڪول": 1,
+        "سرٽيفڪيٽ": 1
+      },
+      "answer": {
+        "en": "*5 steps to a certificate*\n1. *Ask a buyer:* ask your factory, exporter or Agriculture Extension which programme is running.\n2. *Join a group:* neighbouring farmers get together. A Farmer Field School is also a group.\n3. *Adopt the practices, keep a diary:* follow these practices for one full season.\n4. *Registration and inspection:* the inspector will check the field and the diary.\n5. *Certificate and sale:* the certificate is renewed every season or year. Keep up the practices.\n\n_Where to get help:_ the Agriculture Extension office, a Farmer Field School, RSSWO, or Kisan Rahnuma on WhatsApp.",
+        "ur": "*سرٹیفکیٹ تک 5 قدم*\n1۔ *خریدار سے پوچھیں:* اپنی فیکٹری، ایکسپورٹر یا محکمہ زراعت توسیع سے پوچھیں کہ کون سا پروگرام چل رہا ہے۔\n2۔ *گروپ میں شامل ہوں:* پڑوس کے کسان اکٹھے ہوں۔ فارمر فیلڈ اسکول بھی ایک گروپ ہے۔\n3۔ *طریقے اپنائیں، ڈائری لکھیں:* اس کتابچے کے طریقے ایک پورے موسم چلائیں۔\n4۔ *اندراج اور معائنہ:* معائنہ کرنے والا کھیت اور ڈائری دیکھے گا۔\n5۔ *سرٹیفکیٹ اور فروخت:* سرٹیفکیٹ ہر موسم یا سال تازہ ہوتا ہے۔ طریقے جاری رکھیں۔\n\n_مدد کہاں سے ملے گی؟_ محکمہ زراعت توسیع، فارمر فیلڈ اسکول، RSSWO، یا کسان رہنما واٹس ایپ۔",
+        "sd": "*سرٽيفڪيٽ تائين 5 قدم*\n1. *خريدار کان پڇو:* پنهنجي ڪارخاني، ايڪسپورٽر يا زرعي توسيع کاتي کان پڇو ته ڪهڙو پروگرام هلي ٿو.\n2. *گروپ ۾ شامل ٿيو:* پاڙي جا هاري گڏجو. فارمر فيلڊ اسڪول به هڪ گروپ آهي.\n3. *طريقا اپنايو، ڊائري لکو:* هن ڪتابچي وارا طريقا هڪ پوري مُند هلايو.\n4. *داخلا ۽ معائنو:* معائنو ڪندڙ ٻني ۽ ڊائري ڏسندو.\n5. *سرٽيفڪيٽ ۽ وڪرو:* سرٽيفڪيٽ هر مُند يا سال نئون ٿئي ٿو. طريقا جاري رکو.\n\n_مدد ڪٿان ملندي؟_ زراعت توسيع آفيس، فارمر فيلڊ اسڪول، RSSWO، يا ڪسان رهنما واٽس ايپ."
+      },
+      "source": "booklet"
+    },
+    {
+      "id": "green_pledge",
+      "question": {
+        "en": "Which green practices can I start this season?",
+        "ur": "اس موسم میں کون سے سبز طریقے شروع کروں؟",
+        "sd": "هن مُند ۾ ڪهڙا سائي پوک جا طريقا شروع ڪريان؟"
+      },
+      "keywords": {
+        "start": 2,
+        "practices": 2,
+        "pledge": 2,
+        "promise": 1,
+        "landlord": 2,
+        "begin": 1,
+        "shuru": 2,
+        "waada": 2,
+        "شروع": 2,
+        "طریقے": 2,
+        "وعدہ": 2,
+        "زمیندار": 2,
+        "ہاری": 1,
+        "طريقا": 2,
+        "واعدو": 2,
+        "زميندار": 2,
+        "هاري": 1
+      },
+      "answer": {
+        "en": "*Which practices can I start this season?*\nChoose at least two this season. Small step, big benefit. Start today.\n\n*You can do these yourself:* compost and green manure · not burning residue and straw · checking the field before spraying · small plots and spreading straw · a home vegetable garden · a farm diary · asking the rate in two places · clean picking and dry storage\n\n*Agree these with your landlord:* laser levelling · sowing on beds · soil testing · one field, two crops · certified seed · rotating crops\n\n*Your certificate route:* Better Cotton, organic or GAP.",
+        "ur": "*اس موسم میں کون سے کام شروع کریں؟*\nاس موسم میں کم از کم دو کام چنیں۔ چھوٹا قدم، بڑا فائدہ۔ آج سے شروع کریں۔\n\n*ہاری خود کر سکتا ہے:* کمپوسٹ اور سبز کھاد · باقیات اور پرالی نہ جلانا · اسپرے سے پہلے کھیت کا معائنہ · چھوٹی کیاریاں اور پرالی بچھانا · گھر کی سبزیوں والی کیاری · کھیت کی ڈائری · دو جگہ سے ریٹ پوچھنا · صاف چنائی اور خشک ذخیرہ\n\n*زمیندار سے مشورہ کر کے:* لیزر ہمواری · پٹڑیوں پر کاشت · مٹی کا ٹیسٹ · ایک کھیت، دو فصلیں · تصدیق شدہ بیج · فصل بدلنا\n\n*سرٹیفکیٹ کا راستہ:* بیٹر کاٹن، آرگینک یا GAP۔",
+        "sd": "*هن مُند ۾ ڪهڙا ڪم شروع ڪجن؟*\nهن مُند ۾ گهٽ ۾ گهٽ ٻه ڪم چونڊيو. ننڍو قدم، وڏو فائدو. اڄ کان شروع ڪريو.\n\n*هاري پاڻ ڪري سگهي ٿو:* ڪمپوسٽ ۽ سائو ڀاڻ · ناڙ ۽ پلال نه ساڙڻ · اسپري کان اڳ ٻنيءَ جي چڪاس · ننڍيون ٻاريون ۽ پلال وڇائڻ · گهر جي ڀاڄين واري ٻاري · ٻنيءَ جي ڊائري · ٻن هنڌن تان اگهه پڇڻ · صاف چونڊ ۽ سُڪو ذخيرو\n\n*زميندار سان صلاح ڪري:* ليزر سنوت · کرين تي پوک · مٽيءَ جي چڪاس · هڪ ٻني، ٻه فصل · تصديق ٿيل ٻج · فصل مٽائڻ\n\n*سرٽيفڪيٽ وارو رستو:* بيٽر ڪاٽن، آرگينڪ يا GAP."
+      },
+      "source": "booklet"
+    },
+    {
+      "id": "about_project",
+      "question": {
+        "en": "What is Kisan Rahnuma?",
+        "ur": "کسان رہنما کیا ہے؟",
+        "sd": "ڪسان رهنما ڇا آهي؟"
+      },
+      "keywords": {
+        "kisan": 1,
+        "rahnuma": 2,
+        "kisanrahnuma": 3,
+        "project": 2,
+        "assistant": 1,
+        "chatbot": 2,
+        "bot": 1,
+        "who": 1,
+        "about": 1,
+        "منصوبہ": 2,
+        "پروجیکٹ": 2,
+        "رہنما": 2,
+        "کسان": 1,
+        "پروجيڪٽ": 2,
+        "رهنما": 2,
+        "ڪسان": 1,
+        "منصوبو": 2
+      },
+      "answer": {
+        "en": "*Kisan Rahnuma* (Farmer Assistant) is a free chatbot for small farmers in Sindh. It works on WhatsApp in *Sindhi, Urdu and English*, with no app to install and no sign-up. It is run by a team at *Sukkur IBA University* with agriculture, credit and finance experts. The pilot covers *Sukkur, Khairpur and Ghotki* districts.",
+        "ur": "*کسان رہنما* (فارمر اسسٹنٹ) سندھ کے چھوٹے کسانوں کے لیے ایک مفت چیٹ بوٹ ہے۔ یہ واٹس ایپ پر *سندھی، اردو اور انگریزی* میں کام کرتا ہے، کوئی ایپ انسٹال کرنے یا رجسٹریشن کی ضرورت نہیں۔ اسے *سکھر آئی بی اے یونیورسٹی* کی ٹیم زراعت، قرض اور مالیات کے ماہرین کے ساتھ چلاتی ہے۔ آزمائشی مرحلہ *سکھر، خیرپور اور گھوٹکی* اضلاع میں ہے۔",
+        "sd": "*ڪسان رهنما* (فارمر اسسٽنٽ) سنڌ جي ننڍن هارين لاءِ هڪ مفت چيٽ بوٽ آهي. اهو واٽس ايپ تي *سنڌي، اردو ۽ انگريزي* ۾ ڪم ڪري ٿو، ڪا ايپ انسٽال ڪرڻ يا رجسٽريشن جي ضرورت ناهي. ان کي *سکر آءِ بي اي يونيورسٽي* جي ٽيم زراعت، قرض ۽ ماليات جي ماهرن سان گڏ هلائي ٿي. آزمائشي مرحلو *سکر، خيرپور ۽ گهوٽڪي* ضلعن ۾ آهي."
+      },
+      "source": "project_info"
+    },
+    {
+      "id": "about_services",
+      "question": {
+        "en": "What information can you give me?",
+        "ur": "آپ مجھے کیا معلومات دے سکتے ہیں؟",
+        "sd": "توهان مون کي ڪهڙي معلومات ڏئي سگهو ٿا؟"
+      },
+      "keywords": {
+        "information": 2,
+        "info": 2,
+        "services": 2,
+        "service": 2,
+        "features": 2,
+        "options": 1,
+        "offer": 1,
+        "provide": 1,
+        "kind": 1,
+        "maloomat": 2,
+        "suhulat": 1,
+        "معلومات": 2,
+        "سہولیات": 2,
+        "خدمات": 2,
+        "سهولتون": 2,
+        "سهولتن": 2
+      },
+      "answer": {
+        "en": "I can help you with:\n1. *Weather*: 3-day forecast for your district, with advice on irrigation and spraying.\n2. *Crop rates*: mandi rates for wheat, cotton, rice, sugarcane and dates, with the seasonal trend.\n3. *Credit*: farm loans and support schemes such as the Benazir Hari Card and ZTBL, and how to apply.\n4. *Certifications*: organic, GAP and Better Cotton, and how to get them.\n5. *Ask Anything*: farming questions on sowing, pests, fertiliser and water.",
+        "ur": "میں ان چیزوں میں آپ کی مدد کر سکتا ہوں:\n1. *موسم*: آپ کے ضلع کی 3 دن کی پیشگوئی، آبپاشی اور اسپرے کے مشورے کے ساتھ۔\n2. *فصلوں کے نرخ*: گندم، کپاس، چاول، گنا اور کھجور کے منڈی نرخ اور موسمی رجحان۔\n3. *قرض*: زرعی قرضے اور امدادی اسکیمیں جیسے بینظیر ہاری کارڈ اور زرعی ترقیاتی بینک، اور درخواست کا طریقہ۔\n4. *سرٹیفیکیشن*: آرگینک، گیپ اور بیٹر کاٹن، اور انہیں حاصل کرنے کا طریقہ۔\n5. *کچھ بھی پوچھیں*: بوائی، کیڑوں، کھاد اور پانی کے بارے میں سوالات۔",
+        "sd": "مان انهن شين ۾ توهان جي مدد ڪري سگهان ٿو:\n1. *موسم*: توهان جي ضلعي جي 3 ڏينهن جي اڳڪٿي، آبپاشي ۽ اسپري جي صلاح سان.\n2. *فصلن جا اگهه*: ڪڻڪ، ڪپهه، چانور، ڪمند ۽ کجيءَ جا منڊي اگهه ۽ موسمي رجحان.\n3. *قرض*: زرعي قرض ۽ امدادي اسڪيمون جهڙوڪ بينظير هاري ڪارڊ ۽ زرعي ترقياتي بئنڪ، ۽ درخواست جو طريقو.\n4. *سرٽيفڪيشن*: آرگينڪ، گيپ ۽ بيٽر ڪاٽن، ۽ اهي حاصل ڪرڻ جو طريقو.\n5. *ڪجهه به پڇو*: پوکائي، جيتن، ڀاڻ ۽ پاڻي بابت سوال."
+      },
+      "source": "project_info"
+    },
+    {
+      "id": "about_how_helps",
+      "question": {
+        "en": "How does Kisan Rahnuma help farmers?",
+        "ur": "کسان رہنما کسانوں کی مدد کیسے کرتا ہے؟",
+        "sd": "ڪسان رهنما هارين جي مدد ڪيئن ٿو ڪري؟"
+      },
+      "keywords": {
+        "help": 2,
+        "helps": 2,
+        "benefit": 2,
+        "useful": 1,
+        "why": 1,
+        "farmers": 1,
+        "farmer": 1,
+        "madad": 2,
+        "faida": 2,
+        "مدد": 2,
+        "فائدہ": 2,
+        "فائدو": 2,
+        "ڪسانن": 1,
+        "هارين": 1,
+        "کسانوں": 1
+      },
+      "answer": {
+        "en": "Kisan Rahnuma brings trusted farming information to your phone, in your own language:\n- Plan irrigation, spraying and harvest around the weather.\n- Know the mandi rate before you sell your crop.\n- Learn which loans and support schemes you can apply for, and what documents you need.\n- Learn how certification can get you better markets and prices.\n- Get quick answers to farming questions.\nIt is free and works with buttons, so you do not need to type.",
+        "ur": "کسان رہنما قابلِ اعتماد زرعی معلومات آپ کی اپنی زبان میں آپ کے فون تک پہنچاتا ہے:\n- موسم کے مطابق آبپاشی، اسپرے اور کٹائی کی منصوبہ بندی کریں۔\n- فصل بیچنے سے پہلے منڈی کا نرخ جانیں۔\n- جانیں کہ آپ کون سے قرضوں اور امدادی اسکیموں کے لیے درخواست دے سکتے ہیں اور کون سے کاغذات چاہییں۔\n- جانیں کہ سرٹیفیکیشن سے بہتر منڈی اور قیمت کیسے مل سکتی ہے۔\n- زرعی سوالات کے فوری جواب حاصل کریں۔\nیہ مفت ہے اور بٹنوں سے چلتا ہے، اس لیے لکھنے کی ضرورت نہیں۔",
+        "sd": "ڪسان رهنما ڀروسي جوڳي زرعي معلومات توهان جي پنهنجي ٻوليءَ ۾ توهان جي فون تائين پهچائي ٿو:\n- موسم مطابق آبپاشي، اسپري ۽ لابارو رٿيو.\n- فصل وڪڻڻ کان اڳ منڊي جو اگهه ڄاڻو.\n- ڄاڻو ته توهان ڪهڙن قرضن ۽ امدادي اسڪيمن لاءِ درخواست ڏئي سگهو ٿا ۽ ڪهڙا ڪاغذ گهرجن.\n- ڄاڻو ته سرٽيفڪيشن سان بهتر منڊي ۽ قيمت ڪيئن ملي سگهي ٿي.\n- زرعي سوالن جا جلد جواب حاصل ڪريو.\nاهو مفت آهي ۽ بٽڻن سان هلي ٿو، تنهنڪري لکڻ جي ضرورت ناهي."
+      },
+      "source": "project_info"
+    },
+    {
+      "id": "about_privacy",
+      "question": {
+        "en": "Is my information safe?",
+        "ur": "کیا میری معلومات محفوظ ہیں؟",
+        "sd": "ڇا منهنجي معلومات محفوظ آهي؟"
+      },
+      "keywords": {
+        "privacy": 2,
+        "private": 2,
+        "safe": 1,
+        "data": 1,
+        "phone": 1,
+        "number": 1,
+        "stored": 1,
+        "consent": 2,
+        "mehfooz": 2,
+        "محفوظ": 2,
+        "رازداری": 2,
+        "اجازت": 1,
+        "رازداري": 2
+      },
+      "answer": {
+        "en": "Your phone number is *never stored*: the service keeps only a coded id. Your usage is recorded *anonymously* only if you agree, and your typed questions are never saved. You can change your choice at any time.",
+        "ur": "آپ کا فون نمبر *کبھی محفوظ نہیں کیا جاتا*: سروس صرف ایک کوڈ شدہ شناخت رکھتی ہے۔ آپ کا استعمال صرف آپ کی اجازت سے *گمنام طور پر* ریکارڈ ہوتا ہے، اور آپ کے لکھے ہوئے سوال کبھی محفوظ نہیں کیے جاتے۔ آپ کسی بھی وقت اپنی پسند بدل سکتے ہیں۔",
+        "sd": "توهان جو فون نمبر *ڪڏهن به محفوظ نه ڪيو ويندو*: سروس صرف هڪ ڪوڊ ٿيل سڃاڻپ رکي ٿي. توهان جو استعمال صرف توهان جي اجازت سان *گمنام طور* رڪارڊ ٿئي ٿو، ۽ توهان جا لکيل سوال ڪڏهن به محفوظ نه ڪيا ويندا. توهان ڪنهن به وقت پنهنجي پسند بدلائي سگهو ٿا."
+      },
+      "source": "project_info"
     }
   ]
 }
