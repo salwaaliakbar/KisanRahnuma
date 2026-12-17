@@ -65,6 +65,24 @@ body {
 :lang(sd) .leading-relaxed {
   line-height: 1.9;
 }
+/* Website headings: Fraunces has no Arabic letters, and tight Latin line heights clip Nastaliq. */
+:lang(ur) .font-display {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+}
+:lang(sd) .font-display {
+  font-family: "Noto Naskh Arabic", serif;
+}
+:lang(ur) :is(h1, h2, h3) {
+  line-height: 2;
+}
+:lang(sd) :is(h1, h2, h3) {
+  line-height: 1.6;
+}
+/* Letter spacing breaks the joined letters of Arabic script; the Latin brand name keeps it. */
+:lang(ur) .tracking-wider,
+:lang(sd) .tracking-wider {
+  letter-spacing: normal;
+}
 
 /* Visible keyboard focus everywhere (mouse clicks don't show it). */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {

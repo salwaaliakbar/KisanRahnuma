@@ -7,6 +7,9 @@ Passages come from every content file the admin edits (app/data):
   certifications.json  the general guidance plus one passage per crop
   crop_rates.json      one passage per crop: rate per district, trend, expected range
                        (through CropService, so predicted ranges match the Crop Rates menu)
+  weather              one fixed passage describing the weather service. When a question
+                       retrieves it, KnowledgeService swaps in today's live forecast
+                       (weather_passages), so the index itself never holds changing data.
 Each passage keeps its English, Urdu and Sindhi text, so a question typed in any of them,
 or in Roman Urdu, can match.
 
@@ -33,12 +36,24 @@ from app.services.data_loader import load_json
 from app.services.info_topics import InfoSection, InfoTopic
 from app.services.llm_client import LLMClient, LLMError
 from app.services.text_utils import tokens
+from app.services.weather_service import WeatherReport, WeatherService
+from app.services.weather_text import forecast_text
 
 logger = logging.getLogger("farmer_assistant")
 
 MAX_EMBED_CHARS = 6000  # keeps each passage well inside the embedding model's input limit
 EMBED_RETRY_SECONDS = 300  # after a failed embedding call, keyword ranking only for this long
 RRF_K = 60  # standard reciprocal-rank-fusion constant
+
+WEATHER_PASSAGE_ID = "weather:forecast"
+# Words that only help a weather question find the weather passage (English, Roman Urdu/Sindhi,
+# Urdu and Sindhi script). District names are left out so "wheat rate in Sukkur" stays a crop question.
+WEATHER_KEYWORDS = (
+    "weather forecast rain rainfall temperature hot heat cold frost fog wind humidity cloud sunny "
+    "mausam mosam barish barsaat baarish garmi sardi thand dhund hawa badal aaj kal "
+    "موسم بارش برسات گرمی سردی ٹھنڈ دھند ہوا بادل درجہ حرارت پیشگوئی "
+    "مينهن برسات گرمي سردي ٿڌ ڪُهر هوا ڪڪر اڳڪٿي"
+)
 
 
 @dataclass(frozen=True)
@@ -155,8 +170,47 @@ def _crop_passages() -> list[Passage]:
     return passages
 
 
+def _weather_passage() -> Passage:
+    names = [d["name"] for d in load_json("weather.json")["districts"]]
+    return Passage(
+        id=WEATHER_PASSAGE_ID,
+        title=_localized(lambda lang: t("menu_weather", lang)),
+        text=_localized(lambda lang: t("rag_weather_info", lang, districts=", ".join(pick(n, lang) for n in names))),
+        source=_localized(lambda lang: t("rag_source_weather", lang)),
+        keywords=WEATHER_KEYWORDS + " " + " ".join(t("menu_weather", lang) for lang in SUPPORTED_LANGUAGES),
+    )
+
+
+def weather_passages(reports: list[WeatherReport]) -> list[Passage]:
+    """Today's live forecast, one passage per district, in the Weather menu's own wording."""
+    return [
+        Passage(
+            id=f"weather:{r.district.id}",
+            title=_localized(lambda lang, r=r: t("weather_header", lang, district=pick(r.district.name, lang))),
+            text=_localized(lambda lang, r=r: forecast_text(r, lang)),
+            source=_localized(lambda lang: t("rag_source_weather", lang)),
+        )
+        for r in reports
+    ]
+
+
+def live_weather_reports(question: str, district_id: str | None, weather: WeatherService) -> list[WeatherReport]:
+    """Forecasts for the districts named in the question, else the farmer's district, else all."""
+    districts = weather.districts()
+    asked = set(tokens(question))
+    named = [d for d in districts if any(set(tokens(pick(d.name, lang))) <= asked for lang in SUPPORTED_LANGUAGES)]
+    chosen = named or [d for d in districts if d.id == district_id] or districts
+    return [r for d in chosen if (r := weather.get_report(d.id))]
+
+
 def build_passages() -> list[Passage]:
-    return [*_knowledge_base_passages(), *_credit_passages(), *_certification_passages(), *_crop_passages()]
+    return [
+        *_knowledge_base_passages(),
+        *_credit_passages(),
+        *_certification_passages(),
+        *_crop_passages(),
+        _weather_passage(),
+    ]
 
 
 # ---------------------------------------------------------------------- ranking

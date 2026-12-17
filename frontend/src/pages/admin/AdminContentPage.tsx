@@ -89,7 +89,8 @@ export default function AdminContentPage() {
   }, [snapshot, config.key]);
 
   const kbFile = kind === "kb" ? (data as unknown as KnowledgeFile | null) : null;
-  const intro = kind === "cert" ? (data?.intro as Intro | undefined) : undefined;
+  // Certifications and credit can both have guidance shown above their list of topics.
+  const intro = kind !== "kb" ? (data?.intro as Intro | undefined) : undefined;
   const sourceIds = Object.keys(kbFile?.sources ?? {});
   const allIds = records.map((r) => r.id);
   const issuesFor = (r: Item) => (kind === "kb" ? entryIssues(r as KnowledgeEntry, allIds, sourceIds) : topicIssues(r as Topic, allIds));
@@ -405,7 +406,7 @@ export default function AdminContentPage() {
           search={search}
           onSearch={setSearch}
           onOpen={(index) => openItem({ type: "record", index })}
-          onOpenPinned={() => openItem(kind === "cert" ? { type: "intro" } : { type: "settings" })}
+          onOpenPinned={() => openItem(kind === "kb" ? { type: "settings" } : { type: "intro" })}
           hasPinned={kind === "kb" || !!intro}
           pinnedIssues={pinnedIssues.length}
           issuesFor={issuesFor}
@@ -570,9 +571,11 @@ function ListView({
             <SettingsIcon width={20} height={20} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-ink">{kind === "cert" ? "Introduction text" : "Settings & sources"}</span>
+            <span className="block font-semibold text-ink">{kind === "kb" ? "Settings & sources" : "Introduction text"}</span>
             <span className="block text-sm text-ink-2">
-              {kind === "cert" ? "The guidance shown above the list of certifications" : "How strict matching is, and the sources answers can name"}
+              {kind === "kb"
+                ? "How strict matching is, and the sources answers can name"
+                : `The guidance shown above the list of ${kind === "cert" ? "certifications" : "credit programmes"}`}
             </span>
           </span>
           {pinnedIssues > 0 && <StatusPill tone="bad">Needs fixing</StatusPill>}

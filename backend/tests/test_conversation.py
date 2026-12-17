@@ -175,8 +175,8 @@ def test_free_text_routes_to_ask_anything_during_a_step(db):
     f = Farmer(db)
     f.onboard()
     f.say(option_id="menu:weather")
-    r = f.say("how do I control pink bollworm")
-    assert "pink bollworm" in r.messages[0].text.lower()
+    r = f.say("should I check insects before I spray")
+    assert "friendly insects" in r.messages[0].text.lower()
     assert r.state == "WEATHER_DISTRICT"  # active step is preserved
 
 
@@ -185,8 +185,8 @@ def test_question_mentioning_a_crop_is_not_taken_as_a_selection(db):
     f.onboard()
     f.say(option_id="menu:crops")
     f.say("cotton")
-    r = f.say("How much urea for wheat?")
-    assert "urea" in r.messages[0].text.lower()  # answered from the knowledge base
+    r = f.say("When should I sow wheat?")
+    assert "wheat season" in r.messages[0].text.lower()  # answered from the knowledge base
     assert r.state == "CROP_DISTRICT"
     assert "Sukkur" in f.say("sukkur weather").messages[0].text  # short replies still select
 

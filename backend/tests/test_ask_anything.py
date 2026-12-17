@@ -9,8 +9,9 @@ from app.domain.messages import MAX_INTERACTIVE_TEXT, InboundMessage
 from app.services import knowledge_index
 from app.services.conversation_service import ConversationService
 from app.services.data_loader import load_json
-from app.services.knowledge_index import build_passages, get_index
+from app.services.knowledge_index import WEATHER_PASSAGE_ID, build_passages, get_index
 from app.services.knowledge_service import KnowledgeService
+from app.services.weather_service import WeatherService
 from app.services.llm_client import (
     FallbackLLMClient,
     GeminiClient,
@@ -66,7 +67,12 @@ def test_passages_cover_every_data_file():
         ("How do I apply for the Zarkhez loan?", "credit:zarkhez"),
         ("better cotton certificate", "cert:cotton"),
         ("گندم کا ریٹ سکھر", "crop:wheat"),  # Urdu
-        ("how much urea for wheat", "kb:wheat_fertilizer"),
+        ("how do I make compost for my soil", "kb:soil_health"),
+        ("what is kisanrahnuma project?", "kb:about_project"),
+        ("what kind of information do you have?", "kb:about_services"),
+        ("how it helps to farmer?", "kb:about_how_helps"),
+        ("todays weather of sukkur?", "weather:forecast"),
+        ("کل بارش ہوگی؟", "weather:forecast"),  # Urdu: will it rain tomorrow?
     ],
 )
 def test_keyword_retrieval_finds_the_right_passage(question, expected):
@@ -120,15 +126,67 @@ def test_no_matching_passage_skips_the_model():
 
 def test_model_failure_falls_back_to_keyword_search():
     llm = FakeLLM(error=LLMError("HTTP 429"))
-    result = KnowledgeService(llm=llm, settings=rag_settings()).ask("How much urea for wheat?", "en")
+    result = KnowledgeService(llm=llm, settings=rag_settings()).ask("How do I make compost for my soil?", "en")
     assert result is not None and not result.generated
-    assert "urea" in result.text.lower()
+    assert "compost" in result.text.lower()
 
 
 def test_unknown_passage_ids_from_the_model_are_ignored():
     llm = FakeLLM({"answered": True, "answer": "Sow in November.", "used_passages": ["made-up"]})
     result = KnowledgeService(llm=llm, settings=rag_settings()).ask("when to sow wheat", "en")
     assert result.topic_id in {p.removeprefix("kb:") for p in ids(build_passages())}
+
+
+# ---------------------------------------------------------------------- live weather
+class NoForecast:
+    """A weather provider that is down: districts known, no forecast."""
+
+    def __init__(self):
+        self._inner = WeatherService().provider
+
+    def districts(self):
+        return self._inner.districts()
+
+    def forecast(self, district_id, days):
+        return []
+
+
+def weather_prompt(question, district=None, weather=None):
+    llm = FakeLLM({"answered": True, "answer": "Sunny.", "used_passages": []})
+    result = KnowledgeService(llm=llm, settings=rag_settings(), weather=weather).ask(question, "en", district)
+    return result, llm.prompts[0][1]
+
+
+def test_weather_question_gets_the_live_forecast_of_the_named_district():
+    result, prompt = weather_prompt("todays weather of khairpur?", district="sukkur")
+    assert '<passage id="weather:khairpur">' in prompt and "3-day weather forecast: Khairpur" in prompt
+    assert "Today" in prompt and "weather:sukkur" not in prompt and WEATHER_PASSAGE_ID not in prompt
+    assert result.topic_id == "weather:khairpur"
+
+
+def test_weather_question_without_a_district_uses_the_farmers_district():
+    _, prompt = weather_prompt("will it rain tomorrow?", district="ghotki")
+    assert '<passage id="weather:ghotki">' in prompt and "weather:sukkur" not in prompt
+
+
+def test_weather_question_without_any_district_gets_every_district():
+    _, prompt = weather_prompt("weather forecast")
+    assert all(f'<passage id="weather:{d}">' in prompt for d in ("sukkur", "khairpur", "ghotki"))
+
+
+def test_weather_down_keeps_the_fixed_weather_passage():
+    _, prompt = weather_prompt("todays weather of sukkur?", weather=WeatherService(NoForecast()))
+    assert f'<passage id="{WEATHER_PASSAGE_ID}">' in prompt and "Tap *Weather*" in prompt
+
+
+def test_crop_rate_question_with_a_district_is_not_a_weather_question():
+    found = ids(KnowledgeService(llm=FakeLLM(), settings=rag_settings()).retrieve("wheat rate in sukkur"))
+    assert found[0] == "crop:wheat" and WEATHER_PASSAGE_ID not in found[:3]
+
+
+def test_project_questions_work_with_keyword_search_too():
+    result = KnowledgeService(llm=FakeLLM(error=LLMError("down")), settings=rag_settings()).ask("what is kisan rahnuma?", "en")
+    assert result.topic_id == "about_project" and "Sukkur IBA University" in result.text
 
 
 def test_no_api_key_means_keyword_search():
@@ -162,8 +220,8 @@ def test_fallback_retries_gemini_after_other_errors():
 
 def test_both_models_failing_falls_back_to_keyword_search():
     client = FallbackLLMClient(FakeLLM(error=LLMError("429", 429)), FakeLLM(error=LLMError("429", 429)), 60)
-    result = KnowledgeService(llm=client, settings=rag_settings()).ask("How much urea for wheat?", "en")
-    assert result is not None and not result.generated and "urea" in result.text.lower()
+    result = KnowledgeService(llm=client, settings=rag_settings()).ask("How do I make compost for my soil?", "en")
+    assert result is not None and not result.generated and "compost" in result.text.lower()
 
 
 def test_groq_only_ranks_by_keywords_without_calling_embeddings():
@@ -217,7 +275,7 @@ def test_engine_shows_ai_answer_with_source_and_note(db):
 
 
 def test_long_ai_answer_still_fits_one_whatsapp_message(db):
-    llm = FakeLLM({"answered": True, "answer": "Use certified seed. " * 120, "used_passages": ["kb:wheat_sowing_time"]})
+    llm = FakeLLM({"answered": True, "answer": "Use certified seed. " * 120, "used_passages": ["kb:seed_sowing"]})
     msg = ask(db, KnowledgeService(llm=llm, settings=rag_settings()), "when to sow wheat")
     assert len(msg.text) <= MAX_INTERACTIVE_TEXT
     assert "…" in msg.text and "AI answer" in msg.text
